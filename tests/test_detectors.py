@@ -29,7 +29,9 @@ from scripts.detectors import (
 from scripts.detectors.onnx_adapter import (
     ONNXDetector,
     decode_onnx_auto,
+    decode_onnx_detr_outputs,
     decode_onnx_e2e_output,
+    preprocess_detr_image,
 )
 from scripts.detectors.rfdetr_adapter import RFDETRDetector
 from scripts.eval_inference_tuning import _run_mode_on_weights
@@ -274,8 +276,113 @@ class TestONNXAdapter:
         assert len(batch[0]) == 1
         assert batch[0][0][0] == 0
 
+    def test_decode_onnx_detr_outputs_and_validation(self) -> None:
+        # 2 queries, 4 logits (3 classes + 1 bg)
+        boxes = np.array(
+            [[[0.5, 0.5, 0.2, 0.4], [0.0, 0.9, 0.4, 0.4]]], dtype=np.float32
+        )
+        logits = np.array(
+            [[[-5.0, -5.0, 3.0, -10.0], [2.0, -5.0, -5.0, -10.0]]], dtype=np.float32
+        )
+        dets = decode_onnx_detr_outputs(boxes, logits, orig_w=1000, orig_h=500, conf_thresh=0.25)
+        assert len(dets) == 2
+        # Query 0 class 2 has higher logit (3.0) -> score sigmoid(3.0) ~= 0.9526
+        assert dets[0][0] == 2
+        assert dets[0][1] == pytest.approx(400.0)
+        assert dets[0][2] == pytest.approx(150.0)
+        assert dets[0][3] == pytest.approx(600.0)
+        assert dets[0][4] == pytest.approx(350.0)
+        assert dets[0][5] == pytest.approx(1.0 / (1.0 + np.exp(-3.0)), rel=1e-4)
+        # Query 1 class 0 clips x1 to 0.0 and y2 to 500.0
+        assert dets[1][0] == 0
+        assert dets[1][1] == pytest.approx(0.0)
+        assert dets[1][4] == pytest.approx(500.0)
+
+        # Threshold filtering
+        strict = decode_onnx_detr_outputs(boxes, logits, orig_w=1000, orig_h=500, conf_thresh=0.90)
+        assert len(strict) == 1 and strict[0][0] == 2
+
+        # Invalid shapes
+        with pytest.raises(ValueError, match="DETR boxes shape"):
+            decode_onnx_detr_outputs(np.zeros((1, 2, 6), dtype=np.float32), logits, 100, 100)
+        with pytest.raises(ValueError, match="DETR logits shape"):
+            decode_onnx_detr_outputs(boxes, np.zeros((1, 3, 4), dtype=np.float32), 100, 100)
+
+        blob = preprocess_detr_image(np.zeros((120, 200, 3), dtype=np.uint8), imgsz=384)
+        assert blob.shape == (1, 3, 384, 384)
+        assert blob.dtype == np.float32
+
+    def test_onnx_detector_auto_dispatches_detr_two_output(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        class _FakeMeta:
+            def __init__(self, name: str, shape: list[int]) -> None:
+                self.name = name
+                self.shape = shape
+
+        class _FakeDetrSession:
+            def __init__(self, _path: str, providers: list[str]) -> None:
+                self.providers = providers
+
+            def get_inputs(self) -> list[_FakeMeta]:
+                return [_FakeMeta("input", [1, 3, 384, 384])]
+
+            def get_outputs(self) -> list[_FakeMeta]:
+                return [
+                    _FakeMeta("dets", [1, 2, 4]),
+                    _FakeMeta("labels", [1, 2, 4]),
+                ]
+
+            def run(self, outs: list[str], feed: dict[str, Any]) -> list[np.ndarray]:
+                assert outs == ["dets", "labels"]
+                assert feed["input"].shape == (1, 3, 384, 384)
+                return [
+                    np.array([[[0.5, 0.5, 0.2, 0.2], [0.1, 0.1, 0.1, 0.1]]], dtype=np.float32),
+                    np.array([[[-4.0, 2.5, -4.0, -9.0], [-4.0, -4.0, -4.0, -9.0]]], dtype=np.float32),
+                ]
+
+        fake_ort = types.ModuleType("onnxruntime")
+        fake_ort.InferenceSession = _FakeDetrSession  # type: ignore[attr-defined]
+        monkeypatch.setitem(sys.modules, "onnxruntime", fake_ort)
+
+        det = ONNXDetector("dummy_detr.onnx", device="cpu")
+        batch = det.predict_batch([np.zeros((200, 400, 3), dtype=np.uint8)], conf=0.25)
+        assert len(batch) == 1
+        assert len(batch[0]) == 1
+        assert batch[0][0][0] == 1
+        assert batch[0][0][1] == pytest.approx(160.0)
+        assert batch[0][0][2] == pytest.approx(80.0)
+
 
 class TestRFDETRAdapter:
+    def test_rfdetr_infer_variant_from_training_config(self, tmp_path: Path) -> None:
+        exp_dir = tmp_path / "exp_custom"
+        weights_dir = exp_dir / "weights"
+        weights_dir.mkdir(parents=True)
+        ckpt_direct = exp_dir / "checkpoint_best_total.pth"
+        ckpt_nested = weights_dir / "best.pth"
+        ckpt_direct.write_bytes(b"")
+        ckpt_nested.write_bytes(b"")
+        (exp_dir / "training_config.json").write_text(
+            json.dumps(
+                {
+                    "model_config": {"model_name": "RFDETRNano"},
+                    "model_config_type": "RFDETRNanoConfig",
+                    "num_classes": 3,
+                }
+            ),
+            encoding="utf-8",
+        )
+        assert RFDETRDetector(ckpt_direct, device="cpu")._infer_variant() == "RFDETRNano"
+        assert RFDETRDetector(ckpt_nested, device="cpu")._infer_variant() == "RFDETRNano"
+
+        # Falls back to model_config_type when model_name is absent
+        (exp_dir / "training_config.json").write_text(
+            json.dumps({"model_config_type": "RFDETRSmallConfig", "num_classes": 3}),
+            encoding="utf-8",
+        )
+        assert RFDETRDetector(ckpt_nested, device="cpu")._infer_variant() == "RFDETRSmall"
+
     def test_rfdetr_missing_package_raises_helpful_importerror(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:

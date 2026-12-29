@@ -27,16 +27,27 @@ flowchart LR
 
 ## Model Benchmarks
 
-Previous `v5 test` baseline evaluations (`1,900` images, `18,778` instances; `v6` benchmark with `exp_008_rfdetr_nano_v6` upcoming):
+### 1. Permissive Dataset `v6 test` (`1,628` Real Images, `eval_conf=0.25`)
 
-| Model | Eval Size | `all` mAP50 / 50-95 | `person` mAP50 | `vehicle` mAP50 | `litter` mAP50 / 50-95 | Stress (`clean` → `worst`) | MPS Infer | ONNX Size / Parity |
-| --- | ---: | :---: | ---: | ---: | :---: | :---: | ---: | --- |
-| **`exp_007_yolo26s_v5_960`** *(Stage-2)* | `960` | **0.552 / 0.311** | **0.439** | **0.654** | 0.564 / 0.308 | **0.576** → 0.473 *(FPPI 0.060)* | `1.9 ms` | `36.6 MB` (**`P=1.000, R=0.980, IoU=0.979`**) |
-| **`exp_006_yolo26n_v4_960`** | `960` | 0.541 / 0.296 | 0.403 | 0.622 | **0.599 / 0.319** | 0.573 → **0.484** *(FPPI 0.078)* | `2.1 ms` | **`10.06 MB`** (`P=0.952, IoU=0.957`) |
-| `exp_007a_yolo26s_v5_640` | `640` | 0.506 / 0.275 | 0.365 | 0.590 | 0.563 / 0.300 | 0.524 → 0.443 | **`1.2 ms`** | `36.4 MB` (`P=1.000, IoU=0.996`) |
-| `exp_007a_yolo26s_v5_640` *(zero-shot)* | `960` | 0.539 / 0.295 | 0.424 | 0.645 | 0.548 / 0.286 | — | `2.4 ms` | — |
+Full comparison: [benchmark_v6_rfdetr_vs_yolo26.md](docs/benchmark_v6_rfdetr_vs_yolo26.md) · Stress scorecards: [exp_008](docs/quality_stress_v6_exp008_rfdetr.md), [exp_006](docs/quality_stress_v6_exp006.md), [exp_007](docs/quality_stress_v6_exp007.md).
 
-- Detailed reports: [dataset_v6_report.md](docs/dataset_v6_report.md), [quality_stress_v5_exp007.md](docs/quality_stress_v5_exp007.md), [quality_stress_v5_exp006.md](docs/quality_stress_v5_exp006.md), [quality_stress_v5_exp007a.md](docs/quality_stress_v5_exp007a.md), [inference_benchmark_v2.md](docs/inference_benchmark_v2.md).
+| Model | Backend / `imgsz` | `mAP50` (all) | `person` AP50 | `vehicle` AP50 | `litter` AP50 | `litter` P / R / F1 | Small Litter R | Hard-Neg FPPI | Stress (`clean` → `worst`) | ONNX Size / Parity |
+| --- | --- | ---: | ---: | ---: | ---: | :---: | ---: | ---: | :---: | --- |
+| **`exp_008_rfdetr_nano_v6`** (`Apache-2.0`) | `rfdetr` @ `384` | **0.684** | **0.629** | **0.882** | 0.540 | 0.503 / **0.598** / 0.546 | **0.520** | 0.632 | **0.661 → 0.634** | `109.56 MB` (`P=0.963, R=0.975, IoU=0.989`) |
+| **`exp_007_yolo26s_v5_960`** | `ultralytics` @ `960` | 0.639 | 0.486 | 0.846 | **0.585** | **0.721** / 0.466 / **0.566** | 0.452 | **0.172** | 0.636 → 0.581 | `36.6 MB` (`P=1.000, R=0.980, IoU=0.979`) |
+| **`exp_006_yolo26n_v4_960`** | `ultralytics` @ `960` | 0.613 | 0.480 | 0.806 | 0.554 | **0.721** / 0.433 / 0.541 | 0.372 | 0.230 | 0.624 → 0.535 | **`10.06 MB`** (`P=0.952, IoU=0.957`) |
+
+*(Note: `exp_008` trained on `v6` with `RFDETRBase` teacher actor labels; `Litter AP50` is 100% human-annotated across all 7 sources. See the benchmark report for full analysis and `eval_conf` trade-offs.)*
+
+### 2. Earlier `v5 test` Reference Baselines (`1,900` Images)
+
+| Model | Eval Size | `all` mAP50 / 50-95 | `person` mAP50 | `vehicle` mAP50 | `litter` mAP50 / 50-95 | Stress (`clean` → `worst`) | MPS Infer |
+| --- | ---: | :---: | ---: | ---: | :---: | :---: | ---: |
+| `exp_007_yolo26s_v5_960` *(Stage-2)* | `960` | **0.552 / 0.311** | **0.439** | **0.654** | 0.564 / 0.308 | **0.576** → 0.473 | `1.9 ms` |
+| `exp_006_yolo26n_v4_960` | `960` | 0.541 / 0.296 | 0.403 | 0.622 | **0.599 / 0.319** | 0.573 → **0.484** | `2.1 ms` |
+| `exp_007a_yolo26s_v5_640` | `640` | 0.506 / 0.275 | 0.365 | 0.590 | 0.563 / 0.300 | 0.524 → 0.443 | **`1.2 ms`** |
+
+- Detailed reports: [benchmark_v6_rfdetr_vs_yolo26.md](docs/benchmark_v6_rfdetr_vs_yolo26.md), [dataset_v6_report.md](docs/dataset_v6_report.md), [quality_stress_v6_exp008_rfdetr.md](docs/quality_stress_v6_exp008_rfdetr.md), [quality_stress_v6_exp007.md](docs/quality_stress_v6_exp007.md), [quality_stress_v6_exp006.md](docs/quality_stress_v6_exp006.md), [inference_benchmark_v2.md](docs/inference_benchmark_v2.md).
 
 ---
 
@@ -97,7 +108,7 @@ pip install torch torchvision "rfdetr[train]" ultralytics "albumentations==2.0.8
 # 6. Verify Apple Silicon MPS acceleration
 python3 -c "import torch; print('MPS available:', torch.backends.mps.is_available())"
 
-# 7. Run the full unit test suite (expects 274 passed)
+# 7. Run the full unit test suite (expects 277 passed)
 pytest -q tests/
 ```
 
@@ -221,7 +232,7 @@ All evaluation, stress-testing, tiled prediction, ONNX parity, and live ByteTrac
 
 ### 3-Step Drop-In Workflow
 1. **Create an adapter** in `scripts/detectors/<name>_adapter.py` subclassing `BaseDetector` and decorated with `@register_detector("<name>")` (implement `predict_batch`, plus optional `train`, `track_frame`, and `export_onnx`). Import it in [scripts/detectors/\_\_init\_\_.py](scripts/detectors/__init__.py).
-   - Built-in backends: **`rfdetr`** (`Apache-2.0`), **`onnx`** (auto-handles YOLO `(1, 4+nc, A)` and end-to-end `(1, N, 6)` ONNX heads), and **`ultralytics`**.
+   - Built-in backends: **`rfdetr`** (`Apache-2.0`, auto-reads `training_config.json`), **`onnx`** (auto-handles YOLO `(1, 4+nc, A)`, end-to-end `(1, N, 6)`, and 2-output DETR `(dets, labels)` heads), and **`ultralytics`**.
 2. **(Optional) Export dataset to COCO with zero-copy symlinks** for COCO-native trainers:
    ```bash
    python3 scripts/export_dataset_coco.py \
@@ -264,7 +275,7 @@ litter-edge-ml/
 │   ├── prepare_edge_calibration.py # Stratified INT8 calibration builder & compile scripts
 │   ├── verify_onnx_parity.py      # PyTorch vs ONNX Runtime parity checker
 │   └── download_resumable.py      # Chunked HTTP Range downloader with MD5 verification
-├── tests/                         # pytest suite (274 unit & smoke tests)
+├── tests/                         # pytest suite (277 unit & smoke tests)
 ├── exports/                       # int8_calib_600 + Hailo/Jetson compile templates
 ├── experiments/                   # Gitignored heavy weights (.pt/.pth/.onnx via DVC) + tracked summary plots/metrics
 ├── models/                        # Base pretrained checkpoints (gitignored)

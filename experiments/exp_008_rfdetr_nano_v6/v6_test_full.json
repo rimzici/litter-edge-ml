@@ -1,0 +1,55 @@
+{
+  "model": "experiments/exp_008_rfdetr_nano_v6/weights/best.pth",
+  "data": "configs/dataset_v6.yaml",
+  "split": "test",
+  "imgsz": 384,
+  "conf": 0.001,
+  "eval_conf": 0.25,
+  "device": "mps",
+  "seed": 42,
+  "num_images": 1628,
+  "profiles": {
+    "clean": {
+      "profile": "clean",
+      "num_images": 1628,
+      "per_class": {
+        "person": {
+          "AP50": 0.6286087833639452,
+          "precision": 0.5531197301854974,
+          "recall": 0.7305122494432071,
+          "f1": 0.6295585412667946,
+          "tp": 328.0,
+          "fp": 265.0,
+          "fn": 121.0
+        },
+        "vehicle": {
+          "AP50": 0.8824083827252154,
+          "precision": 0.6615168539325843,
+          "recall": 0.9110251450676983,
+          "f1": 0.7664768104149714,
+          "tp": 471.0,
+          "fp": 241.0,
+          "fn": 46.0
+        },
+        "litter": {
+          "AP50": 0.5401401938187351,
+          "precision": 0.5032504117188177,
+          "recall": 0.5978171334431631,
+          "f1": 0.5464727751894206,
+          "tp": 5806.0,
+          "fp": 5731.0,
+          "fn": 3906.0
+        }
+      },
+      "mAP50_all": 0.6837191199692986,
+      "litter_small_recall": 0.5198037153873116,
+      "hard_neg_fppi": 0.632183908045977,
+      "hard_neg_stats": {
+        "zero_gt_images": 261,
+        "total_fp": 165,
+        "fppi": 0.632183908045977
+      },
+      "elapsed_ms": 50041.43
+    }
+  }
+}

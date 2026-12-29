@@ -1,0 +1,29 @@
+{
+  "pt_model": "experiments/exp_008_rfdetr_nano_v6/weights/best.pth",
+  "onnx_model": "experiments/exp_008_rfdetr_nano_v6/weights/exp_008_rfdetr_nano_v6.onnx",
+  "onnx_size_mb": 109.56,
+  "imgsz": 384,
+  "conf": 0.25,
+  "num_images": 10,
+  "tp": 156,
+  "fp": 6,
+  "fn": 4,
+  "precision": 0.963,
+  "recall": 0.975,
+  "f1": 0.9689,
+  "mean_iou": 0.9885,
+  "pt_cpu_ms_per_img": 44.31,
+  "onnx_cpu_ms_per_img": 82.46,
+  "images": [
+    "coco_val2017_comm_000000001000.jpg",
+    "garbage_detection_6cls_biodegradable1032_jpg_rf_20cf4cdb3840722d8ce5250fbcccd43e.jpg",
+    "openimages_ccby_00e9084d1bc8e0ea.jpg",
+    "plastopol_123840.jpg",
+    "plitterstreet_15815000845138764992574294229303.jpg",
+    "taco_kaggle_batch_10_000019.jpg",
+    "uavvaste_hf_BATCH_d06_img_130.jpg",
+    "plitterstreet_ATT102_53CD3EA4-F4E1-4E6C-916E-2CD5ECE47E7B.jpg",
+    "plastopol_124571.jpg",
+    "openimages_ccby_0231a6350d53e54f.jpg"
+  ]
+}

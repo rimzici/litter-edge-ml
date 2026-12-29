@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import shutil
 from pathlib import Path
 from typing import Any
@@ -17,6 +18,22 @@ def _to_seq(val: Any) -> list[Any]:
     if hasattr(val, "tolist"):
         return list(val.tolist())
     return list(val)
+
+
+def _read_training_config(model_ref: str | Path) -> dict[str, Any]:
+    """Read sibling or parent ``training_config.json`` next to a saved RF-DETR checkpoint."""
+    path = Path(model_ref)
+    if not path.is_file():
+        return {}
+    for cand in (path.parent / "training_config.json", path.parent.parent / "training_config.json"):
+        if cand.is_file():
+            try:
+                data = json.loads(cand.read_text(encoding="utf-8"))
+                if isinstance(data, dict):
+                    return data
+            except (OSError, ValueError):
+                return {}
+    return {}
 
 
 @register_detector("rfdetr")
@@ -38,6 +55,18 @@ class RFDETRDetector(BaseDetector):
         override = self.options.get("variant")
         if override:
             return str(override)
+        cfg = _read_training_config(self.model_ref)
+        model_cfg = cfg.get("model_config") if isinstance(cfg.get("model_config"), dict) else {}
+        model_name = model_cfg.get("model_name")
+        if isinstance(model_name, str) and model_name.strip():
+            return model_name.strip()
+        cfg_type = cfg.get("model_config_type")
+        if isinstance(cfg_type, str) and cfg_type.strip():
+            cleaned = cfg_type.strip()
+            if cleaned.endswith("Config"):
+                cleaned = cleaned[:-6]
+            if cleaned:
+                return cleaned
         ref_low = self.model_ref.strip().lower()
         name_low = Path(ref_low).name
         if "nano" in name_low or "nano" in ref_low:
@@ -67,6 +96,7 @@ class RFDETRDetector(BaseDetector):
                 f"Installed rfdetr package does not expose {variant!r}."
             )
 
+        cfg = _read_training_config(self.model_ref)
         init_kwargs: dict[str, Any] = {}
         if self.device:
             init_kwargs["device"] = self.device
@@ -76,6 +106,8 @@ class RFDETRDetector(BaseDetector):
             init_kwargs["resolution"] = int(self.options["resolution"])
         if "num_classes" in self.options and self.options["num_classes"] is not None:
             init_kwargs["num_classes"] = int(self.options["num_classes"])
+        elif cfg.get("num_classes") is not None:
+            init_kwargs["num_classes"] = int(cfg["num_classes"])
 
         self._model = cls(**init_kwargs)
         return self._model

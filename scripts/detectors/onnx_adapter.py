@@ -5,11 +5,88 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+import cv2
 import numpy as np
 
 from scripts.detectors.base import BaseDetector, PredBox, to_rgb_array
 from scripts.detectors.registry import register_detector
 from scripts.verify_onnx_parity import decode_onnx_yolo_output, letterbox_image
+
+_IMAGENET_MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32).reshape(1, 1, 3)
+_IMAGENET_STD = np.array([0.229, 0.224, 0.225], dtype=np.float32).reshape(1, 1, 3)
+
+
+def preprocess_detr_image(image_rgb: np.ndarray, imgsz: int) -> np.ndarray:
+    """Square-resize an RGB uint8 HWC image to ``[1, 3, imgsz, imgsz]`` with ImageNet norm."""
+    if image_rgb.ndim != 3 or image_rgb.shape[2] != 3:
+        raise ValueError(f"Expected HWC RGB image, got shape {image_rgb.shape}.")
+    if imgsz <= 0:
+        raise ValueError(f"imgsz must be > 0, got {imgsz}.")
+    resized = cv2.resize(image_rgb, (int(imgsz), int(imgsz)), interpolation=cv2.INTER_LINEAR)
+    norm = (resized.astype(np.float32) / 255.0 - _IMAGENET_MEAN) / _IMAGENET_STD
+    chw = np.transpose(norm, (2, 0, 1))
+    return np.ascontiguousarray(chw[None, ...], dtype=np.float32)
+
+
+def decode_onnx_detr_outputs(
+    boxes: np.ndarray,
+    logits: np.ndarray,
+    orig_w: int,
+    orig_h: int,
+    conf_thresh: float = 0.25,
+    max_select: int | None = None,
+) -> list[PredBox]:
+    """Decode RF-DETR 2-output ONNX tensors ``(dets[1, Q, 4], labels[1, Q, C])``.
+
+    Mirrors ``rfdetr.models.lwdetr.PostProcess``: sigmoid over logits, top-``Q``
+    query/class pairs above ``conf_thresh``, and normalized ``cxcywh`` scaled to
+    original-image pixel ``xyxy`` clamped to ``[0, orig_w] x [0, orig_h]``.
+    """
+    b_arr = np.asarray(boxes, dtype=np.float32)
+    l_arr = np.asarray(logits, dtype=np.float32)
+    if b_arr.ndim != 3 or b_arr.shape[0] != 1 or b_arr.shape[2] != 4:
+        raise ValueError(
+            f"Expected DETR boxes shape (1, Q, 4), got {tuple(b_arr.shape)}."
+        )
+    if l_arr.ndim != 3 or l_arr.shape[0] != 1 or l_arr.shape[1] != b_arr.shape[1] or l_arr.shape[2] < 1:
+        raise ValueError(
+            f"Expected DETR logits shape (1, {b_arr.shape[1]}, C>=1), got {tuple(l_arr.shape)}."
+        )
+    if orig_w <= 0 or orig_h <= 0:
+        raise ValueError(f"orig_w and orig_h must be positive, got {(orig_w, orig_h)}.")
+
+    num_queries = int(b_arr.shape[1])
+    num_classes = int(l_arr.shape[2])
+    num_select = int(num_queries if max_select is None else max_select)
+    if num_select <= 0:
+        return []
+
+    flat_logits = np.clip(l_arr[0].reshape(-1), -60.0, 60.0)
+    probs = 1.0 / (1.0 + np.exp(-flat_logits))
+    cand = np.flatnonzero(probs >= float(conf_thresh))
+    if cand.size == 0:
+        return []
+
+    # Match stable descending-score, ascending-index ordering
+    order = np.argsort(-probs[cand], kind="stable")[:num_select]
+    selected = cand[order]
+
+    w_f = float(orig_w)
+    h_f = float(orig_h)
+    raw_boxes = b_arr[0]
+    dets: list[PredBox] = []
+    for flat_idx in selected:
+        q_idx = int(flat_idx // num_classes)
+        cls_id = int(flat_idx % num_classes)
+        conf = float(probs[flat_idx])
+        cx, cy, bw, bh = raw_boxes[q_idx]
+        x1 = max(0.0, min(w_f, (float(cx) - 0.5 * float(bw)) * w_f))
+        y1 = max(0.0, min(h_f, (float(cy) - 0.5 * float(bh)) * h_f))
+        x2 = max(0.0, min(w_f, (float(cx) + 0.5 * float(bw)) * w_f))
+        y2 = max(0.0, min(h_f, (float(cy) + 0.5 * float(bh)) * h_f))
+        if x2 > x1 and y2 > y1:
+            dets.append((cls_id, x1, y1, x2, y2, conf))
+    return dets
 
 
 def decode_onnx_e2e_output(
@@ -91,9 +168,26 @@ def decode_onnx_auto(
     )
 
 
+def _is_detr_two_output(out_metas: list[Any]) -> bool:
+    """Return True if ONNX output metadata describes DETR ``(boxes[1, Q, 4], logits[1, Q, C])``."""
+    if len(out_metas) != 2:
+        return False
+    s0, s1 = list(out_metas[0].shape), list(out_metas[1].shape)
+    return (
+        len(s0) == 3
+        and len(s1) == 3
+        and s0[0] == 1
+        and s1[0] == 1
+        and s0[1] == s1[1]
+        and s0[2] == 4
+        and isinstance(s1[2], int)
+        and s1[2] >= 1
+    )
+
+
 @register_detector("onnx")
 class ONNXDetector(BaseDetector):
-    """Generic ONNX Runtime inference adapter supporting YOLO & E2E NMS-baked heads."""
+    """Generic ONNX Runtime inference adapter supporting YOLO, E2E, and DETR heads."""
 
     backend_name = "onnx"
 
@@ -106,7 +200,8 @@ class ONNXDetector(BaseDetector):
         super().__init__(model_ref, device=device, **kwargs)
         self._session: Any | None = None
         self._in_name: str = ""
-        self._out_name: str = ""
+        self._out_names: list[str] = []
+        self._is_detr: bool = False
         self._fixed_imgsz: int | None = None
 
     def _load_session(self) -> Any:
@@ -116,9 +211,10 @@ class ONNXDetector(BaseDetector):
             providers = self.options.get("providers") or ["CPUExecutionProvider"]
             self._session = ort.InferenceSession(self.model_ref, providers=list(providers))
             in_meta = self._session.get_inputs()[0]
-            out_meta = self._session.get_outputs()[0]
+            out_metas = list(self._session.get_outputs())
             self._in_name = in_meta.name
-            self._out_name = out_meta.name
+            self._out_names = [m.name for m in out_metas]
+            self._is_detr = _is_detr_two_output(out_metas)
             shape = in_meta.shape
             if (
                 len(shape) == 4
@@ -148,17 +244,28 @@ class ONNXDetector(BaseDetector):
         for img in images:
             rgb_arr = to_rgb_array(img)
             orig_h, orig_w = rgb_arr.shape[:2]
-            blob, scale, pad_xy = letterbox_image(rgb_arr, imgsz=eff_imgsz)
-            raw_out = session.run([self._out_name], {self._in_name: blob})[0]
-            preds = decode_onnx_auto(
-                raw_out,
-                orig_w=orig_w,
-                orig_h=orig_h,
-                imgsz=eff_imgsz,
-                conf_thresh=conf,
-                iou_thresh=iou,
-                scale=scale,
-                pad_xy=pad_xy,
-            )
+            if self._is_detr:
+                blob = preprocess_detr_image(rgb_arr, imgsz=eff_imgsz)
+                raw_boxes, raw_logits = session.run(self._out_names, {self._in_name: blob})
+                preds = decode_onnx_detr_outputs(
+                    raw_boxes,
+                    raw_logits,
+                    orig_w=orig_w,
+                    orig_h=orig_h,
+                    conf_thresh=conf,
+                )
+            else:
+                blob, scale, pad_xy = letterbox_image(rgb_arr, imgsz=eff_imgsz)
+                raw_out = session.run([self._out_names[0]], {self._in_name: blob})[0]
+                preds = decode_onnx_auto(
+                    raw_out,
+                    orig_w=orig_w,
+                    orig_h=orig_h,
+                    imgsz=eff_imgsz,
+                    conf_thresh=conf,
+                    iou_thresh=iou,
+                    scale=scale,
+                    pad_xy=pad_xy,
+                )
             results.append(preds)
         return results

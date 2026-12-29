@@ -18,3 +18,28 @@
   - **Zero-copy COCO export:** `data/datasets/v6_coco/` (`skipped_boxes=0` across `train`/`valid`/`test`).
   - **Reference prior `v5 test` baselines:** `exp_007_yolo26s_v5_960` (`all=0.552/0.311`, `person=0.439`, `vehicle=0.654`, `litter=0.564`), `exp_006_yolo26n_v4_960` (`all=0.541/0.296`, `litter=0.599/0.319`).
 - **Next Step:** Run optimized 1-epoch `RFDETRNano` MPS smoke test (`batch_size=8`, `grad_accum_steps=2`, `num_workers=2`, fixed `384x384`), verify fine-tuned `class_id` indexing (`{0, 1, 2}`), then train `exp_008_rfdetr_nano_v6`, export ONNX + verify parity, and execute the full `v6 test` + 5-profile quality-stress benchmark.
+
+---
+
+## `exp_008_rfdetr_nano_v6` — Training, ONNX Export & 3-Way `v6 test` Benchmark
+
+- **Timestamp:** `2026-12-29T19:28+05:30`
+- **Stage / Run ID:** `exp_008_rfdetr_nano_v6`
+- **Hypothesis / Objective:** Train a permissive `Apache-2.0` `RFDETRNano` (`384×384`) detector on Dataset `v6` (`18,193` train, `1,236` val, `1,628` test), add automatic variant detection and 2-output DETR ONNX decoding to our model-agnostic `scripts/detectors/` plugins, verify CPU parity, and benchmark head-to-head against `exp_006_yolo26n_v4_960` and `exp_007_yolo26s_v5_960` on held-out `v6 test` + 5-profile quality stress.
+- **Actions Taken:**
+  - Verified 1-epoch smoke test (`45.98 min`, `Val EMA mAP50=0.6664 / mAP50:95=0.4671`) and confirmed exact 0-indexed class alignment (`[0, 1, 2]` = `['person', 'vehicle', 'litter']`).
+  - Trained `exp_008_rfdetr_nano_v6` on `data/datasets/v6_coco` (`batch_size=8`, `grad_accum_steps=2`, `num_workers=2`, `persistent_workers=True`, fixed `384×384`, `lr=1e-4`, `use_ema=True`, `early_stopping_patience=4`, `seed=42`). Stopped at Epoch 6 (`4h 29m` total); best checkpoint copied to `weights/best.pth` (`115 MB`, SHA256-verified) and bulky intermediate `.ckpt`/EMA files removed.
+  - Updated `scripts/detectors/rfdetr_adapter.py` to auto-read `training_config.json` (`model_name`/`model_config_type`/`num_classes`).
+  - Exported static opset-17 ONNX (`weights/exp_008_rfdetr_nano_v6.onnx`, `109.56 MB`, input `input [1, 3, 384, 384]`, outputs `dets [1, 300, 4]` & `labels [1, 300, 4]`), implemented `preprocess_detr_image()` + `decode_onnx_detr_outputs()` with automatic 2-output dispatch in `scripts/detectors/onnx_adapter.py`, and added 3 unit tests in `tests/test_detectors.py`.
+  - DVC-added and pushed `best.pth` and `exp_008_rfdetr_nano_v6.onnx` (`2 files pushed` to local `t7storage`).
+  - Ran full `v6 test` (`1,628` images) + 300-image source-stratified 5-profile quality stress across `exp_008`, `exp_006`, and `exp_007`; wrote [docs/benchmark_v6_rfdetr_vs_yolo26.md](benchmark_v6_rfdetr_vs_yolo26.md).
+- **Metrics / Findings:**
+  - **Best `v6 val` (Epoch 2 EMA):** `mAP50=0.6870`, `mAP50:95=0.4786`, `mAP75=0.4855`, `mAR@500=0.6290`, `F1=0.6776` (`P=0.7480`, `R=0.6288`).
+  - **ONNX CPU parity (10 stratified `v6 test` imgs @ `conf=0.25`):** `TP=156, FP=6, FN=4`, **`P=0.9630, R=0.9750, F1=0.9689, mean_iou=0.9885`** (`pt_cpu=44.31 ms/img`, `onnx_cpu=82.46 ms/img`).
+  - **Full `v6 test` (`1,628` imgs, `eval_conf=0.25`):**
+    - `exp_008_rfdetr_nano_v6` (`384`): **`mAP50=0.684`** (`person=0.629`, `vehicle=0.882`, `litter=0.540`, `P=0.503, R=0.598, F1=0.546`, **`SmallR=0.520`**, `FPPI=0.632`, `50.0 s`).
+    - `exp_007_yolo26s_v5_960` (`960`): `mAP50=0.639` (`person=0.486`, `vehicle=0.846`, **`litter=0.585`**, **`P=0.721`**, `R=0.466`, **`F1=0.566`**, `SmallR=0.452`, **`FPPI=0.172`**, `38.0 s`).
+    - `exp_006_yolo26n_v4_960` (`960`): `mAP50=0.613` (`person=0.480`, `vehicle=0.806`, `litter=0.554`, **`P=0.721`**, `R=0.433`, `F1=0.541`, `SmallR=0.372`, `FPPI=0.230`, **`22.6 s`**).
+  - **300-img 5-profile stress (`clean` → `combined_worst`):** `exp_008`: **`0.661 → 0.634`** (`compressed_480p=0.666`, `motion_blur=0.591`, `low_light_ir=0.588` / `litter=0.381`); `exp_007`: `0.636 → 0.581`; `exp_006`: `0.624 → 0.535`.
+  - **Takeaway:** `RFDETRNano @ 384` dominates recall, small-object recall (`+6.8 pts` vs `exp_007 @ 960`), and blur/compression robustness; training without `edge_robust` pixel degradations left `low_light_ir` litter AP50 weaker (`0.381` vs `0.420/0.428`), and `conf=0.25` yields higher FPPI (`0.632`). Note teacher-family alignment on `v6` actor labels when comparing `person`/`vehicle` AP50 cross-family.
+- **Next Step:** Sweep `eval_conf` (`0.30..0.55`) on `exp_008`, train `exp_009_rfdetr_nano_v6_robust` with `edge_robust` pixel augmentations, test `exp_008` in live webcam pipeline (`--zoom-cascade`), and plan FP16/INT8 quantization for edge deployment.
