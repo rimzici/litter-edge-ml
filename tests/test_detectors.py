@@ -1,0 +1,395 @@
+"""Unit and integration tests for pluggable detector adapters and unified training CLI."""
+
+from __future__ import annotations
+
+import json
+import sys
+import types
+from pathlib import Path
+from typing import Any
+
+import cv2
+import numpy as np
+import pytest
+from PIL import Image
+
+ROOT_DIR = Path(__file__).resolve().parents[1]
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+from scripts.detectors import (
+    BaseDetector,
+    PredBox,
+    TrainConfig,
+    create_detector,
+    list_backends,
+    register_detector,
+    resolve_backend,
+)
+from scripts.detectors.onnx_adapter import (
+    ONNXDetector,
+    decode_onnx_auto,
+    decode_onnx_e2e_output,
+)
+from scripts.detectors.rfdetr_adapter import RFDETRDetector
+from scripts.eval_inference_tuning import _run_mode_on_weights
+from scripts.eval_quality_stress import evaluate_profile
+from scripts.live_litter_detector import main as live_main
+from scripts.predict_tiled import run_tiled_predict
+from scripts.train_detector import main as train_main
+
+
+class _StubDetector(BaseDetector):
+    """Minimal drop-in detector returning deterministic person + litter boxes."""
+
+    backend_name = "stub_test"
+
+    def predict_batch(
+        self,
+        images: list[Any],
+        *,
+        imgsz: int = 640,
+        conf: float = 0.25,
+        iou: float = 0.45,
+        augment: bool = False,
+    ) -> list[list[PredBox]]:
+        out: list[list[PredBox]] = []
+        for _ in images:
+            out.append(
+                [
+                    (0, 80.0, 40.0, 150.0, 210.0, 0.92),
+                    (2, 120.0, 190.0, 145.0, 215.0, 0.85),
+                ]
+            )
+        return out
+
+
+class TestRegistryAndResolution:
+    def test_builtin_backends_registered_and_auto_resolved(self) -> None:
+        backends = list_backends()
+        assert "ultralytics" in backends
+        assert "onnx" in backends
+        assert "rfdetr" in backends
+
+        assert resolve_backend("model.onnx", "auto") == "onnx"
+        assert resolve_backend("experiments/foo/best.onnx", "auto") == "onnx"
+        assert resolve_backend("rfdetr-nano", "auto") == "rfdetr"
+        assert resolve_backend("rf-detr-small", "auto") == "rfdetr"
+        assert resolve_backend("models/yolo26n.pt", "auto") == "ultralytics"
+        assert resolve_backend("custom.pt", "onnx") == "onnx"
+
+        with pytest.raises(ValueError, match="Unknown detector backend"):
+            resolve_backend("model.pt", "nonexistent_backend")
+
+
+class TestDropInCustomDetectorAcrossPipeline:
+    def test_stub_detector_runs_quality_stress_tiled_and_inference_tuning(
+        self, tmp_path: Path
+    ) -> None:
+        img_path = tmp_path / "taco_kaggle_001.jpg"
+        Image.fromarray(np.full((240, 320, 3), 120, dtype=np.uint8), mode="RGB").save(img_path)
+
+        detector = _StubDetector("stub.weights", device="cpu")
+        gt_boxes = [
+            (0, 80.0, 40.0, 150.0, 210.0),
+            (2, 120.0, 190.0, 145.0, 215.0),
+        ]
+
+        # 1. eval_quality_stress.evaluate_profile
+        samples = [("taco_kaggle_001", img_path, gt_boxes, 320, 240)]
+        stress_res = evaluate_profile(
+            model=detector,
+            samples=samples,
+            profile="clean",
+            imgsz=320,
+            conf=0.05,
+            eval_conf=0.25,
+            device="cpu",
+            seed=42,
+            batch_size=2,
+        )
+        assert stress_res["per_class"]["person"]["AP50"] == pytest.approx(1.0)
+        assert stress_res["per_class"]["litter"]["AP50"] == pytest.approx(1.0)
+
+        # 2. predict_tiled.run_tiled_predict
+        pil_img = Image.open(img_path).convert("RGB")
+        tiled_dets = run_tiled_predict(
+            model=detector,
+            image=pil_img,
+            grid=(1, 1),
+            imgsz=320,
+            conf=0.25,
+            device="cpu",
+        )
+        assert len(tiled_dets) == 2
+        assert {d[0] for d in tiled_dets} == {0, 2}
+
+        # 3. eval_inference_tuning._run_mode_on_weights
+        mode_res = _run_mode_on_weights(
+            model=detector,
+            mode="single640",
+            records=[("taco_kaggle_001", img_path, 320, 240)],
+            gt_by_img={"taco_kaggle_001": gt_boxes},
+            img_sizes={"taco_kaggle_001": (320, 240)},
+            device="cpu",
+            tile_sources={"taco_kaggle"},
+            max_images=None,
+            iou_nms=0.55,
+        )
+        assert mode_res["status"] == "ok"
+        assert mode_res["overall"]["person"]["ap50"] == pytest.approx(1.0)
+        assert mode_res["overall"]["litter"]["ap50"] == pytest.approx(1.0)
+
+    def test_custom_registered_detector_runs_live_pipeline_with_fallback_tracker(
+        self, tmp_path: Path
+    ) -> None:
+        video_path = tmp_path / "drop.mp4"
+        w, h, fps = 320, 240, 10.0
+        writer = cv2.VideoWriter(str(video_path), cv2.VideoWriter_fourcc(*"mp4v"), fps, (w, h))
+        for idx in range(35):
+            writer.write(np.full((h, w, 3), 30 + (idx % 10), dtype=np.uint8))
+        writer.release()
+
+        frame_counter = {"n": 0}
+
+        @register_detector("mock_non_yolo_live")
+        class _MockNonYoloLive(BaseDetector):
+            def predict_batch(
+                self,
+                images: list[Any],
+                *,
+                imgsz: int = 640,
+                conf: float = 0.25,
+                iou: float = 0.45,
+                augment: bool = False,
+            ) -> list[list[PredBox]]:
+                idx = frame_counter["n"]
+                frame_counter["n"] += 1
+                # Warmup (first 10 frames = 1.0s): empty scene
+                if idx < 10:
+                    return [[] for _ in images]
+                return [
+                    [
+                        (0, 80.0, 40.0, 150.0, 210.0, 0.92),
+                        (2, 120.0, 190.0, 145.0, 215.0, 0.85),
+                    ]
+                    for _ in images
+                ]
+
+        rec_root = tmp_path / "live_rec"
+        rc = live_main(
+            [
+                "--backend",
+                "mock_non_yolo_live",
+                "--model",
+                "mock_weights.bin",
+                "--source",
+                str(video_path),
+                "--warmup-sec",
+                "1.0",
+                "--tier1-sec",
+                "1.5",
+                "--tier2-sec",
+                "5.0",
+                "--device",
+                "cpu",
+                "--record-dir",
+                str(rec_root),
+                "--no-display",
+            ]
+        )
+        assert rc == 0
+        sessions = list(rec_root.glob("session_*"))
+        assert len(sessions) == 1
+        events = [
+            json.loads(ln)
+            for ln in (sessions[0] / "events.jsonl").read_text(encoding="utf-8").splitlines()
+            if ln.strip()
+        ]
+        assert len(events) == 1
+        assert events[0]["tier"] == "TIER1_LITTER_DROPPED"
+
+
+class TestONNXAdapter:
+    def test_decode_onnx_e2e_and_auto_dispatch(self) -> None:
+        # E2E format (1, N, 6): [x1, y1, x2, y2, conf, cls]
+        e2e_raw = np.array(
+            [
+                [
+                    [100.0, 100.0, 180.0, 220.0, 0.91, 0.0],
+                    [300.0, 300.0, 340.0, 340.0, 0.12, 2.0],  # below conf
+                    [200.0, 260.0, 250.0, 310.0, 0.77, 2.0],
+                ]
+            ],
+            dtype=np.float32,
+        )
+        dets = decode_onnx_e2e_output(e2e_raw, orig_w=640, orig_h=640, imgsz=640, conf_thresh=0.25)
+        assert len(dets) == 2
+        assert dets[0][0] == 0 and dets[0][5] == pytest.approx(0.91)
+        assert dets[1][0] == 2 and dets[1][5] == pytest.approx(0.77)
+
+        auto_e2e = decode_onnx_auto(e2e_raw, orig_w=640, orig_h=640, imgsz=640, conf_thresh=0.25)
+        assert auto_e2e == dets
+
+        # YOLO format (1, 7, 2)
+        yolo_raw = np.zeros((1, 7, 2), dtype=np.float32)
+        yolo_raw[0, :, 0] = [100.0, 100.0, 40.0, 60.0, 0.88, 0.01, 0.01]
+        auto_yolo = decode_onnx_auto(yolo_raw, orig_w=640, orig_h=640, imgsz=640, conf_thresh=0.25)
+        assert len(auto_yolo) == 1
+        assert auto_yolo[0][0] == 0
+
+    def test_onnx_detector_predict_batch_mocked_session(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        class _FakeMeta:
+            def __init__(self, name: str, shape: list[int]) -> None:
+                self.name = name
+                self.shape = shape
+
+        class _FakeSession:
+            def __init__(self, _path: str, providers: list[str]) -> None:
+                self.providers = providers
+
+            def get_inputs(self) -> list[_FakeMeta]:
+                return [_FakeMeta("images", [1, 3, 640, 640])]
+
+            def get_outputs(self) -> list[_FakeMeta]:
+                return [_FakeMeta("output0", [1, 2, 6])]
+
+            def run(self, _outs: list[str], _feed: dict[str, Any]) -> list[np.ndarray]:
+                return [
+                    np.array(
+                        [[[50.0, 60.0, 150.0, 200.0, 0.90, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]]],
+                        dtype=np.float32,
+                    )
+                ]
+
+        fake_ort = types.ModuleType("onnxruntime")
+        fake_ort.InferenceSession = _FakeSession  # type: ignore[attr-defined]
+        monkeypatch.setitem(sys.modules, "onnxruntime", fake_ort)
+
+        det = ONNXDetector("dummy.onnx", device="cpu")
+        batch = det.predict_batch([np.zeros((640, 640, 3), dtype=np.uint8)], conf=0.25)
+        assert len(batch) == 1
+        assert len(batch[0]) == 1
+        assert batch[0][0][0] == 0
+
+
+class TestRFDETRAdapter:
+    def test_rfdetr_missing_package_raises_helpful_importerror(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        monkeypatch.setitem(sys.modules, "rfdetr", None)  # type: ignore[arg-type]
+        det = RFDETRDetector("rfdetr-nano", device="cpu")
+        with pytest.raises(ImportError, match="pip install rfdetr"):
+            det.predict_batch([np.zeros((64, 64, 3), dtype=np.uint8)])
+
+    def test_rfdetr_predict_and_train_auto_exports_coco(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # Build minimal 1-image YOLO dataset
+        img_dir = tmp_path / "ds" / "images" / "train"
+        lbl_dir = tmp_path / "ds" / "labels" / "train"
+        img_dir.mkdir(parents=True)
+        lbl_dir.mkdir(parents=True)
+        Image.fromarray(np.zeros((100, 100, 3), dtype=np.uint8), mode="RGB").save(img_dir / "a.jpg")
+        (lbl_dir / "a.txt").write_text("2 0.5 0.5 0.2 0.2\n", encoding="utf-8")
+        yaml_path = tmp_path / "ds" / "data.yaml"
+        yaml_path.write_text(
+            f"path: {tmp_path / 'ds'}\ntrain: images/train\nnames:\n  0: person\n  1: vehicle\n  2: litter\n",
+            encoding="utf-8",
+        )
+
+        trained_calls: list[dict[str, Any]] = []
+
+        class _FakeDet:
+            xyxy = np.array([[10.0, 20.0, 40.0, 60.0]], dtype=np.float32)
+            class_id = np.array([2], dtype=np.int32)
+            confidence = np.array([0.88], dtype=np.float32)
+
+        class _FakeRFDETRNano:
+            def __init__(self, **_kwargs: Any) -> None:
+                pass
+
+            def predict(self, _img: Any, threshold: float = 0.25) -> _FakeDet:
+                return _FakeDet()
+
+            def train(self, **kwargs: Any) -> None:
+                trained_calls.append(kwargs)
+
+            def export(self) -> None:
+                pass
+
+        fake_mod = types.ModuleType("rfdetr")
+        fake_mod.RFDETRNano = _FakeRFDETRNano  # type: ignore[attr-defined]
+        monkeypatch.setitem(sys.modules, "rfdetr", fake_mod)
+
+        det = create_detector("rfdetr-nano", backend="auto", device="cpu")
+        preds = det.predict_one(Image.new("RGB", (100, 100)))
+        assert len(preds) == 1 and preds[0][0] == 2
+
+        cfg = TrainConfig(
+            model="rfdetr-nano",
+            data=str(yaml_path),
+            project=str(tmp_path / "exp"),
+            name="run_rfdetr",
+            epochs=2,
+            batch=4,
+            lr0=1e-4,
+        )
+        det.train(cfg)
+        assert len(trained_calls) == 1
+        exported_dir = Path(trained_calls[0]["dataset_dir"])
+        assert (exported_dir / "train" / "_annotations.coco.json").is_file()
+
+
+class TestTrainDetectorCLI:
+    def test_dry_run_auto_and_validation_errors(
+        self, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        rc = train_main(
+            [
+                "--model",
+                "rfdetr-nano",
+                "--data",
+                "configs/dataset_v5.yaml",
+                "--name",
+                "test_rfdetr",
+                "--project",
+                "/Volumes/T7/hobbies/litter-edge-ml/experiments",
+                "--dry-run",
+            ]
+        )
+        assert rc == 0
+        out = capsys.readouterr().out
+        assert "backend=rfdetr" in out
+
+        with pytest.raises(ValueError, match="Unknown detector backend"):
+            train_main(
+                [
+                    "--backend",
+                    "unknown_x",
+                    "--model",
+                    "foo.pt",
+                    "--data",
+                    "configs/dataset_v5.yaml",
+                    "--name",
+                    "bad",
+                    "--dry-run",
+                ]
+            )
+
+        with pytest.raises(ValueError, match="absolute path"):
+            train_main(
+                [
+                    "--model",
+                    "yolo26n.pt",
+                    "--data",
+                    "configs/dataset_v5.yaml",
+                    "--name",
+                    "bad",
+                    "--project",
+                    "relative/experiments",
+                    "--dry-run",
+                ]
+            )

@@ -1,0 +1,223 @@
+{
+  "model": "experiments/exp_006_yolo26n_v4_960/weights/best.pt",
+  "data": "configs/dataset_v4.yaml",
+  "split": "test",
+  "imgsz": 960,
+  "conf": 0.001,
+  "eval_conf": 0.25,
+  "device": "mps",
+  "seed": 42,
+  "num_images": 250,
+  "profiles": {
+    "clean": {
+      "profile": "clean",
+      "num_images": 250,
+      "per_class": {
+        "person": {
+          "AP50": 0.25127741665836006,
+          "precision": 0.5492957746478874,
+          "recall": 0.20689655172413793,
+          "f1": 0.30057803468208094,
+          "tp": 78.0,
+          "fp": 64.0,
+          "fn": 299.0
+        },
+        "vehicle": {
+          "AP50": 0.5060913285037946,
+          "precision": 0.7075,
+          "recall": 0.4387596899224806,
+          "f1": 0.5416267942583732,
+          "tp": 849.0,
+          "fp": 351.0,
+          "fn": 1086.0
+        },
+        "litter": {
+          "AP50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0.0,
+          "fp": 16.0,
+          "fn": 0.0
+        }
+      },
+      "mAP50_all": 0.2524562483873849,
+      "litter_small_recall": 0.0,
+      "hard_neg_fppi": 0.064,
+      "hard_neg_stats": {
+        "zero_gt_images": 250,
+        "total_fp": 16,
+        "fppi": 0.064
+      },
+      "elapsed_ms": 3525.12
+    },
+    "compressed_480p": {
+      "profile": "compressed_480p",
+      "num_images": 250,
+      "per_class": {
+        "person": {
+          "AP50": 0.20972711319068763,
+          "precision": 0.5510204081632653,
+          "recall": 0.14323607427055704,
+          "f1": 0.22736842105263158,
+          "tp": 54.0,
+          "fp": 44.0,
+          "fn": 323.0
+        },
+        "vehicle": {
+          "AP50": 0.4947757892827465,
+          "precision": 0.7267657992565055,
+          "recall": 0.4041343669250646,
+          "f1": 0.5194287612089007,
+          "tp": 782.0,
+          "fp": 294.0,
+          "fn": 1153.0
+        },
+        "litter": {
+          "AP50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0.0,
+          "fp": 8.0,
+          "fn": 0.0
+        }
+      },
+      "mAP50_all": 0.23483430082447806,
+      "litter_small_recall": 0.0,
+      "hard_neg_fppi": 0.032,
+      "hard_neg_stats": {
+        "zero_gt_images": 250,
+        "total_fp": 8,
+        "fppi": 0.032
+      },
+      "elapsed_ms": 4590.27
+    },
+    "motion_blur": {
+      "profile": "motion_blur",
+      "num_images": 250,
+      "per_class": {
+        "person": {
+          "AP50": 0.18463188125611357,
+          "precision": 0.5370370370370371,
+          "recall": 0.07692307692307693,
+          "f1": 0.1345707656612529,
+          "tp": 29.0,
+          "fp": 25.0,
+          "fn": 348.0
+        },
+        "vehicle": {
+          "AP50": 0.482748027819884,
+          "precision": 0.75,
+          "recall": 0.3751937984496124,
+          "f1": 0.5001722356183258,
+          "tp": 726.0,
+          "fp": 242.0,
+          "fn": 1209.0
+        },
+        "litter": {
+          "AP50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0.0,
+          "fp": 10.0,
+          "fn": 0.0
+        }
+      },
+      "mAP50_all": 0.2224599696919992,
+      "litter_small_recall": 0.0,
+      "hard_neg_fppi": 0.04,
+      "hard_neg_stats": {
+        "zero_gt_images": 250,
+        "total_fp": 10,
+        "fppi": 0.04
+      },
+      "elapsed_ms": 5665.78
+    },
+    "low_light_ir": {
+      "profile": "low_light_ir",
+      "num_images": 250,
+      "per_class": {
+        "person": {
+          "AP50": 0.1174148920457447,
+          "precision": 0.45454545454545453,
+          "recall": 0.06631299734748011,
+          "f1": 0.11574074074074076,
+          "tp": 25.0,
+          "fp": 30.0,
+          "fn": 352.0
+        },
+        "vehicle": {
+          "AP50": 0.41802585141662835,
+          "precision": 0.71875,
+          "recall": 0.3209302325581395,
+          "f1": 0.4437299035369775,
+          "tp": 621.0,
+          "fp": 243.0,
+          "fn": 1314.0
+        },
+        "litter": {
+          "AP50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0.0,
+          "fp": 38.0,
+          "fn": 0.0
+        }
+      },
+      "mAP50_all": 0.178480247820791,
+      "litter_small_recall": 0.0,
+      "hard_neg_fppi": 0.152,
+      "hard_neg_stats": {
+        "zero_gt_images": 250,
+        "total_fp": 38,
+        "fppi": 0.152
+      },
+      "elapsed_ms": 8844.48
+    },
+    "combined_worst": {
+      "profile": "combined_worst",
+      "num_images": 250,
+      "per_class": {
+        "person": {
+          "AP50": 0.16406432641901594,
+          "precision": 0.5263157894736842,
+          "recall": 0.07957559681697612,
+          "f1": 0.1382488479262673,
+          "tp": 30.0,
+          "fp": 27.0,
+          "fn": 347.0
+        },
+        "vehicle": {
+          "AP50": 0.454724102270791,
+          "precision": 0.7428884026258206,
+          "recall": 0.3509043927648579,
+          "f1": 0.4766584766584766,
+          "tp": 679.0,
+          "fp": 235.0,
+          "fn": 1256.0
+        },
+        "litter": {
+          "AP50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0.0,
+          "fp": 15.0,
+          "fn": 0.0
+        }
+      },
+      "mAP50_all": 0.206262809563269,
+      "litter_small_recall": 0.0,
+      "hard_neg_fppi": 0.06,
+      "hard_neg_stats": {
+        "zero_gt_images": 250,
+        "total_fp": 15,
+        "fppi": 0.06
+      },
+      "elapsed_ms": 11573.37
+    }
+  }
+}

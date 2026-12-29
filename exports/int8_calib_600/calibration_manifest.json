@@ -1,0 +1,4241 @@
+{
+  "dataset_dir": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5",
+  "output_dir": "/Volumes/T7/hobbies/litter-edge-ml/exports/int8_calib_600",
+  "total_images": 600,
+  "clean_count": 480,
+  "degraded_count": 120,
+  "degraded_frac": 0.2,
+  "imgsz": 640,
+  "seed": 42,
+  "source_counts": {
+    "bdd100k_hf": 50,
+    "coco_val2017": 50,
+    "domestic_trash": 25,
+    "exdark_hf": 50,
+    "garbage_dataset_plusyaml": 50,
+    "garbage_detection_6cls": 50,
+    "plastopol": 50,
+    "plitterstreet": 50,
+    "taco_kaggle": 50,
+    "uavvaste_hf": 50,
+    "uci_no_garbage": 49,
+    "visdrone_det": 49,
+    "waste_detection_yolo": 27
+  },
+  "profile_counts": {
+    "clean": 480,
+    "combined_worst": 30,
+    "compressed_480p": 30,
+    "low_light_ir": 30,
+    "motion_blur": 30
+  },
+  "split_counts": {
+    "val": 600
+  },
+  "compile_scripts": {
+    "jetson_trt": "/Volumes/T7/hobbies/litter-edge-ml/exports/compile_jetson_trt.sh",
+    "hailo_hef": "/Volumes/T7/hobbies/litter-edge-ml/exports/compile_hailo_hef.sh"
+  },
+  "items": [
+    {
+      "filename": "0000_val_bdd100k_hf_017b02cb-477b66fa__000000.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_017b02cb-477b66fa__000000.jpg"
+    },
+    {
+      "filename": "0001_val_coco_val2017_000000565563.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000565563.jpg"
+    },
+    {
+      "filename": "0002_val_domestic_trash_Datacluster-Trash-68-_jpg_rf_6884452cfe29c573a64f2b6875cabfd5.jpg",
+      "source": "domestic_trash",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/domestic_trash_Datacluster-Trash-68-_jpg_rf_6884452cfe29c573a64f2b6875cabfd5.jpg"
+    },
+    {
+      "filename": "0003_val_exdark_hf_2015_02315.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_02315.jpg"
+    },
+    {
+      "filename": "0004_val_garbage_dataset_plusyaml_d97e16d0-R_1209_jpg_rf_7229707d8122361eb275ab5fa3e08409.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_d97e16d0-R_1209_jpg_rf_7229707d8122361eb275ab5fa3e08409.jpg"
+    },
+    {
+      "filename": "0005_val_garbage_detection_6cls_biodegradable2129_jpeg_rf_ac989134870cb152188088583c6db652.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable2129_jpeg_rf_ac989134870cb152188088583c6db652.jpg"
+    },
+    {
+      "filename": "0006_val_plastopol_304692.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_304692.jpg"
+    },
+    {
+      "filename": "0007_val_plitterstreet_Rangsit_2021_GX014613_38.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Rangsit_2021_GX014613_38.jpg"
+    },
+    {
+      "filename": "0008_val_taco_kaggle_batch_13_000054.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_13_000054.jpg"
+    },
+    {
+      "filename": "0009_val_uavvaste_hf_BATCH_d07_img_2720.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_BATCH_d07_img_2720.jpg"
+    },
+    {
+      "filename": "0010_val_uci_no_garbage_Img_303.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_303.jpg"
+    },
+    {
+      "filename": "0011_val_visdrone_det_9999960_00000_d_0000119.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999960_00000_d_0000119.jpg"
+    },
+    {
+      "filename": "0012_val_waste_detection_yolo_1570_DJI_0824_459_4494_BL_jpg_rf_25993c5f7f6ec9732b2714018b6fd4e0.jpg",
+      "source": "waste_detection_yolo",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/waste_detection_yolo_1570_DJI_0824_459_4494_BL_jpg_rf_25993c5f7f6ec9732b2714018b6fd4e0.jpg"
+    },
+    {
+      "filename": "0013_val_bdd100k_hf_009b0eb2-bbef939f__000100.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_009b0eb2-bbef939f__000100.jpg"
+    },
+    {
+      "filename": "0014_val_coco_val2017_000000099054.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000099054.jpg"
+    },
+    {
+      "filename": "0015_val_domestic_trash_Datacluster-Trash-138-_jpg_rf_37f2fa14df80f843ff47bda37720bc8d.jpg",
+      "source": "domestic_trash",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/domestic_trash_Datacluster-Trash-138-_jpg_rf_37f2fa14df80f843ff47bda37720bc8d.jpg"
+    },
+    {
+      "filename": "0016_val_exdark_hf_2015_00587.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_00587.jpg"
+    },
+    {
+      "filename": "0017_val_garbage_dataset_plusyaml_215e57a4-AluCan417_jpg_rf_e0b4ec7b59f92e4dca8f0f63780b34e1.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_215e57a4-AluCan417_jpg_rf_e0b4ec7b59f92e4dca8f0f63780b34e1.jpg"
+    },
+    {
+      "filename": "0018_val_garbage_detection_6cls_biodegradable893_jpg_rf_66dc9af6be9b623a07fc031726b15ea6.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable893_jpg_rf_66dc9af6be9b623a07fc031726b15ea6.jpg"
+    },
+    {
+      "filename": "0019_val_plastopol_263718.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_263718.jpg"
+    },
+    {
+      "filename": "0020_val_plitterstreet_Chiangrai_2021_GH010126_121.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Chiangrai_2021_GH010126_121.jpg"
+    },
+    {
+      "filename": "0021_val_taco_kaggle_batch_5_000107.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_5_000107.jpg"
+    },
+    {
+      "filename": "0022_val_uavvaste_hf_BATCH_s03_img_840.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_BATCH_s03_img_840.jpg"
+    },
+    {
+      "filename": "0023_val_uci_no_garbage_Img_360.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_360.jpg"
+    },
+    {
+      "filename": "0024_val_visdrone_det_0000016_01352_d_0000069.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_0000016_01352_d_0000069.jpg"
+    },
+    {
+      "filename": "0025_val_waste_detection_yolo_260_DJI_0961_14_146_TR_jpg_rf_8d28c2f031b559c2978bbd1c63f4f2c5.jpg",
+      "source": "waste_detection_yolo",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/waste_detection_yolo_260_DJI_0961_14_146_TR_jpg_rf_8d28c2f031b559c2978bbd1c63f4f2c5.jpg"
+    },
+    {
+      "filename": "0026_val_bdd100k_hf_01d250e0-8352d1f1__000100.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_01d250e0-8352d1f1__000100.jpg"
+    },
+    {
+      "filename": "0027_val_coco_val2017_000000453166.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000453166.jpg"
+    },
+    {
+      "filename": "0028_val_domestic_trash_Datacluster-Trash-90-_jpg_rf_46c51524c347a2fcd14be677de5198fa.jpg",
+      "source": "domestic_trash",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/domestic_trash_Datacluster-Trash-90-_jpg_rf_46c51524c347a2fcd14be677de5198fa.jpg"
+    },
+    {
+      "filename": "0029_val_exdark_hf_2015_06690.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_06690.jpg"
+    },
+    {
+      "filename": "0030_val_garbage_dataset_plusyaml_IMG_20231029_192958_jpg_rf_0d1753e0fa0a2112520345ac90c200ee.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG_20231029_192958_jpg_rf_0d1753e0fa0a2112520345ac90c200ee.jpg"
+    },
+    {
+      "filename": "0031_val_garbage_detection_6cls_plastic767_jpg_rf_1abfd4215cbb69235d5857cfb800e421.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_plastic767_jpg_rf_1abfd4215cbb69235d5857cfb800e421.jpg"
+    },
+    {
+      "filename": "0032_val_plastopol_333475.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_333475.jpg"
+    },
+    {
+      "filename": "0033_val_plitterstreet_Rangsit_2021_GX124613_25.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Rangsit_2021_GX124613_25.jpg"
+    },
+    {
+      "filename": "0034_val_taco_kaggle_batch_8_000066.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_8_000066.jpg"
+    },
+    {
+      "filename": "0035_val_uavvaste_hf_GOPR0049.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_GOPR0049.jpg"
+    },
+    {
+      "filename": "0036_val_uci_no_garbage_Img_424.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_424.jpg"
+    },
+    {
+      "filename": "0037_val_visdrone_det_0000046_00000_d_0000087.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_0000046_00000_d_0000087.jpg"
+    },
+    {
+      "filename": "0038_val_waste_detection_yolo_304_DJI_0962_128_1109_BL_jpg_rf_44f49ea4892f520a35e92947174a6b43.jpg",
+      "source": "waste_detection_yolo",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/waste_detection_yolo_304_DJI_0962_128_1109_BL_jpg_rf_44f49ea4892f520a35e92947174a6b43.jpg"
+    },
+    {
+      "filename": "0039_val_bdd100k_hf_01460ec4-ae03e419__000100.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_01460ec4-ae03e419__000100.jpg"
+    },
+    {
+      "filename": "0040_val_coco_val2017_000000445602.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000445602.jpg"
+    },
+    {
+      "filename": "0041_val_domestic_trash_Datacluster-Trash-33-_jpg_rf_f865aef9dd31549412c09018b975cafa.jpg",
+      "source": "domestic_trash",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/domestic_trash_Datacluster-Trash-33-_jpg_rf_f865aef9dd31549412c09018b975cafa.jpg"
+    },
+    {
+      "filename": "0042_val_exdark_hf_2015_03010.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_03010.jpg"
+    },
+    {
+      "filename": "0043_val_garbage_dataset_plusyaml_IMG_20231029_184738_jpg_rf_d06808ec8dc895d0212109abe4361d29.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG_20231029_184738_jpg_rf_d06808ec8dc895d0212109abe4361d29.jpg"
+    },
+    {
+      "filename": "0044_val_garbage_detection_6cls_biodegradable1733_jpg_rf_9d91bd02360f7692dc03ca1294074241.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable1733_jpg_rf_9d91bd02360f7692dc03ca1294074241.jpg"
+    },
+    {
+      "filename": "0045_val_plastopol_329015.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_329015.jpg"
+    },
+    {
+      "filename": "0046_val_plitterstreet_Chiangrai_2021_GH010101_259.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Chiangrai_2021_GH010101_259.jpg"
+    },
+    {
+      "filename": "0047_val_taco_kaggle_batch_1_000047.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_1_000047.jpg"
+    },
+    {
+      "filename": "0048_val_uavvaste_hf_BATCH_s04_img_9360.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_BATCH_s04_img_9360.jpg"
+    },
+    {
+      "filename": "0049_val_uci_no_garbage_Img_375_18d22984.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_375_18d22984.jpg"
+    },
+    {
+      "filename": "0050_val_visdrone_det_0000139_00012_d_0000001.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_0000139_00012_d_0000001.jpg"
+    },
+    {
+      "filename": "0051_val_waste_detection_yolo_314_DJI_0965_8_120_TR_jpg_rf_416efbe87416098aa4b1bad1ee966069.jpg",
+      "source": "waste_detection_yolo",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/waste_detection_yolo_314_DJI_0965_8_120_TR_jpg_rf_416efbe87416098aa4b1bad1ee966069.jpg"
+    },
+    {
+      "filename": "0052_val_bdd100k_hf_01746216-f3e9e455__000100.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_01746216-f3e9e455__000100.jpg"
+    },
+    {
+      "filename": "0053_val_coco_val2017_000000404805.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000404805.jpg"
+    },
+    {
+      "filename": "0054_val_domestic_trash_Datacluster-Trash-172-_jpg_rf_3d89c6dd01b7e82e2c6249c146a83621.jpg",
+      "source": "domestic_trash",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/domestic_trash_Datacluster-Trash-172-_jpg_rf_3d89c6dd01b7e82e2c6249c146a83621.jpg"
+    },
+    {
+      "filename": "0055_val_exdark_hf_2015_00584.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_00584.jpg"
+    },
+    {
+      "filename": "0056_val_garbage_dataset_plusyaml_IMG20231029200010_01_jpg_rf_52ba2dca99aaed77163ff997fce0acfc.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG20231029200010_01_jpg_rf_52ba2dca99aaed77163ff997fce0acfc.jpg"
+    },
+    {
+      "filename": "0057_val_garbage_detection_6cls_biodegradable1156_jpg_rf_6dc8820ee7c5dcc5f9270607b2cfdde0.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable1156_jpg_rf_6dc8820ee7c5dcc5f9270607b2cfdde0.jpg"
+    },
+    {
+      "filename": "0058_val_plastopol_228944.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_228944.jpg"
+    },
+    {
+      "filename": "0059_val_plitterstreet_Rangsit_2021_GX124613_40.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Rangsit_2021_GX124613_40.jpg"
+    },
+    {
+      "filename": "0060_val_taco_kaggle_batch_12_000087.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_12_000087.jpg"
+    },
+    {
+      "filename": "0061_val_uavvaste_hf_batch_s02_img_71.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_batch_s02_img_71.jpg"
+    },
+    {
+      "filename": "0062_val_uci_no_garbage_Img_563.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_563.jpg"
+    },
+    {
+      "filename": "0063_val_visdrone_det_0000261_02801_d_0000129.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_0000261_02801_d_0000129.jpg"
+    },
+    {
+      "filename": "0064_val_waste_detection_yolo_722_DJI_0824_459_4494_TR_jpg_rf_d7b0f9f272b9ad7879398828c3b2bb16.jpg",
+      "source": "waste_detection_yolo",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/waste_detection_yolo_722_DJI_0824_459_4494_TR_jpg_rf_d7b0f9f272b9ad7879398828c3b2bb16.jpg"
+    },
+    {
+      "filename": "0065_val_bdd100k_hf_01f618c6-82cfe9c3__000050.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_01f618c6-82cfe9c3__000050.jpg"
+    },
+    {
+      "filename": "0066_val_coco_val2017_000000017436.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000017436.jpg"
+    },
+    {
+      "filename": "0067_val_domestic_trash_Datacluster-Trash-228-_jpg_rf_309119f9c0d77c8293dc65b1fdf74f31.jpg",
+      "source": "domestic_trash",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/domestic_trash_Datacluster-Trash-228-_jpg_rf_309119f9c0d77c8293dc65b1fdf74f31.jpg"
+    },
+    {
+      "filename": "0068_val_exdark_hf_2015_00636.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_00636.jpg"
+    },
+    {
+      "filename": "0069_val_garbage_dataset_plusyaml_b1cf6424-R_179_jpg_rf_89b9e863ca16aaeb0431ffea0745c66e.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_b1cf6424-R_179_jpg_rf_89b9e863ca16aaeb0431ffea0745c66e.jpg"
+    },
+    {
+      "filename": "0070_val_garbage_detection_6cls_biodegradable1356_jpg_rf_128fe1e33f19aaf6c2304125934a7c18.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable1356_jpg_rf_128fe1e33f19aaf6c2304125934a7c18.jpg"
+    },
+    {
+      "filename": "0071_val_plastopol_259228.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_259228.jpg"
+    },
+    {
+      "filename": "0072_val_plitterstreet_ATT187_339CCD08-1557-467E-AD17-E48B854558EA.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_ATT187_339CCD08-1557-467E-AD17-E48B854558EA.jpg"
+    },
+    {
+      "filename": "0073_val_taco_kaggle_batch_15_000038.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_15_000038.jpg"
+    },
+    {
+      "filename": "0074_val_uavvaste_hf_batch_05_img_2360.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_batch_05_img_2360.jpg"
+    },
+    {
+      "filename": "0075_val_uci_no_garbage_Img_9.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_9.jpg"
+    },
+    {
+      "filename": "0076_val_visdrone_det_9999998_00188_d_0000151.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999998_00188_d_0000151.jpg"
+    },
+    {
+      "filename": "0077_val_waste_detection_yolo_3559_DJI_0965_79_680_BC_jpg_rf_df0a1a15196da37df3f2ab6619b71daf.jpg",
+      "source": "waste_detection_yolo",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/waste_detection_yolo_3559_DJI_0965_79_680_BC_jpg_rf_df0a1a15196da37df3f2ab6619b71daf.jpg"
+    },
+    {
+      "filename": "0078_val_bdd100k_hf_006fdb67-f4820206__000050.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_006fdb67-f4820206__000050.jpg"
+    },
+    {
+      "filename": "0079_val_coco_val2017_000000284698.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000284698.jpg"
+    },
+    {
+      "filename": "0080_val_domestic_trash_Datacluster-Trash-3-_jpg_rf_783d78659355b78cddee0bf476ea0ec6.jpg",
+      "source": "domestic_trash",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/domestic_trash_Datacluster-Trash-3-_jpg_rf_783d78659355b78cddee0bf476ea0ec6.jpg"
+    },
+    {
+      "filename": "0081_val_exdark_hf_2015_06358.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_06358.jpg"
+    },
+    {
+      "filename": "0082_val_garbage_dataset_plusyaml_2165332a-R_4197_jpg_rf_cafc7d80af21a1f2cb09323d27277600.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_2165332a-R_4197_jpg_rf_cafc7d80af21a1f2cb09323d27277600.jpg"
+    },
+    {
+      "filename": "0083_val_garbage_detection_6cls_biodegradable1225_jpg_rf_d951a79f56d70a48187a3548de65466e.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable1225_jpg_rf_d951a79f56d70a48187a3548de65466e.jpg"
+    },
+    {
+      "filename": "0084_val_plastopol_332319.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_332319.jpg"
+    },
+    {
+      "filename": "0085_val_plitterstreet_Taladthai_2021_GX044430_121.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Taladthai_2021_GX044430_121.jpg"
+    },
+    {
+      "filename": "0086_val_taco_kaggle_batch_10_000034.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_10_000034.jpg"
+    },
+    {
+      "filename": "0087_val_uavvaste_hf_BATCH_d08_img_2640.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_BATCH_d08_img_2640.jpg"
+    },
+    {
+      "filename": "0088_val_uci_no_garbage_Img_206_6f17bbbe.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_206_6f17bbbe.jpg"
+    },
+    {
+      "filename": "0089_val_visdrone_det_0000022_01251_d_0000007.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_0000022_01251_d_0000007.jpg"
+    },
+    {
+      "filename": "0090_val_waste_detection_yolo_1112_DJI_0823_198_1910_TL_jpg_rf_b9c937e900fed8bea72b79da4e578c83.jpg",
+      "source": "waste_detection_yolo",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/waste_detection_yolo_1112_DJI_0823_198_1910_TL_jpg_rf_b9c937e900fed8bea72b79da4e578c83.jpg"
+    },
+    {
+      "filename": "0091_val_bdd100k_hf_010526ea-98dc9803__000050.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_010526ea-98dc9803__000050.jpg"
+    },
+    {
+      "filename": "0092_val_coco_val2017_000000070774.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000070774.jpg"
+    },
+    {
+      "filename": "0093_val_domestic_trash_Datacluster-Trash-125-_jpg_rf_a8eda5d98a69a99966062b3a367267d7.jpg",
+      "source": "domestic_trash",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/domestic_trash_Datacluster-Trash-125-_jpg_rf_a8eda5d98a69a99966062b3a367267d7.jpg"
+    },
+    {
+      "filename": "0094_val_exdark_hf_2015_00330.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_00330.jpg"
+    },
+    {
+      "filename": "0095_val_garbage_dataset_plusyaml_IMG20231029161209_01_jpg_rf_341483ce80bf055d5488fbf3e2b711f8.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG20231029161209_01_jpg_rf_341483ce80bf055d5488fbf3e2b711f8.jpg"
+    },
+    {
+      "filename": "0096_val_garbage_detection_6cls_biodegradable1728_jpg_rf_763716b31056942b23bfce4deba8e37b.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable1728_jpg_rf_763716b31056942b23bfce4deba8e37b.jpg"
+    },
+    {
+      "filename": "0097_val_plastopol_320607.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_320607.jpg"
+    },
+    {
+      "filename": "0098_val_plitterstreet_ATT57_image3.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_ATT57_image3.jpg"
+    },
+    {
+      "filename": "0099_val_taco_kaggle_batch_6_000098.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_6_000098.jpg"
+    },
+    {
+      "filename": "0100_val_uavvaste_hf_batch_s01_img_2880.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_batch_s01_img_2880.jpg"
+    },
+    {
+      "filename": "0101_val_uci_no_garbage_Img_221_634ccbf1.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_221_634ccbf1.jpg"
+    },
+    {
+      "filename": "0102_val_visdrone_det_9999953_00000_d_0000004.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999953_00000_d_0000004.jpg"
+    },
+    {
+      "filename": "0103_val_waste_detection_yolo_490_DJI_0961_23_227_BR_jpg_rf_55bde0507e10386992aa41ed48318de5.jpg",
+      "source": "waste_detection_yolo",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/waste_detection_yolo_490_DJI_0961_23_227_BR_jpg_rf_55bde0507e10386992aa41ed48318de5.jpg"
+    },
+    {
+      "filename": "0104_val_bdd100k_hf_006a4209-286a5664__000100.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_006a4209-286a5664__000100.jpg"
+    },
+    {
+      "filename": "0105_val_coco_val2017_000000079034.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000079034.jpg"
+    },
+    {
+      "filename": "0106_val_domestic_trash_Datacluster-Trash-74-_jpg_rf_4b6f916bd6db4c84329c0a074854fc70.jpg",
+      "source": "domestic_trash",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/domestic_trash_Datacluster-Trash-74-_jpg_rf_4b6f916bd6db4c84329c0a074854fc70.jpg"
+    },
+    {
+      "filename": "0107_val_exdark_hf_2015_00225.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_00225.jpg"
+    },
+    {
+      "filename": "0108_val_garbage_dataset_plusyaml_IMG_20240118_132757_jpg_rf_e8aae899b8a8eb453ca0b3949cedb800.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG_20240118_132757_jpg_rf_e8aae899b8a8eb453ca0b3949cedb800.jpg"
+    },
+    {
+      "filename": "0109_val_garbage_detection_6cls_biodegradable2224_jpeg_rf_0f1785197fe76c1bb691921adb5ce4e9.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable2224_jpeg_rf_0f1785197fe76c1bb691921adb5ce4e9.jpg"
+    },
+    {
+      "filename": "0110_val_plastopol_303659.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_303659.jpg"
+    },
+    {
+      "filename": "0111_val_plitterstreet_Rangsit_2021_GX124613_45.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Rangsit_2021_GX124613_45.jpg"
+    },
+    {
+      "filename": "0112_val_taco_kaggle_batch_9_000069.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_9_000069.jpg"
+    },
+    {
+      "filename": "0113_val_uavvaste_hf_batch_02_img_1140.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_batch_02_img_1140.jpg"
+    },
+    {
+      "filename": "0114_val_uci_no_garbage_Img_7.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_7.jpg"
+    },
+    {
+      "filename": "0115_val_visdrone_det_9999937_00000_d_0000158.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999937_00000_d_0000158.jpg"
+    },
+    {
+      "filename": "0116_val_waste_detection_yolo_1937_DJI_0824_459_4494_BR_jpg_rf_7d40314861f64d28badbc8fe29bf43a2.jpg",
+      "source": "waste_detection_yolo",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/waste_detection_yolo_1937_DJI_0824_459_4494_BR_jpg_rf_7d40314861f64d28badbc8fe29bf43a2.jpg"
+    },
+    {
+      "filename": "0117_val_bdd100k_hf_01bfe142-6e234db0__000100.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_01bfe142-6e234db0__000100.jpg"
+    },
+    {
+      "filename": "0118_val_coco_val2017_000000362682.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000362682.jpg"
+    },
+    {
+      "filename": "0119_val_domestic_trash_Datacluster-Trash-70-_jpg_rf_892999160c3f41b133f002aa348efa00.jpg",
+      "source": "domestic_trash",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/domestic_trash_Datacluster-Trash-70-_jpg_rf_892999160c3f41b133f002aa348efa00.jpg"
+    },
+    {
+      "filename": "0120_val_exdark_hf_2015_02448.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_02448.jpg"
+    },
+    {
+      "filename": "0121_val_garbage_dataset_plusyaml_f3c39f8d-R_695_jpg_rf_9a8c7a68cb446445be0ea8081c968edb.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_f3c39f8d-R_695_jpg_rf_9a8c7a68cb446445be0ea8081c968edb.jpg"
+    },
+    {
+      "filename": "0122_val_garbage_detection_6cls_biodegradable512_jpg_rf_7d1ffa957f0d1b09ff72859920eb2097.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable512_jpg_rf_7d1ffa957f0d1b09ff72859920eb2097.jpg"
+    },
+    {
+      "filename": "0123_val_plastopol_259573.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_259573.jpg"
+    },
+    {
+      "filename": "0124_val_plitterstreet_Rangsit_2021_GX124613_17.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Rangsit_2021_GX124613_17.jpg"
+    },
+    {
+      "filename": "0125_val_taco_kaggle_batch_8_000050.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_8_000050.jpg"
+    },
+    {
+      "filename": "0126_val_uavvaste_hf_BATCH_d08_img_1060.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_BATCH_d08_img_1060.jpg"
+    },
+    {
+      "filename": "0127_val_uci_no_garbage_Img_10.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_10.jpg"
+    },
+    {
+      "filename": "0128_val_visdrone_det_9999965_00000_d_0000071.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999965_00000_d_0000071.jpg"
+    },
+    {
+      "filename": "0129_val_waste_detection_yolo_912_DJI_0961_243_2106_TL_jpg_rf_3c307748a45a31e131624f0f105c534c.jpg",
+      "source": "waste_detection_yolo",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/waste_detection_yolo_912_DJI_0961_243_2106_TL_jpg_rf_3c307748a45a31e131624f0f105c534c.jpg"
+    },
+    {
+      "filename": "0130_val_bdd100k_hf_003baca5-70c87fc6__000050.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_003baca5-70c87fc6__000050.jpg"
+    },
+    {
+      "filename": "0131_val_coco_val2017_000000013348.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000013348.jpg"
+    },
+    {
+      "filename": "0132_val_domestic_trash_Datacluster-Trash-195-_jpg_rf_7c7df8191d17c71a9ea56be9eb069480.jpg",
+      "source": "domestic_trash",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/domestic_trash_Datacluster-Trash-195-_jpg_rf_7c7df8191d17c71a9ea56be9eb069480.jpg"
+    },
+    {
+      "filename": "0133_val_exdark_hf_2015_05858.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_05858.jpg"
+    },
+    {
+      "filename": "0134_val_garbage_dataset_plusyaml_IMG_20231029_174355_jpg_rf_2698e3dff975837fb7779a566f99707a.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG_20231029_174355_jpg_rf_2698e3dff975837fb7779a566f99707a.jpg"
+    },
+    {
+      "filename": "0135_val_garbage_detection_6cls_paper1230_jpg_rf_29a95d9839e17dd1e4b822fbb360074e.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_paper1230_jpg_rf_29a95d9839e17dd1e4b822fbb360074e.jpg"
+    },
+    {
+      "filename": "0136_val_plastopol_220386.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_220386.jpg"
+    },
+    {
+      "filename": "0137_val_plitterstreet_ATT133_20200215_084025.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_ATT133_20200215_084025.jpg"
+    },
+    {
+      "filename": "0138_val_taco_kaggle_batch_5_000074.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_5_000074.jpg"
+    },
+    {
+      "filename": "0139_val_uavvaste_hf_batch_01_frame_16.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_batch_01_frame_16.jpg"
+    },
+    {
+      "filename": "0140_val_uci_no_garbage_Img_530.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_530.jpg"
+    },
+    {
+      "filename": "0141_val_visdrone_det_9999945_00000_d_0000088.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999945_00000_d_0000088.jpg"
+    },
+    {
+      "filename": "0142_val_waste_detection_yolo_113_DJI_0965_68_516_TL_jpg_rf_051c8092dd03b64bf9943071ae2b120f.jpg",
+      "source": "waste_detection_yolo",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/waste_detection_yolo_113_DJI_0965_68_516_TL_jpg_rf_051c8092dd03b64bf9943071ae2b120f.jpg"
+    },
+    {
+      "filename": "0143_val_bdd100k_hf_013b7dd3-0b902c12__000000.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_013b7dd3-0b902c12__000000.jpg"
+    },
+    {
+      "filename": "0144_val_coco_val2017_000000276284.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000276284.jpg"
+    },
+    {
+      "filename": "0145_val_domestic_trash_Datacluster-Trash-130-_jpg_rf_ed1b3d8317bdc36a9ff69e7c10147cb7.jpg",
+      "source": "domestic_trash",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/domestic_trash_Datacluster-Trash-130-_jpg_rf_ed1b3d8317bdc36a9ff69e7c10147cb7.jpg"
+    },
+    {
+      "filename": "0146_val_exdark_hf_2015_06712.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_06712.jpg"
+    },
+    {
+      "filename": "0147_val_garbage_dataset_plusyaml_IMG_20231029_160914_1_jpg_rf_5888d79ecd0446f0aaf074bbe1d2c2cd.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG_20231029_160914_1_jpg_rf_5888d79ecd0446f0aaf074bbe1d2c2cd.jpg"
+    },
+    {
+      "filename": "0148_val_garbage_detection_6cls_biodegradable2033_jpeg_rf_f6160d67d2ed20c0718bba32b16546a0.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable2033_jpeg_rf_f6160d67d2ed20c0718bba32b16546a0.jpg"
+    },
+    {
+      "filename": "0149_val_plastopol_331178.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_331178.jpg"
+    },
+    {
+      "filename": "0150_val_plitterstreet_Chiangrai_2021_GH010132_407.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Chiangrai_2021_GH010132_407.jpg"
+    },
+    {
+      "filename": "0151_val_taco_kaggle_batch_12_000095.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_12_000095.jpg"
+    },
+    {
+      "filename": "0152_val_uavvaste_hf_BATCH_d07_img_2820.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_BATCH_d07_img_2820.jpg"
+    },
+    {
+      "filename": "0153_val_uci_no_garbage_Img_186.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_186.jpg"
+    },
+    {
+      "filename": "0154_val_visdrone_det_9999950_00000_d_0000074.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999950_00000_d_0000074.jpg"
+    },
+    {
+      "filename": "0155_val_waste_detection_yolo_1896_DJI_0823_185_1767_BR_jpg_rf_f3385d710aaf29d3f80c20a4cf74117b.jpg",
+      "source": "waste_detection_yolo",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/waste_detection_yolo_1896_DJI_0823_185_1767_BR_jpg_rf_f3385d710aaf29d3f80c20a4cf74117b.jpg"
+    },
+    {
+      "filename": "0156_val_bdd100k_hf_019c8305-0bb153d0__000050.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_019c8305-0bb153d0__000050.jpg"
+    },
+    {
+      "filename": "0157_val_coco_val2017_000000462756.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000462756.jpg"
+    },
+    {
+      "filename": "0158_val_domestic_trash_Datacluster-Trash-50-_jpg_rf_a3a21aa061e1841dffdb130fcac93ad7.jpg",
+      "source": "domestic_trash",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/domestic_trash_Datacluster-Trash-50-_jpg_rf_a3a21aa061e1841dffdb130fcac93ad7.jpg"
+    },
+    {
+      "filename": "0159_val_exdark_hf_2015_00283.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_00283.jpg"
+    },
+    {
+      "filename": "0160_val_garbage_dataset_plusyaml_IMG20231225193235_01_jpg_rf_f370c5bf070d026ff62c70f679f6060f.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG20231225193235_01_jpg_rf_f370c5bf070d026ff62c70f679f6060f.jpg"
+    },
+    {
+      "filename": "0161_val_garbage_detection_6cls_glass2408_jpg_rf_7e4685068dcb4ac68de939ff9b47ac19.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_glass2408_jpg_rf_7e4685068dcb4ac68de939ff9b47ac19.jpg"
+    },
+    {
+      "filename": "0162_val_plastopol_298345.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_298345.jpg"
+    },
+    {
+      "filename": "0163_val_plitterstreet_Rangsit_2021_GX014613_60.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Rangsit_2021_GX014613_60.jpg"
+    },
+    {
+      "filename": "0164_val_taco_kaggle_batch_3_IMG_4916.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_3_IMG_4916.jpg"
+    },
+    {
+      "filename": "0165_val_uavvaste_hf_GOPR0042.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_GOPR0042.jpg"
+    },
+    {
+      "filename": "0166_val_uci_no_garbage_Img_143_67dae94d.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_143_67dae94d.jpg"
+    },
+    {
+      "filename": "0167_val_visdrone_det_9999951_00000_d_0000137.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999951_00000_d_0000137.jpg"
+    },
+    {
+      "filename": "0168_val_waste_detection_yolo_3520_DJI_0961_193_1608_TL_jpg_rf_0b12b09864ff971bbbfe3fe317bdaf27.jpg",
+      "source": "waste_detection_yolo",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/waste_detection_yolo_3520_DJI_0961_193_1608_TL_jpg_rf_0b12b09864ff971bbbfe3fe317bdaf27.jpg"
+    },
+    {
+      "filename": "0169_val_bdd100k_hf_014b8fc3-532a0660__000000.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_014b8fc3-532a0660__000000.jpg"
+    },
+    {
+      "filename": "0170_val_coco_val2017_000000490125.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000490125.jpg"
+    },
+    {
+      "filename": "0171_val_domestic_trash_Datacluster-Trash-146-_jpg_rf_f693e4910f620884a0cde62d49b1e0d7.jpg",
+      "source": "domestic_trash",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/domestic_trash_Datacluster-Trash-146-_jpg_rf_f693e4910f620884a0cde62d49b1e0d7.jpg"
+    },
+    {
+      "filename": "0172_val_exdark_hf_2015_05417.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_05417.jpg"
+    },
+    {
+      "filename": "0173_val_garbage_dataset_plusyaml_IMG20231225192916_BURST001_COVER_jpg_rf_76c47b5519250527b5baa532ab9cfa2e.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG20231225192916_BURST001_COVER_jpg_rf_76c47b5519250527b5baa532ab9cfa2e.jpg"
+    },
+    {
+      "filename": "0174_val_garbage_detection_6cls_biodegradable1672_jpg_rf_883d011cc822f733794d1800ae17d053.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable1672_jpg_rf_883d011cc822f733794d1800ae17d053.jpg"
+    },
+    {
+      "filename": "0175_val_plastopol_123834.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_123834.jpg"
+    },
+    {
+      "filename": "0176_val_plitterstreet_Chiangrai_2021_GH020110_96.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Chiangrai_2021_GH020110_96.jpg"
+    },
+    {
+      "filename": "0177_val_taco_kaggle_batch_1_000085.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_1_000085.jpg"
+    },
+    {
+      "filename": "0178_val_uavvaste_hf_BATCH_d07_img_4430.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_BATCH_d07_img_4430.jpg"
+    },
+    {
+      "filename": "0179_val_uci_no_garbage_Img_312.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_312.jpg"
+    },
+    {
+      "filename": "0180_val_visdrone_det_9999997_00000_d_0000051.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999997_00000_d_0000051.jpg"
+    },
+    {
+      "filename": "0181_val_waste_detection_yolo_3814_DJI_0823_61_636_TC_jpg_rf_d78f53a3de45ad0a13bc8af2a4fcca8b.jpg",
+      "source": "waste_detection_yolo",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/waste_detection_yolo_3814_DJI_0823_61_636_TC_jpg_rf_d78f53a3de45ad0a13bc8af2a4fcca8b.jpg"
+    },
+    {
+      "filename": "0182_val_bdd100k_hf_0135c724-b8bd0434__000050.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_0135c724-b8bd0434__000050.jpg"
+    },
+    {
+      "filename": "0183_val_coco_val2017_000000263463.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000263463.jpg"
+    },
+    {
+      "filename": "0184_val_domestic_trash_Datacluster-Trash-158-_jpg_rf_674da655a4da8dfdd92af85b41411601.jpg",
+      "source": "domestic_trash",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/domestic_trash_Datacluster-Trash-158-_jpg_rf_674da655a4da8dfdd92af85b41411601.jpg"
+    },
+    {
+      "filename": "0185_val_exdark_hf_2015_05863.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_05863.jpg"
+    },
+    {
+      "filename": "0186_val_garbage_dataset_plusyaml_IMG_20231029_135830_jpg_rf_ed17ca55fdba378f451dce96180b05dc.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG_20231029_135830_jpg_rf_ed17ca55fdba378f451dce96180b05dc.jpg"
+    },
+    {
+      "filename": "0187_val_garbage_detection_6cls_cardboard197_jpg_rf_a59dabbeead1e1c2e7b51f1b270d365b.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_cardboard197_jpg_rf_a59dabbeead1e1c2e7b51f1b270d365b.jpg"
+    },
+    {
+      "filename": "0188_val_plastopol_361329.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_361329.jpg"
+    },
+    {
+      "filename": "0189_val_plitterstreet_Rangsit_2021_GX124613_31.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Rangsit_2021_GX124613_31.jpg"
+    },
+    {
+      "filename": "0190_val_taco_kaggle_batch_2_000074.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_2_000074.jpg"
+    },
+    {
+      "filename": "0191_val_uavvaste_hf_BATCH_s04_img_7500.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_BATCH_s04_img_7500.jpg"
+    },
+    {
+      "filename": "0192_val_uci_no_garbage_Img_121_d254f5cf.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_121_d254f5cf.jpg"
+    },
+    {
+      "filename": "0193_val_visdrone_det_0000361_00001_d_0000753.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_0000361_00001_d_0000753.jpg"
+    },
+    {
+      "filename": "0194_val_waste_detection_yolo_802_DJI_0821_364_3696_BR_jpg_rf_e044fc46e92f5c889c1c5ecfdfd2e1bb.jpg",
+      "source": "waste_detection_yolo",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/waste_detection_yolo_802_DJI_0821_364_3696_BR_jpg_rf_e044fc46e92f5c889c1c5ecfdfd2e1bb.jpg"
+    },
+    {
+      "filename": "0195_val_bdd100k_hf_0292ca07-bac7cf32__000050.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_0292ca07-bac7cf32__000050.jpg"
+    },
+    {
+      "filename": "0196_val_coco_val2017_000000355240.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000355240.jpg"
+    },
+    {
+      "filename": "0197_val_domestic_trash_Datacluster-Trash-190-_jpg_rf_15153c7289c2fac926c4df179f58e887.jpg",
+      "source": "domestic_trash",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/domestic_trash_Datacluster-Trash-190-_jpg_rf_15153c7289c2fac926c4df179f58e887.jpg"
+    },
+    {
+      "filename": "0198_val_exdark_hf_2015_05825.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_05825.jpg"
+    },
+    {
+      "filename": "0199_val_garbage_dataset_plusyaml_c324ba53-R_2387_jpg_rf_ffd8a38eef0da08b63e04ae20e8829ad.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_c324ba53-R_2387_jpg_rf_ffd8a38eef0da08b63e04ae20e8829ad.jpg"
+    },
+    {
+      "filename": "0200_val_garbage_detection_6cls_glass2563_jpg_rf_478ef9c8cc1270f81a7feb85fce87f46.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_glass2563_jpg_rf_478ef9c8cc1270f81a7feb85fce87f46.jpg"
+    },
+    {
+      "filename": "0201_val_plastopol_263146.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_263146.jpg"
+    },
+    {
+      "filename": "0202_val_plitterstreet_Rangsit_2021_GX054614_48.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Rangsit_2021_GX054614_48.jpg"
+    },
+    {
+      "filename": "0203_val_taco_kaggle_batch_15_000080.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_15_000080.jpg"
+    },
+    {
+      "filename": "0204_val_uavvaste_hf_BATCH_d07_img_5210.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_BATCH_d07_img_5210.jpg"
+    },
+    {
+      "filename": "0205_val_uci_no_garbage_Img_143.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_143.jpg"
+    },
+    {
+      "filename": "0206_val_visdrone_det_9999981_00000_d_0000069.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999981_00000_d_0000069.jpg"
+    },
+    {
+      "filename": "0207_val_waste_detection_yolo_3214_DJI_0961_214_1846_BL_jpg_rf_c6c00d046607ed8371596b0267c712f0.jpg",
+      "source": "waste_detection_yolo",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/waste_detection_yolo_3214_DJI_0961_214_1846_BL_jpg_rf_c6c00d046607ed8371596b0267c712f0.jpg"
+    },
+    {
+      "filename": "0208_val_bdd100k_hf_00091078-cedbfea7__000130.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_00091078-cedbfea7__000130.jpg"
+    },
+    {
+      "filename": "0209_val_coco_val2017_000000425227.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000425227.jpg"
+    },
+    {
+      "filename": "0210_val_domestic_trash_Datacluster-Trash-11-_jpg_rf_aba27a6f9d4969ffcddae42f7b908e37.jpg",
+      "source": "domestic_trash",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/domestic_trash_Datacluster-Trash-11-_jpg_rf_aba27a6f9d4969ffcddae42f7b908e37.jpg"
+    },
+    {
+      "filename": "0211_val_exdark_hf_2015_06268.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_06268.jpg"
+    },
+    {
+      "filename": "0212_val_garbage_dataset_plusyaml_IMG20231029193217_01_jpg_rf_da3125b857b43e5d68af12190824347b.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG20231029193217_01_jpg_rf_da3125b857b43e5d68af12190824347b.jpg"
+    },
+    {
+      "filename": "0213_val_garbage_detection_6cls_biodegradable802_jpg_rf_4036de71c88f4f54737df74848b162cf.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable802_jpg_rf_4036de71c88f4f54737df74848b162cf.jpg"
+    },
+    {
+      "filename": "0214_val_plastopol_341037.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_341037.jpg"
+    },
+    {
+      "filename": "0215_val_plitterstreet_Rangsit_2021_GX124613_44.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Rangsit_2021_GX124613_44.jpg"
+    },
+    {
+      "filename": "0216_val_taco_kaggle_batch_6_000032.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_6_000032.jpg"
+    },
+    {
+      "filename": "0217_val_uavvaste_hf_batch_04_img_2080.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_batch_04_img_2080.jpg"
+    },
+    {
+      "filename": "0218_val_uci_no_garbage_Img_316.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_316.jpg"
+    },
+    {
+      "filename": "0219_val_visdrone_det_9999945_00000_d_0000068.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999945_00000_d_0000068.jpg"
+    },
+    {
+      "filename": "0220_val_waste_detection_yolo_2006_DJI_0965_101_940_BC_jpg_rf_27799ca21fd963ada51db62849ac1f8a.jpg",
+      "source": "waste_detection_yolo",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/waste_detection_yolo_2006_DJI_0965_101_940_BC_jpg_rf_27799ca21fd963ada51db62849ac1f8a.jpg"
+    },
+    {
+      "filename": "0221_val_bdd100k_hf_00d9e313-7d75bb18__000150.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_00d9e313-7d75bb18__000150.jpg"
+    },
+    {
+      "filename": "0222_val_coco_val2017_000000245448.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000245448.jpg"
+    },
+    {
+      "filename": "0223_val_domestic_trash_Datacluster-Trash-124-_jpg_rf_047a82448185b75005b61928289702cc.jpg",
+      "source": "domestic_trash",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/domestic_trash_Datacluster-Trash-124-_jpg_rf_047a82448185b75005b61928289702cc.jpg"
+    },
+    {
+      "filename": "0224_val_exdark_hf_2015_00384.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_00384.jpg"
+    },
+    {
+      "filename": "0225_val_garbage_dataset_plusyaml_IMG_20231029_171625_1_jpg_rf_e2d62313187f62e93d5079c7565c454c.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG_20231029_171625_1_jpg_rf_e2d62313187f62e93d5079c7565c454c.jpg"
+    },
+    {
+      "filename": "0226_val_garbage_detection_6cls_biodegradable408_jpg_rf_75ed8c9c7bc2d78de69eaed10b606e9f.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable408_jpg_rf_75ed8c9c7bc2d78de69eaed10b606e9f.jpg"
+    },
+    {
+      "filename": "0227_val_plastopol_202435.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_202435.jpg"
+    },
+    {
+      "filename": "0228_val_plitterstreet_Chiangrai_2021_GH010101_258.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Chiangrai_2021_GH010101_258.jpg"
+    },
+    {
+      "filename": "0229_val_taco_kaggle_batch_13_000036.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_13_000036.jpg"
+    },
+    {
+      "filename": "0230_val_uavvaste_hf_BATCH_s05_img_3940.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_BATCH_s05_img_3940.jpg"
+    },
+    {
+      "filename": "0231_val_uci_no_garbage_Img_109.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_109.jpg"
+    },
+    {
+      "filename": "0232_val_visdrone_det_0000222_00001_d_0000001.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_0000222_00001_d_0000001.jpg"
+    },
+    {
+      "filename": "0233_val_waste_detection_yolo_1683_DJI_0821_48_546_TL_jpg_rf_b108f3f68257e166a8a1f891ca931eeb.jpg",
+      "source": "waste_detection_yolo",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/waste_detection_yolo_1683_DJI_0821_48_546_TL_jpg_rf_b108f3f68257e166a8a1f891ca931eeb.jpg"
+    },
+    {
+      "filename": "0234_val_bdd100k_hf_02346f91-aaa4e437__000050.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_02346f91-aaa4e437__000050.jpg"
+    },
+    {
+      "filename": "0235_val_coco_val2017_000000305317.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000305317.jpg"
+    },
+    {
+      "filename": "0236_val_domestic_trash_Datacluster-Trash-110-_jpg_rf_fecac43c6dec6365726cabb60cd00e58.jpg",
+      "source": "domestic_trash",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/domestic_trash_Datacluster-Trash-110-_jpg_rf_fecac43c6dec6365726cabb60cd00e58.jpg"
+    },
+    {
+      "filename": "0237_val_exdark_hf_2015_02738.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_02738.jpg"
+    },
+    {
+      "filename": "0238_val_garbage_dataset_plusyaml_IMG20231029163734_01_jpg_rf_5877ede052da5664a5059241c2563203.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG20231029163734_01_jpg_rf_5877ede052da5664a5059241c2563203.jpg"
+    },
+    {
+      "filename": "0239_val_garbage_detection_6cls_cardboard234_jpg_rf_3e045c713da8b55f47581a010f9a99a5.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_cardboard234_jpg_rf_3e045c713da8b55f47581a010f9a99a5.jpg"
+    },
+    {
+      "filename": "0240_val_plastopol_296872.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_296872.jpg"
+    },
+    {
+      "filename": "0241_val_plitterstreet_Taladthai_2021_GX044430_111.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Taladthai_2021_GX044430_111.jpg"
+    },
+    {
+      "filename": "0242_val_taco_kaggle_batch_1_000056.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_1_000056.jpg"
+    },
+    {
+      "filename": "0243_val_uavvaste_hf_batch_s01_img_1760.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_batch_s01_img_1760.jpg"
+    },
+    {
+      "filename": "0244_val_uci_no_garbage_Img_423_44e7199a.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_423_44e7199a.jpg"
+    },
+    {
+      "filename": "0245_val_visdrone_det_0000287_00001_d_0000759.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_0000287_00001_d_0000759.jpg"
+    },
+    {
+      "filename": "0246_val_waste_detection_yolo_1350_DJI_0821_89_996_TR_jpg_rf_60b3d777ac68edb5e7043eb362289d91.jpg",
+      "source": "waste_detection_yolo",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/waste_detection_yolo_1350_DJI_0821_89_996_TR_jpg_rf_60b3d777ac68edb5e7043eb362289d91.jpg"
+    },
+    {
+      "filename": "0247_val_bdd100k_hf_015bbc07-91083530__000100.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_015bbc07-91083530__000100.jpg"
+    },
+    {
+      "filename": "0248_val_coco_val2017_000000065455.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000065455.jpg"
+    },
+    {
+      "filename": "0249_val_domestic_trash_Datacluster-Trash-112-_jpg_rf_2253db2f5fbbd5c43828937dfd5da6d1.jpg",
+      "source": "domestic_trash",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/domestic_trash_Datacluster-Trash-112-_jpg_rf_2253db2f5fbbd5c43828937dfd5da6d1.jpg"
+    },
+    {
+      "filename": "0250_val_exdark_hf_2015_06102.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_06102.jpg"
+    },
+    {
+      "filename": "0251_val_garbage_dataset_plusyaml_f8e416c5-R_1384_jpg_rf_75ae4b278e4496e8a0126628986685df.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_f8e416c5-R_1384_jpg_rf_75ae4b278e4496e8a0126628986685df.jpg"
+    },
+    {
+      "filename": "0252_val_garbage_detection_6cls_glass1114_jpg_rf_d0682e79823f881eccefcd9c60ecff2f.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_glass1114_jpg_rf_d0682e79823f881eccefcd9c60ecff2f.jpg"
+    },
+    {
+      "filename": "0253_val_plastopol_302939.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_302939.jpg"
+    },
+    {
+      "filename": "0254_val_plitterstreet_Chiangrai_2021_GH010105_203.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Chiangrai_2021_GH010105_203.jpg"
+    },
+    {
+      "filename": "0255_val_taco_kaggle_batch_10_000059.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_10_000059.jpg"
+    },
+    {
+      "filename": "0256_val_uavvaste_hf_batch_05_img_4920.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_batch_05_img_4920.jpg"
+    },
+    {
+      "filename": "0257_val_uci_no_garbage_Img_56.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_56.jpg"
+    },
+    {
+      "filename": "0258_val_visdrone_det_0000312_04201_d_0000435.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_0000312_04201_d_0000435.jpg"
+    },
+    {
+      "filename": "0259_val_waste_detection_yolo_2275_DJI_0961_153_1457_TC_jpg_rf_f7cd7783d2b34d5e381be4b2893f382b.jpg",
+      "source": "waste_detection_yolo",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/waste_detection_yolo_2275_DJI_0961_153_1457_TC_jpg_rf_f7cd7783d2b34d5e381be4b2893f382b.jpg"
+    },
+    {
+      "filename": "0260_val_bdd100k_hf_005c4fd3-cb4d6287__000000.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_005c4fd3-cb4d6287__000000.jpg"
+    },
+    {
+      "filename": "0261_val_coco_val2017_000000523241.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000523241.jpg"
+    },
+    {
+      "filename": "0262_val_domestic_trash_Datacluster-Trash-109-_jpg_rf_1e5cc8660b8ad1c027a2b9ce23e7ea8f.jpg",
+      "source": "domestic_trash",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/domestic_trash_Datacluster-Trash-109-_jpg_rf_1e5cc8660b8ad1c027a2b9ce23e7ea8f.jpg"
+    },
+    {
+      "filename": "0263_val_exdark_hf_2015_02810.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_02810.jpg"
+    },
+    {
+      "filename": "0264_val_garbage_dataset_plusyaml_9670d7b9-AluCan324_jpg_rf_1573f27de02a993d897fb4ce93bd883a.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_9670d7b9-AluCan324_jpg_rf_1573f27de02a993d897fb4ce93bd883a.jpg"
+    },
+    {
+      "filename": "0265_val_garbage_detection_6cls_biodegradable1486_jpg_rf_84e3bd5a94f22adf7904e41f278d9837.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable1486_jpg_rf_84e3bd5a94f22adf7904e41f278d9837.jpg"
+    },
+    {
+      "filename": "0266_val_plastopol_135547.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_135547.jpg"
+    },
+    {
+      "filename": "0267_val_plitterstreet_Chiangrai_2021_GH020112_80.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Chiangrai_2021_GH020112_80.jpg"
+    },
+    {
+      "filename": "0268_val_taco_kaggle_batch_4_000063.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_4_000063.jpg"
+    },
+    {
+      "filename": "0269_val_uavvaste_hf_batch_s02_img_143.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_batch_s02_img_143.jpg"
+    },
+    {
+      "filename": "0270_val_uci_no_garbage_Img_60_db6534f0.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_60_db6534f0.jpg"
+    },
+    {
+      "filename": "0271_val_visdrone_det_0000240_00978_d_0000003.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_0000240_00978_d_0000003.jpg"
+    },
+    {
+      "filename": "0272_val_waste_detection_yolo_387_DJI_0823_20_213_BC_jpg_rf_400d6721400d9e6a9a7cbcab818fec4e.jpg",
+      "source": "waste_detection_yolo",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/waste_detection_yolo_387_DJI_0823_20_213_BC_jpg_rf_400d6721400d9e6a9a7cbcab818fec4e.jpg"
+    },
+    {
+      "filename": "0273_val_bdd100k_hf_020adf31-972bcf64__000000.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_020adf31-972bcf64__000000.jpg"
+    },
+    {
+      "filename": "0274_val_coco_val2017_000000563702.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000563702.jpg"
+    },
+    {
+      "filename": "0275_val_domestic_trash_Datacluster-Trash-98-_jpg_rf_7d3a84759a984427a061a622691e5c43.jpg",
+      "source": "domestic_trash",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/domestic_trash_Datacluster-Trash-98-_jpg_rf_7d3a84759a984427a061a622691e5c43.jpg"
+    },
+    {
+      "filename": "0276_val_exdark_hf_2015_03920.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_03920.jpg"
+    },
+    {
+      "filename": "0277_val_garbage_dataset_plusyaml_IMG20231225192559_jpg_rf_a9cc90c5f2ffe975b731decc07165a3e.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG20231225192559_jpg_rf_a9cc90c5f2ffe975b731decc07165a3e.jpg"
+    },
+    {
+      "filename": "0278_val_garbage_detection_6cls_glass194_jpg_rf_8fb239ae90bdf216797b9173909880de.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_glass194_jpg_rf_8fb239ae90bdf216797b9173909880de.jpg"
+    },
+    {
+      "filename": "0279_val_plastopol_204645.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_204645.jpg"
+    },
+    {
+      "filename": "0280_val_plitterstreet_ATT56_B482947E-AFFF-4621-82C0-1342781B9A1D.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_ATT56_B482947E-AFFF-4621-82C0-1342781B9A1D.jpg"
+    },
+    {
+      "filename": "0281_val_taco_kaggle_batch_6_000010.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_6_000010.jpg"
+    },
+    {
+      "filename": "0282_val_uavvaste_hf_BATCH_d07_img_5780.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_BATCH_d07_img_5780.jpg"
+    },
+    {
+      "filename": "0283_val_uci_no_garbage_Img_203.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_203.jpg"
+    },
+    {
+      "filename": "0284_val_visdrone_det_9999981_00000_d_0000026.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999981_00000_d_0000026.jpg"
+    },
+    {
+      "filename": "0285_val_waste_detection_yolo_3415_DJI_0965_54_456_BL_jpg_rf_96a206a3d789a8386401d0324a5fbbe5.jpg",
+      "source": "waste_detection_yolo",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/waste_detection_yolo_3415_DJI_0965_54_456_BL_jpg_rf_96a206a3d789a8386401d0324a5fbbe5.jpg"
+    },
+    {
+      "filename": "0286_val_bdd100k_hf_0000f77c-6257be58__000050.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_0000f77c-6257be58__000050.jpg"
+    },
+    {
+      "filename": "0287_val_coco_val2017_000000110784.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000110784.jpg"
+    },
+    {
+      "filename": "0288_val_domestic_trash_Datacluster-Trash-212-_jpg_rf_d08d4e692cba933e9c0e9900f5ed5452.jpg",
+      "source": "domestic_trash",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/domestic_trash_Datacluster-Trash-212-_jpg_rf_d08d4e692cba933e9c0e9900f5ed5452.jpg"
+    },
+    {
+      "filename": "0289_val_exdark_hf_2015_02072.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_02072.jpg"
+    },
+    {
+      "filename": "0290_val_garbage_dataset_plusyaml_IMG_20231029_165721_1_jpg_rf_400cfc858e344c35fe0e84adf3c501d4.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG_20231029_165721_1_jpg_rf_400cfc858e344c35fe0e84adf3c501d4.jpg"
+    },
+    {
+      "filename": "0291_val_garbage_detection_6cls_metal102_jpg_rf_4970c2cc3ba45ecbc359d00a6dbfec23.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_metal102_jpg_rf_4970c2cc3ba45ecbc359d00a6dbfec23.jpg"
+    },
+    {
+      "filename": "0292_val_plastopol_136094.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_136094.jpg"
+    },
+    {
+      "filename": "0293_val_plitterstreet_Chiangrai_2021_GH010147_25.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Chiangrai_2021_GH010147_25.jpg"
+    },
+    {
+      "filename": "0294_val_taco_kaggle_batch_1_000081.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_1_000081.jpg"
+    },
+    {
+      "filename": "0295_val_uavvaste_hf_BATCH_s05_img_5990.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_BATCH_s05_img_5990.jpg"
+    },
+    {
+      "filename": "0296_val_uci_no_garbage_Img_207.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_207.jpg"
+    },
+    {
+      "filename": "0297_val_visdrone_det_0000287_00601_d_0000762.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_0000287_00601_d_0000762.jpg"
+    },
+    {
+      "filename": "0298_val_waste_detection_yolo_1490_DJI_0825_612_616_BR_jpg_rf_d65ddf975b63f928f6d9f372e36abf3c.jpg",
+      "source": "waste_detection_yolo",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/waste_detection_yolo_1490_DJI_0825_612_616_BR_jpg_rf_d65ddf975b63f928f6d9f372e36abf3c.jpg"
+    },
+    {
+      "filename": "0299_val_bdd100k_hf_0245bba2-091b06af__000100.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_0245bba2-091b06af__000100.jpg"
+    },
+    {
+      "filename": "0300_val_coco_val2017_000000565391.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000565391.jpg"
+    },
+    {
+      "filename": "0301_val_domestic_trash_Datacluster-Trash-79-_jpg_rf_5327433fe3913199e3084e6bb48b70d1.jpg",
+      "source": "domestic_trash",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/domestic_trash_Datacluster-Trash-79-_jpg_rf_5327433fe3913199e3084e6bb48b70d1.jpg"
+    },
+    {
+      "filename": "0302_val_exdark_hf_2015_05620.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_05620.jpg"
+    },
+    {
+      "filename": "0303_val_garbage_dataset_plusyaml_IMG20231029191617_jpg_rf_d4d9f7252c945f19ccbf0ce6b997b223.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG20231029191617_jpg_rf_d4d9f7252c945f19ccbf0ce6b997b223.jpg"
+    },
+    {
+      "filename": "0304_val_garbage_detection_6cls_cardboard1278_jpg_rf_3e57d35cd7fd098aa423edd95eace147.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_cardboard1278_jpg_rf_3e57d35cd7fd098aa423edd95eace147.jpg"
+    },
+    {
+      "filename": "0305_val_plastopol_324423.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_324423.jpg"
+    },
+    {
+      "filename": "0306_val_plitterstreet_Taladthai_2021_GX044430_001.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Taladthai_2021_GX044430_001.jpg"
+    },
+    {
+      "filename": "0307_val_taco_kaggle_batch_4_000016.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_4_000016.jpg"
+    },
+    {
+      "filename": "0308_val_uavvaste_hf_batch_s01_img_1920.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_batch_s01_img_1920.jpg"
+    },
+    {
+      "filename": "0309_val_uci_no_garbage_Img_580.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_580.jpg"
+    },
+    {
+      "filename": "0310_val_visdrone_det_0000288_00601_d_0000788.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_0000288_00601_d_0000788.jpg"
+    },
+    {
+      "filename": "0311_val_waste_detection_yolo_3428_DJI_0823_109_1022_BR_jpg_rf_ce627ae42a69d90c1b0c89a17120b11b.jpg",
+      "source": "waste_detection_yolo",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/waste_detection_yolo_3428_DJI_0823_109_1022_BR_jpg_rf_ce627ae42a69d90c1b0c89a17120b11b.jpg"
+    },
+    {
+      "filename": "0312_val_bdd100k_hf_0168e22b-dad440f5__000150.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_0168e22b-dad440f5__000150.jpg"
+    },
+    {
+      "filename": "0313_val_coco_val2017_000000389316.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000389316.jpg"
+    },
+    {
+      "filename": "0314_val_domestic_trash_Datacluster-Trash-40-_jpg_rf_a57fb76a90ad9aad25f52e07fce52de3.jpg",
+      "source": "domestic_trash",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/domestic_trash_Datacluster-Trash-40-_jpg_rf_a57fb76a90ad9aad25f52e07fce52de3.jpg"
+    },
+    {
+      "filename": "0315_val_exdark_hf_2015_05832.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_05832.jpg"
+    },
+    {
+      "filename": "0316_val_garbage_dataset_plusyaml_IMG_20231029_203253_jpg_rf_5c6612c7b2d27d135c554dbe88556670.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG_20231029_203253_jpg_rf_5c6612c7b2d27d135c554dbe88556670.jpg"
+    },
+    {
+      "filename": "0317_val_garbage_detection_6cls_glass1414_jpg_rf_9314c9e06453e87bb0a3d4ea215a6c2f.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_glass1414_jpg_rf_9314c9e06453e87bb0a3d4ea215a6c2f.jpg"
+    },
+    {
+      "filename": "0318_val_plastopol_297086.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_297086.jpg"
+    },
+    {
+      "filename": "0319_val_plitterstreet_Chiangrai_2021_GH020110_80.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Chiangrai_2021_GH020110_80.jpg"
+    },
+    {
+      "filename": "0320_val_taco_kaggle_batch_7_000033.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_7_000033.jpg"
+    },
+    {
+      "filename": "0321_val_uavvaste_hf_batch_01_frame_2.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_batch_01_frame_2.jpg"
+    },
+    {
+      "filename": "0322_val_uci_no_garbage_Img_316_4c90e2d5.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_316_4c90e2d5.jpg"
+    },
+    {
+      "filename": "0323_val_visdrone_det_9999994_00000_d_0000099.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999994_00000_d_0000099.jpg"
+    },
+    {
+      "filename": "0324_val_waste_detection_yolo_2974_DJI_0823_418_4093_BL_jpg_rf_055815fc56d5c0187467943bb16ebf08.jpg",
+      "source": "waste_detection_yolo",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/waste_detection_yolo_2974_DJI_0823_418_4093_BL_jpg_rf_055815fc56d5c0187467943bb16ebf08.jpg"
+    },
+    {
+      "filename": "0325_val_bdd100k_hf_0088cf04-319858ad__000000.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_0088cf04-319858ad__000000.jpg"
+    },
+    {
+      "filename": "0326_val_coco_val2017_000000301421.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000301421.jpg"
+    },
+    {
+      "filename": "0327_val_exdark_hf_2015_01949.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_01949.jpg"
+    },
+    {
+      "filename": "0328_val_garbage_dataset_plusyaml_IMG20231029160917_jpg_rf_7a9de1e8615f5bb540c7174075a81df2.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG20231029160917_jpg_rf_7a9de1e8615f5bb540c7174075a81df2.jpg"
+    },
+    {
+      "filename": "0329_val_garbage_detection_6cls_cardboard863_jpg_rf_80c6755050cada98ebd07484b4643da8.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_cardboard863_jpg_rf_80c6755050cada98ebd07484b4643da8.jpg"
+    },
+    {
+      "filename": "0330_val_plastopol_273474.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_273474.jpg"
+    },
+    {
+      "filename": "0331_val_plitterstreet_Chiangrai_2021_GH010101_349.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Chiangrai_2021_GH010101_349.jpg"
+    },
+    {
+      "filename": "0332_val_taco_kaggle_batch_3_IMG_5058.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_3_IMG_5058.jpg"
+    },
+    {
+      "filename": "0333_val_uavvaste_hf_batch_04_img_1660.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_batch_04_img_1660.jpg"
+    },
+    {
+      "filename": "0334_val_uci_no_garbage_Img_239_9039fdd2.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_239_9039fdd2.jpg"
+    },
+    {
+      "filename": "0335_val_visdrone_det_9999937_00000_d_0000139.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999937_00000_d_0000139.jpg"
+    },
+    {
+      "filename": "0336_val_waste_detection_yolo_3312_DJI_0962_74_663_BL_jpg_rf_44a8a260e0e9fd92fbc5db7c5220e187.jpg",
+      "source": "waste_detection_yolo",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/waste_detection_yolo_3312_DJI_0962_74_663_BL_jpg_rf_44a8a260e0e9fd92fbc5db7c5220e187.jpg"
+    },
+    {
+      "filename": "0337_val_bdd100k_hf_01818f85-516d8d03__000000.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_01818f85-516d8d03__000000.jpg"
+    },
+    {
+      "filename": "0338_val_coco_val2017_000000361142.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000361142.jpg"
+    },
+    {
+      "filename": "0339_val_exdark_hf_2015_05793.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_05793.jpg"
+    },
+    {
+      "filename": "0340_val_garbage_dataset_plusyaml_IMG20231029135002_01_jpg_rf_ca6159cbcbf07ce25e95ea3edc0e08c5.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG20231029135002_01_jpg_rf_ca6159cbcbf07ce25e95ea3edc0e08c5.jpg"
+    },
+    {
+      "filename": "0341_val_garbage_detection_6cls_biodegradable1391_jpg_rf_2dcca7867dc2cbcd3e04ca33d5a7e951.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable1391_jpg_rf_2dcca7867dc2cbcd3e04ca33d5a7e951.jpg"
+    },
+    {
+      "filename": "0342_val_plastopol_296903.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_296903.jpg"
+    },
+    {
+      "filename": "0343_val_plitterstreet_Rangsit_2021_GX124613_21.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Rangsit_2021_GX124613_21.jpg"
+    },
+    {
+      "filename": "0344_val_taco_kaggle_batch_13_000030.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_13_000030.jpg"
+    },
+    {
+      "filename": "0345_val_uavvaste_hf_BATCH_d06_img_2940.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_BATCH_d06_img_2940.jpg"
+    },
+    {
+      "filename": "0346_val_uci_no_garbage_Img_386.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_386.jpg"
+    },
+    {
+      "filename": "0347_val_visdrone_det_9999977_00000_d_0000070.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999977_00000_d_0000070.jpg"
+    },
+    {
+      "filename": "0348_val_waste_detection_yolo_3695_DJI_0965_101_940_BR_jpg_rf_30c69ae81c6116436797f12b8b70ca56.jpg",
+      "source": "waste_detection_yolo",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/waste_detection_yolo_3695_DJI_0965_101_940_BR_jpg_rf_30c69ae81c6116436797f12b8b70ca56.jpg"
+    },
+    {
+      "filename": "0349_val_bdd100k_hf_01a0fe55-298688cb__000050.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_01a0fe55-298688cb__000050.jpg"
+    },
+    {
+      "filename": "0350_val_coco_val2017_000000314709.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000314709.jpg"
+    },
+    {
+      "filename": "0351_val_exdark_hf_2015_05095.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_05095.jpg"
+    },
+    {
+      "filename": "0352_val_garbage_dataset_plusyaml_IMG20231029134403_jpg_rf_47bbbf77dbca010980b2f7fa549b0060.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG20231029134403_jpg_rf_47bbbf77dbca010980b2f7fa549b0060.jpg"
+    },
+    {
+      "filename": "0353_val_garbage_detection_6cls_biodegradable2141_jpeg_rf_ddafb4d756186e543f09a53b7b435b12.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable2141_jpeg_rf_ddafb4d756186e543f09a53b7b435b12.jpg"
+    },
+    {
+      "filename": "0354_val_plastopol_262113.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_262113.jpg"
+    },
+    {
+      "filename": "0355_val_plitterstreet_Chiangrai_2021_GH010105_239.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Chiangrai_2021_GH010105_239.jpg"
+    },
+    {
+      "filename": "0356_val_taco_kaggle_batch_10_000026.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_10_000026.jpg"
+    },
+    {
+      "filename": "0357_val_uavvaste_hf_BATCH_s04_img_6100.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_BATCH_s04_img_6100.jpg"
+    },
+    {
+      "filename": "0358_val_uci_no_garbage_Img_425.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_425.jpg"
+    },
+    {
+      "filename": "0359_val_visdrone_det_9999999_00169_d_0000069.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999999_00169_d_0000069.jpg"
+    },
+    {
+      "filename": "0360_val_bdd100k_hf_021a0cdd-d147efa6__000050.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_021a0cdd-d147efa6__000050.jpg"
+    },
+    {
+      "filename": "0361_val_coco_val2017_000000018837.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000018837.jpg"
+    },
+    {
+      "filename": "0362_val_exdark_hf_2015_05548.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_05548.jpg"
+    },
+    {
+      "filename": "0363_val_garbage_dataset_plusyaml_IMG_20231029_191812_jpg_rf_2605f22ee3221e8657be2e672842fb15.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG_20231029_191812_jpg_rf_2605f22ee3221e8657be2e672842fb15.jpg"
+    },
+    {
+      "filename": "0364_val_garbage_detection_6cls_biodegradable453_jpg_rf_c9c54435c02b8d09d9c49a2769f239e4.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable453_jpg_rf_c9c54435c02b8d09d9c49a2769f239e4.jpg"
+    },
+    {
+      "filename": "0365_val_plastopol_295764.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_295764.jpg"
+    },
+    {
+      "filename": "0366_val_plitterstreet_Chiangrai_2021_GH010122_79.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Chiangrai_2021_GH010122_79.jpg"
+    },
+    {
+      "filename": "0367_val_taco_kaggle_batch_1_000016.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_1_000016.jpg"
+    },
+    {
+      "filename": "0368_val_uavvaste_hf_batch_05_img_3460.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_batch_05_img_3460.jpg"
+    },
+    {
+      "filename": "0369_val_uci_no_garbage_Img_456.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_456.jpg"
+    },
+    {
+      "filename": "0370_val_visdrone_det_0000150_00630_d_0000070.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_0000150_00630_d_0000070.jpg"
+    },
+    {
+      "filename": "0371_val_bdd100k_hf_0168e22b-dad440f5__000100.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_0168e22b-dad440f5__000100.jpg"
+    },
+    {
+      "filename": "0372_val_coco_val2017_000000155451.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000155451.jpg"
+    },
+    {
+      "filename": "0373_val_exdark_hf_2015_02259.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_02259.jpg"
+    },
+    {
+      "filename": "0374_val_garbage_dataset_plusyaml_IMG_20231029_201403_jpg_rf_94425acb43412513c61b0f2598c36d74.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG_20231029_201403_jpg_rf_94425acb43412513c61b0f2598c36d74.jpg"
+    },
+    {
+      "filename": "0375_val_garbage_detection_6cls_biodegradable751_jpg_rf_0de3a9b3b405ec30c1d2bd752350a7ba.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable751_jpg_rf_0de3a9b3b405ec30c1d2bd752350a7ba.jpg"
+    },
+    {
+      "filename": "0376_val_plastopol_136045.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_136045.jpg"
+    },
+    {
+      "filename": "0377_val_plitterstreet_Chiangrai_2021_GH010105_117.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Chiangrai_2021_GH010105_117.jpg"
+    },
+    {
+      "filename": "0378_val_taco_kaggle_batch_8_000058.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_8_000058.jpg"
+    },
+    {
+      "filename": "0379_val_uavvaste_hf_BATCH_d07_img_6320.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_BATCH_d07_img_6320.jpg"
+    },
+    {
+      "filename": "0380_val_uci_no_garbage_Img_239.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_239.jpg"
+    },
+    {
+      "filename": "0381_val_visdrone_det_9999951_00000_d_0000078.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999951_00000_d_0000078.jpg"
+    },
+    {
+      "filename": "0382_val_bdd100k_hf_0135c724-b8bd0434__000100.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_0135c724-b8bd0434__000100.jpg"
+    },
+    {
+      "filename": "0383_val_coco_val2017_000000327890.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000327890.jpg"
+    },
+    {
+      "filename": "0384_val_exdark_hf_2015_00079.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_00079.jpg"
+    },
+    {
+      "filename": "0385_val_garbage_dataset_plusyaml_IMG20231225140904_jpg_rf_de85e07131c7e8759b011695c0446b13.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG20231225140904_jpg_rf_de85e07131c7e8759b011695c0446b13.jpg"
+    },
+    {
+      "filename": "0386_val_garbage_detection_6cls_biodegradable1443_jpg_rf_362fa60a4f447fe900e949ee5c5603d0.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable1443_jpg_rf_362fa60a4f447fe900e949ee5c5603d0.jpg"
+    },
+    {
+      "filename": "0387_val_plastopol_309596.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_309596.jpg"
+    },
+    {
+      "filename": "0388_val_plitterstreet_Rangsit_2021_GX014613_57.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Rangsit_2021_GX014613_57.jpg"
+    },
+    {
+      "filename": "0389_val_taco_kaggle_batch_12_000086.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_12_000086.jpg"
+    },
+    {
+      "filename": "0390_val_uavvaste_hf_batch_s01_img_1440.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_batch_s01_img_1440.jpg"
+    },
+    {
+      "filename": "0391_val_uci_no_garbage_Img_193_34bf76b9.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_193_34bf76b9.jpg"
+    },
+    {
+      "filename": "0392_val_visdrone_det_9999994_00000_d_0000030.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999994_00000_d_0000030.jpg"
+    },
+    {
+      "filename": "0393_val_bdd100k_hf_021cb34f-455d80a0__000000.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_021cb34f-455d80a0__000000.jpg"
+    },
+    {
+      "filename": "0394_val_coco_val2017_000000488664.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000488664.jpg"
+    },
+    {
+      "filename": "0395_val_exdark_hf_2015_05746.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_05746.jpg"
+    },
+    {
+      "filename": "0396_val_garbage_dataset_plusyaml_5b029f13-R_3878_jpg_rf_ee54df0984d667ae6ac70dd6a22c205f.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_5b029f13-R_3878_jpg_rf_ee54df0984d667ae6ac70dd6a22c205f.jpg"
+    },
+    {
+      "filename": "0397_val_garbage_detection_6cls_biodegradable1417_jpg_rf_cd55cb5d76c291ba3cac28aac3292d5d.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable1417_jpg_rf_cd55cb5d76c291ba3cac28aac3292d5d.jpg"
+    },
+    {
+      "filename": "0398_val_plastopol_265198.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_265198.jpg"
+    },
+    {
+      "filename": "0399_val_plitterstreet_Rangsit_2021_GX124613_39.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Rangsit_2021_GX124613_39.jpg"
+    },
+    {
+      "filename": "0400_val_taco_kaggle_batch_13_000064.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_13_000064.jpg"
+    },
+    {
+      "filename": "0401_val_uavvaste_hf_BATCH_s04_img_1160.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_BATCH_s04_img_1160.jpg"
+    },
+    {
+      "filename": "0402_val_uci_no_garbage_Img_392_fba5c56a.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_392_fba5c56a.jpg"
+    },
+    {
+      "filename": "0403_val_visdrone_det_9999955_00000_d_0000194.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999955_00000_d_0000194.jpg"
+    },
+    {
+      "filename": "0404_val_bdd100k_hf_021a0cdd-d147efa6__000100.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_021a0cdd-d147efa6__000100.jpg"
+    },
+    {
+      "filename": "0405_val_coco_val2017_000000527220.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000527220.jpg"
+    },
+    {
+      "filename": "0406_val_exdark_hf_2015_06757.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_06757.jpg"
+    },
+    {
+      "filename": "0407_val_garbage_dataset_plusyaml_IMG20231029194337_01_jpg_rf_bb4fa567088dba6f0bc6e680306084a3.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG20231029194337_01_jpg_rf_bb4fa567088dba6f0bc6e680306084a3.jpg"
+    },
+    {
+      "filename": "0408_val_garbage_detection_6cls_biodegradable1695_jpg_rf_1735c14fc56c56ef7edd297603e2eb7e.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable1695_jpg_rf_1735c14fc56c56ef7edd297603e2eb7e.jpg"
+    },
+    {
+      "filename": "0409_val_plastopol_299141.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_299141.jpg"
+    },
+    {
+      "filename": "0410_val_plitterstreet_ATT166_06E8C59C-0C61-4DF9-A7F5-E2C63B84E310.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_ATT166_06E8C59C-0C61-4DF9-A7F5-E2C63B84E310.jpg"
+    },
+    {
+      "filename": "0411_val_taco_kaggle_batch_10_000042.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_10_000042.jpg"
+    },
+    {
+      "filename": "0412_val_uavvaste_hf_BATCH_s05_img_9110.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_BATCH_s05_img_9110.jpg"
+    },
+    {
+      "filename": "0413_val_uci_no_garbage_Img_109_62b5b6cb.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_109_62b5b6cb.jpg"
+    },
+    {
+      "filename": "0414_val_visdrone_det_0000287_00201_d_0000760.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_0000287_00201_d_0000760.jpg"
+    },
+    {
+      "filename": "0415_val_bdd100k_hf_02494b7b-a2781ac9__000050.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_02494b7b-a2781ac9__000050.jpg"
+    },
+    {
+      "filename": "0416_val_coco_val2017_000000357238.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000357238.jpg"
+    },
+    {
+      "filename": "0417_val_exdark_hf_2015_06845.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_06845.jpg"
+    },
+    {
+      "filename": "0418_val_garbage_dataset_plusyaml_55cb33b6-R_2318_jpg_rf_c7f6642a1a33bbd4613406e494f8e7f4.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_55cb33b6-R_2318_jpg_rf_c7f6642a1a33bbd4613406e494f8e7f4.jpg"
+    },
+    {
+      "filename": "0419_val_garbage_detection_6cls_biodegradable906_jpg_rf_97844e68ec8a74d2dd36f59936abbedf.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable906_jpg_rf_97844e68ec8a74d2dd36f59936abbedf.jpg"
+    },
+    {
+      "filename": "0420_val_plastopol_296422.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_296422.jpg"
+    },
+    {
+      "filename": "0421_val_plitterstreet_Rangsit_2021_GX124613_46.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Rangsit_2021_GX124613_46.jpg"
+    },
+    {
+      "filename": "0422_val_taco_kaggle_batch_12_000088.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_12_000088.jpg"
+    },
+    {
+      "filename": "0423_val_uavvaste_hf_camera_img_0.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_camera_img_0.jpg"
+    },
+    {
+      "filename": "0424_val_uci_no_garbage_Img_573.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_573.jpg"
+    },
+    {
+      "filename": "0425_val_visdrone_det_9999942_00000_d_0000241.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999942_00000_d_0000241.jpg"
+    },
+    {
+      "filename": "0426_val_bdd100k_hf_020adf31-972bcf64__000050.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_020adf31-972bcf64__000050.jpg"
+    },
+    {
+      "filename": "0427_val_coco_val2017_000000196843.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000196843.jpg"
+    },
+    {
+      "filename": "0428_val_exdark_hf_2015_00484.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_00484.jpg"
+    },
+    {
+      "filename": "0429_val_garbage_dataset_plusyaml_IMG20231122193309_jpg_rf_8edb87dfe628f92522c8c264270d3c61.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG20231122193309_jpg_rf_8edb87dfe628f92522c8c264270d3c61.jpg"
+    },
+    {
+      "filename": "0430_val_garbage_detection_6cls_biodegradable1592_jpg_rf_ab637db35eb1e4abe810d5215de82361.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable1592_jpg_rf_ab637db35eb1e4abe810d5215de82361.jpg"
+    },
+    {
+      "filename": "0431_val_plastopol_136217.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_136217.jpg"
+    },
+    {
+      "filename": "0432_val_plitterstreet_Chiangrai_2021_GH010132_136.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Chiangrai_2021_GH010132_136.jpg"
+    },
+    {
+      "filename": "0433_val_taco_kaggle_batch_11_000016.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_11_000016.jpg"
+    },
+    {
+      "filename": "0434_val_uavvaste_hf_batch_s02_img_92.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_batch_s02_img_92.jpg"
+    },
+    {
+      "filename": "0435_val_uci_no_garbage_Img_268.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_268.jpg"
+    },
+    {
+      "filename": "0436_val_visdrone_det_0000287_02201_d_0000770.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_0000287_02201_d_0000770.jpg"
+    },
+    {
+      "filename": "0437_val_bdd100k_hf_0263b4e2-dcbc1fb8__000050.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_0263b4e2-dcbc1fb8__000050.jpg"
+    },
+    {
+      "filename": "0438_val_coco_val2017_000000543043.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000543043.jpg"
+    },
+    {
+      "filename": "0439_val_exdark_hf_2015_05799.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_05799.jpg"
+    },
+    {
+      "filename": "0440_val_garbage_dataset_plusyaml_IMG20231029193757_01_jpg_rf_f1631a4816807d9eca61356e53647f99.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG20231029193757_01_jpg_rf_f1631a4816807d9eca61356e53647f99.jpg"
+    },
+    {
+      "filename": "0441_val_garbage_detection_6cls_biodegradable1038_jpg_rf_ab766105edac0238f5303c22063d2572.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable1038_jpg_rf_ab766105edac0238f5303c22063d2572.jpg"
+    },
+    {
+      "filename": "0442_val_plastopol_263766.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_263766.jpg"
+    },
+    {
+      "filename": "0443_val_plitterstreet_Rangsit_2021_GX014613_30.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Rangsit_2021_GX014613_30.jpg"
+    },
+    {
+      "filename": "0444_val_taco_kaggle_batch_1_000128.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_1_000128.jpg"
+    },
+    {
+      "filename": "0445_val_uavvaste_hf_BATCH_s04_img_6200.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_BATCH_s04_img_6200.jpg"
+    },
+    {
+      "filename": "0446_val_uci_no_garbage_Img_70.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_70.jpg"
+    },
+    {
+      "filename": "0447_val_visdrone_det_0000366_08429_d_0000815.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_0000366_08429_d_0000815.jpg"
+    },
+    {
+      "filename": "0448_val_bdd100k_hf_006bb043-fe4bbaf6__000050.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_006bb043-fe4bbaf6__000050.jpg"
+    },
+    {
+      "filename": "0449_val_coco_val2017_000000126110.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000126110.jpg"
+    },
+    {
+      "filename": "0450_val_exdark_hf_2015_05968.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_05968.jpg"
+    },
+    {
+      "filename": "0451_val_garbage_dataset_plusyaml_IMG_20231029_171837_1_jpg_rf_3057aa745b70c3ac3c758c83e2a6e775.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG_20231029_171837_1_jpg_rf_3057aa745b70c3ac3c758c83e2a6e775.jpg"
+    },
+    {
+      "filename": "0452_val_garbage_detection_6cls_biodegradable1365_jpg_rf_4c0f52000a7cd8af0e5534fd935e1ee4.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable1365_jpg_rf_4c0f52000a7cd8af0e5534fd935e1ee4.jpg"
+    },
+    {
+      "filename": "0453_val_plastopol_145353.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_145353.jpg"
+    },
+    {
+      "filename": "0454_val_plitterstreet_ATT80_4E889D96-5757-40E4-8D20-8ACFCA85FD8D.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_ATT80_4E889D96-5757-40E4-8D20-8ACFCA85FD8D.jpg"
+    },
+    {
+      "filename": "0455_val_taco_kaggle_batch_10_000012.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_10_000012.jpg"
+    },
+    {
+      "filename": "0456_val_uavvaste_hf_batch_03_img_2720.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_batch_03_img_2720.jpg"
+    },
+    {
+      "filename": "0457_val_uci_no_garbage_Img_379.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_379.jpg"
+    },
+    {
+      "filename": "0458_val_visdrone_det_9999965_00000_d_0000008.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999965_00000_d_0000008.jpg"
+    },
+    {
+      "filename": "0459_val_bdd100k_hf_006fdb67-f4820206__000100.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_006fdb67-f4820206__000100.jpg"
+    },
+    {
+      "filename": "0460_val_coco_val2017_000000477227.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000477227.jpg"
+    },
+    {
+      "filename": "0461_val_exdark_hf_2015_04167.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_04167.jpg"
+    },
+    {
+      "filename": "0462_val_garbage_dataset_plusyaml_IMG_20231029_195947_jpg_rf_0dff95a242ad147b0ae4b61ebf5ddba7.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG_20231029_195947_jpg_rf_0dff95a242ad147b0ae4b61ebf5ddba7.jpg"
+    },
+    {
+      "filename": "0463_val_garbage_detection_6cls_biodegradable530_jpg_rf_a0801a89121d173f2bcbdb9ad8a8ec49.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable530_jpg_rf_a0801a89121d173f2bcbdb9ad8a8ec49.jpg"
+    },
+    {
+      "filename": "0464_val_plastopol_135736.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_135736.jpg"
+    },
+    {
+      "filename": "0465_val_plitterstreet_Taladthai_2021_GX044430_133.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Taladthai_2021_GX044430_133.jpg"
+    },
+    {
+      "filename": "0466_val_taco_kaggle_batch_12_000068.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_12_000068.jpg"
+    },
+    {
+      "filename": "0467_val_uavvaste_hf_BATCH_d07_img_6030.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_BATCH_d07_img_6030.jpg"
+    },
+    {
+      "filename": "0468_val_uci_no_garbage_Img_530_56b79c30.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_530_56b79c30.jpg"
+    },
+    {
+      "filename": "0469_val_visdrone_det_9999981_00000_d_0000008.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999981_00000_d_0000008.jpg"
+    },
+    {
+      "filename": "0470_val_bdd100k_hf_0193a01e-90028c79__000140.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_0193a01e-90028c79__000140.jpg"
+    },
+    {
+      "filename": "0471_val_coco_val2017_000000398742.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000398742.jpg"
+    },
+    {
+      "filename": "0472_val_exdark_hf_2015_04209.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_04209.jpg"
+    },
+    {
+      "filename": "0473_val_garbage_dataset_plusyaml_IMG20231029191620_jpg_rf_66d763f2f31d6e46d193760418fcf6ef.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG20231029191620_jpg_rf_66d763f2f31d6e46d193760418fcf6ef.jpg"
+    },
+    {
+      "filename": "0474_val_garbage_detection_6cls_cardboard810_jpg_rf_521df5d24ae5391cf7d72c6c631e67bf.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_cardboard810_jpg_rf_521df5d24ae5391cf7d72c6c631e67bf.jpg"
+    },
+    {
+      "filename": "0475_val_plastopol_338495.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_338495.jpg"
+    },
+    {
+      "filename": "0476_val_plitterstreet_Chiangrai_2021_GH030124_292.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Chiangrai_2021_GH030124_292.jpg"
+    },
+    {
+      "filename": "0477_val_taco_kaggle_batch_12_000067.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_12_000067.jpg"
+    },
+    {
+      "filename": "0478_val_uavvaste_hf_batch_s02_img_87.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_batch_s02_img_87.jpg"
+    },
+    {
+      "filename": "0479_val_uci_no_garbage_Img_6.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_6.jpg"
+    },
+    {
+      "filename": "0480_val_visdrone_det_9999960_00000_d_0000177.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999960_00000_d_0000177.jpg"
+    },
+    {
+      "filename": "0481_val_bdd100k_hf_00afa6b9-4efe0141__000000.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_00afa6b9-4efe0141__000000.jpg"
+    },
+    {
+      "filename": "0482_val_coco_val2017_000000303305.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000303305.jpg"
+    },
+    {
+      "filename": "0483_val_exdark_hf_2015_06717.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_06717.jpg"
+    },
+    {
+      "filename": "0484_val_garbage_dataset_plusyaml_WIN_20240513_14_36_24_Pro_jpg_rf_5877a5245e5dba000759f00f1a937d2d.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_WIN_20240513_14_36_24_Pro_jpg_rf_5877a5245e5dba000759f00f1a937d2d.jpg"
+    },
+    {
+      "filename": "0485_val_garbage_detection_6cls_glass1276_jpg_rf_9d01e6e84b2d7328fe60ef010d7c553f.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_glass1276_jpg_rf_9d01e6e84b2d7328fe60ef010d7c553f.jpg"
+    },
+    {
+      "filename": "0486_val_plastopol_341025.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_341025.jpg"
+    },
+    {
+      "filename": "0487_val_plitterstreet_Taladthai_2021_GX044429_056.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Taladthai_2021_GX044429_056.jpg"
+    },
+    {
+      "filename": "0488_val_taco_kaggle_batch_2_000031.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_2_000031.jpg"
+    },
+    {
+      "filename": "0489_val_uavvaste_hf_batch_s01_img_2300.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_batch_s01_img_2300.jpg"
+    },
+    {
+      "filename": "0490_val_uci_no_garbage_Img_10_ec038631.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_10_ec038631.jpg"
+    },
+    {
+      "filename": "0491_val_visdrone_det_0000277_01801_d_0000548.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_0000277_01801_d_0000548.jpg"
+    },
+    {
+      "filename": "0492_val_bdd100k_hf_02a0aa2f-0ba5cdab__000000.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_02a0aa2f-0ba5cdab__000000.jpg"
+    },
+    {
+      "filename": "0493_val_coco_val2017_000000164885.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000164885.jpg"
+    },
+    {
+      "filename": "0494_val_exdark_hf_2015_05906.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_05906.jpg"
+    },
+    {
+      "filename": "0495_val_garbage_dataset_plusyaml_98960b7e-AluCan485_jpg_rf_c987aac393e75353879fa40197905bad.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_98960b7e-AluCan485_jpg_rf_c987aac393e75353879fa40197905bad.jpg"
+    },
+    {
+      "filename": "0496_val_garbage_detection_6cls_biodegradable1214_jpg_rf_4eda27606038a69880d17b5b05f0e406.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable1214_jpg_rf_4eda27606038a69880d17b5b05f0e406.jpg"
+    },
+    {
+      "filename": "0497_val_plastopol_249293.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_249293.jpg"
+    },
+    {
+      "filename": "0498_val_plitterstreet_Chiangrai_2021_GH010122_22.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Chiangrai_2021_GH010122_22.jpg"
+    },
+    {
+      "filename": "0499_val_taco_kaggle_batch_6_000023.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_6_000023.jpg"
+    },
+    {
+      "filename": "0500_val_uavvaste_hf_batch_04_img_4180.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_batch_04_img_4180.jpg"
+    },
+    {
+      "filename": "0501_val_uci_no_garbage_Img_47.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_47.jpg"
+    },
+    {
+      "filename": "0502_val_visdrone_det_9999937_00000_d_0000032.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999937_00000_d_0000032.jpg"
+    },
+    {
+      "filename": "0503_val_bdd100k_hf_0182320b-bb377e4e__000050.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_0182320b-bb377e4e__000050.jpg"
+    },
+    {
+      "filename": "0504_val_coco_val2017_000000365655.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000365655.jpg"
+    },
+    {
+      "filename": "0505_val_exdark_hf_2015_02129.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_02129.jpg"
+    },
+    {
+      "filename": "0506_val_garbage_dataset_plusyaml_d5a20f88-R_3447_jpg_rf_e0a604c6584f1dd7c1439b54201c67ba.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_d5a20f88-R_3447_jpg_rf_e0a604c6584f1dd7c1439b54201c67ba.jpg"
+    },
+    {
+      "filename": "0507_val_garbage_detection_6cls_metal1099_jpg_rf_a0c9b2b838666a2ed1235750855a7300.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_metal1099_jpg_rf_a0c9b2b838666a2ed1235750855a7300.jpg"
+    },
+    {
+      "filename": "0508_val_plastopol_273847.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_273847.jpg"
+    },
+    {
+      "filename": "0509_val_plitterstreet_Chiangrai_2021_GH010124_105.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Chiangrai_2021_GH010124_105.jpg"
+    },
+    {
+      "filename": "0510_val_taco_kaggle_batch_4_000060.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_4_000060.jpg"
+    },
+    {
+      "filename": "0511_val_uavvaste_hf_BATCH_d07_img_460.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_BATCH_d07_img_460.jpg"
+    },
+    {
+      "filename": "0512_val_uci_no_garbage_Img_207_42398194.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_207_42398194.jpg"
+    },
+    {
+      "filename": "0513_val_visdrone_det_9999950_00000_d_0000040.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999950_00000_d_0000040.jpg"
+    },
+    {
+      "filename": "0514_val_bdd100k_hf_00d77344-9fe25620__000050.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_00d77344-9fe25620__000050.jpg"
+    },
+    {
+      "filename": "0515_val_coco_val2017_000000526392.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000526392.jpg"
+    },
+    {
+      "filename": "0516_val_exdark_hf_2015_02406.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_02406.jpg"
+    },
+    {
+      "filename": "0517_val_garbage_dataset_plusyaml_50c9f326-R_2186_jpg_rf_5e7dfb500bbc6e9dc480885be1f9e5eb.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_50c9f326-R_2186_jpg_rf_5e7dfb500bbc6e9dc480885be1f9e5eb.jpg"
+    },
+    {
+      "filename": "0518_val_garbage_detection_6cls_biodegradable845_jpg_rf_064feddf3274566fc60cf5778128e7b7.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable845_jpg_rf_064feddf3274566fc60cf5778128e7b7.jpg"
+    },
+    {
+      "filename": "0519_val_plastopol_342720.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_342720.jpg"
+    },
+    {
+      "filename": "0520_val_plitterstreet_Rangsit_2021_GX054614_86.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Rangsit_2021_GX054614_86.jpg"
+    },
+    {
+      "filename": "0521_val_taco_kaggle_batch_15_000017.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_15_000017.jpg"
+    },
+    {
+      "filename": "0522_val_uavvaste_hf_BATCH_s03_img_800.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_BATCH_s03_img_800.jpg"
+    },
+    {
+      "filename": "0523_val_uci_no_garbage_Img_60.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_60.jpg"
+    },
+    {
+      "filename": "0524_val_visdrone_det_9999955_00000_d_0000237.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999955_00000_d_0000237.jpg"
+    },
+    {
+      "filename": "0525_val_bdd100k_hf_0081da60-5fa22cc6__000050.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_0081da60-5fa22cc6__000050.jpg"
+    },
+    {
+      "filename": "0526_val_coco_val2017_000000204871.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000204871.jpg"
+    },
+    {
+      "filename": "0527_val_exdark_hf_2015_00255.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_00255.jpg"
+    },
+    {
+      "filename": "0528_val_garbage_dataset_plusyaml_WIN_20240513_14_36_23_Pro_jpg_rf_f90f913a7fcb75bf1702dbd7ef93cdb1.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_WIN_20240513_14_36_23_Pro_jpg_rf_f90f913a7fcb75bf1702dbd7ef93cdb1.jpg"
+    },
+    {
+      "filename": "0529_val_garbage_detection_6cls_biodegradable225_jpg_rf_fe5d7c18332a26c922658370564e2777.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable225_jpg_rf_fe5d7c18332a26c922658370564e2777.jpg"
+    },
+    {
+      "filename": "0530_val_plastopol_339074.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_339074.jpg"
+    },
+    {
+      "filename": "0531_val_plitterstreet_ATT219_A7090C07-62E5-43C0-B8AD-0F667F968C50.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_ATT219_A7090C07-62E5-43C0-B8AD-0F667F968C50.jpg"
+    },
+    {
+      "filename": "0532_val_taco_kaggle_batch_4_000082.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_4_000082.jpg"
+    },
+    {
+      "filename": "0533_val_uavvaste_hf_batch_s02_img_24.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_batch_s02_img_24.jpg"
+    },
+    {
+      "filename": "0534_val_uci_no_garbage_Img_89_4ac21908.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_89_4ac21908.jpg"
+    },
+    {
+      "filename": "0535_val_visdrone_det_9999955_00000_d_0000112.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999955_00000_d_0000112.jpg"
+    },
+    {
+      "filename": "0536_val_bdd100k_hf_0111122b-276d22b9__000100.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_0111122b-276d22b9__000100.jpg"
+    },
+    {
+      "filename": "0537_val_coco_val2017_000000088432.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000088432.jpg"
+    },
+    {
+      "filename": "0538_val_exdark_hf_2015_00138.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_00138.jpg"
+    },
+    {
+      "filename": "0539_val_garbage_dataset_plusyaml_IMG_20231029_203036_jpg_rf_3b4023570eb19bd6b0a0d12944fdb68d.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG_20231029_203036_jpg_rf_3b4023570eb19bd6b0a0d12944fdb68d.jpg"
+    },
+    {
+      "filename": "0540_val_garbage_detection_6cls_biodegradable2282_jpeg_rf_e0a6b7cd481e6f038db74cc7ba0ce7f4.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable2282_jpeg_rf_e0a6b7cd481e6f038db74cc7ba0ce7f4.jpg"
+    },
+    {
+      "filename": "0541_val_plastopol_362501.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_362501.jpg"
+    },
+    {
+      "filename": "0542_val_plitterstreet_Chiangrai_2021_GH010105_233.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Chiangrai_2021_GH010105_233.jpg"
+    },
+    {
+      "filename": "0543_val_taco_kaggle_batch_3_IMG_4919.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_3_IMG_4919.jpg"
+    },
+    {
+      "filename": "0544_val_uavvaste_hf_BATCH_d08_img_1360.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_BATCH_d08_img_1360.jpg"
+    },
+    {
+      "filename": "0545_val_uci_no_garbage_Img_380.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_380.jpg"
+    },
+    {
+      "filename": "0546_val_visdrone_det_9999965_00000_d_0000075.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999965_00000_d_0000075.jpg"
+    },
+    {
+      "filename": "0547_val_bdd100k_hf_0245bba2-091b06af__000050.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_0245bba2-091b06af__000050.jpg"
+    },
+    {
+      "filename": "0548_val_coco_val2017_000000245320.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000245320.jpg"
+    },
+    {
+      "filename": "0549_val_exdark_hf_2015_06093.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_06093.jpg"
+    },
+    {
+      "filename": "0550_val_garbage_dataset_plusyaml_674efb11-R_2934_jpg_rf_0f7e75cbe2164f34f0129f91dca0974b.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_674efb11-R_2934_jpg_rf_0f7e75cbe2164f34f0129f91dca0974b.jpg"
+    },
+    {
+      "filename": "0551_val_garbage_detection_6cls_cardboard45_jpg_rf_1304460e50824c544d8cf41fa8dc0468.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_cardboard45_jpg_rf_1304460e50824c544d8cf41fa8dc0468.jpg"
+    },
+    {
+      "filename": "0552_val_plastopol_308621.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_308621.jpg"
+    },
+    {
+      "filename": "0553_val_plitterstreet_Rangsit_2021_GX054614_52.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Rangsit_2021_GX054614_52.jpg"
+    },
+    {
+      "filename": "0554_val_taco_kaggle_batch_14_000008.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_14_000008.jpg"
+    },
+    {
+      "filename": "0555_val_uavvaste_hf_BATCH_d07_img_5110.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_BATCH_d07_img_5110.jpg"
+    },
+    {
+      "filename": "0556_val_uci_no_garbage_Img_569.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_569.jpg"
+    },
+    {
+      "filename": "0557_val_visdrone_det_9999998_00198_d_0000158.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999998_00198_d_0000158.jpg"
+    },
+    {
+      "filename": "0558_val_bdd100k_hf_0135988f-6e5c56c0__000000.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_0135988f-6e5c56c0__000000.jpg"
+    },
+    {
+      "filename": "0559_val_coco_val2017_000000334521.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000334521.jpg"
+    },
+    {
+      "filename": "0560_val_exdark_hf_2015_02324.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_02324.jpg"
+    },
+    {
+      "filename": "0561_val_garbage_dataset_plusyaml_IMG_20231029_171323_1_jpg_rf_9216729e0affa43ae0122d6cad7b5bbc.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG_20231029_171323_1_jpg_rf_9216729e0affa43ae0122d6cad7b5bbc.jpg"
+    },
+    {
+      "filename": "0562_val_garbage_detection_6cls_glass920_jpg_rf_2f9a639fbdbb96f0f368008f2b7dd639.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_glass920_jpg_rf_2f9a639fbdbb96f0f368008f2b7dd639.jpg"
+    },
+    {
+      "filename": "0563_val_plastopol_135622.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_135622.jpg"
+    },
+    {
+      "filename": "0564_val_plitterstreet_Chiangrai_2021_GH010132_390.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Chiangrai_2021_GH010132_390.jpg"
+    },
+    {
+      "filename": "0565_val_taco_kaggle_batch_10_000014.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_10_000014.jpg"
+    },
+    {
+      "filename": "0566_val_uavvaste_hf_batch_04_img_2140.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_batch_04_img_2140.jpg"
+    },
+    {
+      "filename": "0567_val_uci_no_garbage_Img_121.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_121.jpg"
+    },
+    {
+      "filename": "0568_val_visdrone_det_0000349_06077_d_0000471.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_0000349_06077_d_0000471.jpg"
+    },
+    {
+      "filename": "0569_val_bdd100k_hf_0135988f-6e5c56c0__000050.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_0135988f-6e5c56c0__000050.jpg"
+    },
+    {
+      "filename": "0570_val_coco_val2017_000000528980.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000528980.jpg"
+    },
+    {
+      "filename": "0571_val_exdark_hf_2015_00456.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_00456.jpg"
+    },
+    {
+      "filename": "0572_val_garbage_dataset_plusyaml_IMG_20231029_174320_jpg_rf_a822455ad20cfb3f95ad5f65c4400689.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG_20231029_174320_jpg_rf_a822455ad20cfb3f95ad5f65c4400689.jpg"
+    },
+    {
+      "filename": "0573_val_garbage_detection_6cls_biodegradable2188_jpeg_rf_5c4aa66152fb40b32249523e5fd47c22.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable2188_jpeg_rf_5c4aa66152fb40b32249523e5fd47c22.jpg"
+    },
+    {
+      "filename": "0574_val_plastopol_303301.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_303301.jpg"
+    },
+    {
+      "filename": "0575_val_plitterstreet_Chiangrai_2021_GH010132_22.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Chiangrai_2021_GH010132_22.jpg"
+    },
+    {
+      "filename": "0576_val_taco_kaggle_batch_7_000098.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_7_000098.jpg"
+    },
+    {
+      "filename": "0577_val_uavvaste_hf_batch_s02_img_43.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_batch_s02_img_43.jpg"
+    },
+    {
+      "filename": "0578_val_uci_no_garbage_Img_440.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_440.jpg"
+    },
+    {
+      "filename": "0579_val_visdrone_det_9999998_00064_d_0000049.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_9999998_00064_d_0000049.jpg"
+    },
+    {
+      "filename": "0580_val_bdd100k_hf_026501c2-dfd80f2d__000000.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_026501c2-dfd80f2d__000000.jpg"
+    },
+    {
+      "filename": "0581_val_coco_val2017_000000253695.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000253695.jpg"
+    },
+    {
+      "filename": "0582_val_exdark_hf_2015_00622.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_00622.jpg"
+    },
+    {
+      "filename": "0583_val_garbage_dataset_plusyaml_IMG20231029190157_jpg_rf_fe5fd44a5e96e9488e0901271a36c42f.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG20231029190157_jpg_rf_fe5fd44a5e96e9488e0901271a36c42f.jpg"
+    },
+    {
+      "filename": "0584_val_garbage_detection_6cls_biodegradable372_jpg_rf_aaa4aff11098d326dbabccd2110d2231.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_biodegradable372_jpg_rf_aaa4aff11098d326dbabccd2110d2231.jpg"
+    },
+    {
+      "filename": "0585_val_plastopol_248167.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_248167.jpg"
+    },
+    {
+      "filename": "0586_val_plitterstreet_Chiangrai_2021_GH010105_275.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Chiangrai_2021_GH010105_275.jpg"
+    },
+    {
+      "filename": "0587_val_taco_kaggle_batch_14_000062.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_14_000062.jpg"
+    },
+    {
+      "filename": "0588_val_uavvaste_hf_BATCH_d07_img_880.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_BATCH_d07_img_880.jpg"
+    },
+    {
+      "filename": "0589_val_uci_no_garbage_Img_498.jpg",
+      "source": "uci_no_garbage",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uci_no_garbage_Img_498.jpg"
+    },
+    {
+      "filename": "0590_val_visdrone_det_0000360_05293_d_0000740.jpg",
+      "source": "visdrone_det",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/visdrone_det_0000360_05293_d_0000740.jpg"
+    },
+    {
+      "filename": "0591_val_bdd100k_hf_0080b637-55f7930e__000150.jpg",
+      "source": "bdd100k_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/bdd100k_hf_0080b637-55f7930e__000150.jpg"
+    },
+    {
+      "filename": "0592_val_coco_val2017_000000269632.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/coco_val2017_000000269632.jpg"
+    },
+    {
+      "filename": "0593_val_exdark_hf_2015_00277.jpg",
+      "source": "exdark_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/exdark_hf_2015_00277.jpg"
+    },
+    {
+      "filename": "0594_val_garbage_dataset_plusyaml_IMG20231029163853_jpg_rf_e5c87aa67e09a2bb937731fa146a6dce.jpg",
+      "source": "garbage_dataset_plusyaml",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_dataset_plusyaml_IMG20231029163853_jpg_rf_e5c87aa67e09a2bb937731fa146a6dce.jpg"
+    },
+    {
+      "filename": "0595_val_garbage_detection_6cls_metal599_jpg_rf_8af7d5f72e35ae8d06cc777c385692d8.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/garbage_detection_6cls_metal599_jpg_rf_8af7d5f72e35ae8d06cc777c385692d8.jpg"
+    },
+    {
+      "filename": "0596_val_plastopol_341004.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plastopol_341004.jpg"
+    },
+    {
+      "filename": "0597_val_plitterstreet_Chiangrai_2021_GH010124_3.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/plitterstreet_Chiangrai_2021_GH010124_3.jpg"
+    },
+    {
+      "filename": "0598_val_taco_kaggle_batch_9_000033.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/taco_kaggle_batch_9_000033.jpg"
+    },
+    {
+      "filename": "0599_val_uavvaste_hf_BATCH_d06_img_1390.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v5/images/val/uavvaste_hf_BATCH_d06_img_1390.jpg"
+    }
+  ]
+}

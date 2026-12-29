@@ -1,0 +1,222 @@
+{
+  "source": "/Users/rimneshfernandez/Desktop/4.jpg",
+  "model": "/Volumes/T7/hobbies/litter-edge-ml/experiments/exp_007a_yolo26s_v5_640/weights/best.pt",
+  "image_size": {
+    "width": 3024,
+    "height": 4032
+  },
+  "config": {
+    "grid": "3x3",
+    "overlap": 0.2,
+    "imgsz": 640,
+    "conf": 0.25,
+    "iou": 0.45,
+    "ios_thresh": 0.75,
+    "include_global": true,
+    "device": "mps"
+  },
+  "tile_count": 10,
+  "elapsed_ms": 529.72,
+  "counts_by_class": {
+    "person": 1,
+    "vehicle": 0,
+    "litter": 14
+  },
+  "detections": [
+    {
+      "class_id": 2,
+      "class_name": "litter",
+      "conf": 0.6848,
+      "xyxy": [
+        1320.92,
+        1952.91,
+        1448.78,
+        1995.66
+      ],
+      "width": 127.85,
+      "height": 42.75
+    },
+    {
+      "class_id": 2,
+      "class_name": "litter",
+      "conf": 0.6494,
+      "xyxy": [
+        1860.0,
+        1801.12,
+        1954.64,
+        1873.61
+      ],
+      "width": 94.64,
+      "height": 72.49
+    },
+    {
+      "class_id": 2,
+      "class_name": "litter",
+      "conf": 0.6154,
+      "xyxy": [
+        1186.44,
+        1430.43,
+        1297.74,
+        1478.24
+      ],
+      "width": 111.3,
+      "height": 47.81
+    },
+    {
+      "class_id": 2,
+      "class_name": "litter",
+      "conf": 0.5368,
+      "xyxy": [
+        1143.65,
+        2230.2,
+        1208.19,
+        2273.92
+      ],
+      "width": 64.54,
+      "height": 43.71
+    },
+    {
+      "class_id": 2,
+      "class_name": "litter",
+      "conf": 0.5145,
+      "xyxy": [
+        1640.33,
+        1593.12,
+        1691.07,
+        1618.99
+      ],
+      "width": 50.74,
+      "height": 25.87
+    },
+    {
+      "class_id": 2,
+      "class_name": "litter",
+      "conf": 0.5126,
+      "xyxy": [
+        1388.59,
+        1585.67,
+        1458.0,
+        1614.44
+      ],
+      "width": 69.41,
+      "height": 28.77
+    },
+    {
+      "class_id": 2,
+      "class_name": "litter",
+      "conf": 0.4362,
+      "xyxy": [
+        1498.17,
+        1999.39,
+        1573.15,
+        2041.01
+      ],
+      "width": 74.98,
+      "height": 41.62
+    },
+    {
+      "class_id": 2,
+      "class_name": "litter",
+      "conf": 0.436,
+      "xyxy": [
+        1768.94,
+        1771.44,
+        1813.15,
+        1863.79
+      ],
+      "width": 44.21,
+      "height": 92.35
+    },
+    {
+      "class_id": 2,
+      "class_name": "litter",
+      "conf": 0.4161,
+      "xyxy": [
+        1228.24,
+        2232.65,
+        1271.13,
+        2272.01
+      ],
+      "width": 42.89,
+      "height": 39.36
+    },
+    {
+      "class_id": 2,
+      "class_name": "litter",
+      "conf": 0.3629,
+      "xyxy": [
+        1265.43,
+        1548.21,
+        1356.85,
+        1583.87
+      ],
+      "width": 91.42,
+      "height": 35.66
+    },
+    {
+      "class_id": 2,
+      "class_name": "litter",
+      "conf": 0.3625,
+      "xyxy": [
+        1442.94,
+        1560.81,
+        1502.62,
+        1583.75
+      ],
+      "width": 59.68,
+      "height": 22.93
+    },
+    {
+      "class_id": 0,
+      "class_name": "person",
+      "conf": 0.3436,
+      "xyxy": [
+        1997.57,
+        1475.61,
+        2048.31,
+        1550.8
+      ],
+      "width": 50.74,
+      "height": 75.19
+    },
+    {
+      "class_id": 2,
+      "class_name": "litter",
+      "conf": 0.325,
+      "xyxy": [
+        2880.89,
+        2097.63,
+        2938.39,
+        2119.35
+      ],
+      "width": 57.51,
+      "height": 21.71
+    },
+    {
+      "class_id": 2,
+      "class_name": "litter",
+      "conf": 0.26,
+      "xyxy": [
+        935.5,
+        2481.0,
+        2085.91,
+        2878.6
+      ],
+      "width": 1150.41,
+      "height": 397.6
+    },
+    {
+      "class_id": 2,
+      "class_name": "litter",
+      "conf": 0.251,
+      "xyxy": [
+        2003.94,
+        2445.86,
+        2160.64,
+        2562.98
+      ],
+      "width": 156.71,
+      "height": 117.12
+    }
+  ]
+}

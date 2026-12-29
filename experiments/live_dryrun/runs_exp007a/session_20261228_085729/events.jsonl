@@ -1,0 +1,2 @@
+{"tier": "TIER1_LITTER_DROPPED", "timestamp_s": 7.6, "litter_track_id": 5, "actor_track_id": 1, "actor_cls": 0, "xyxy": [596.4452514648438, 535.0613403320312, 693.838134765625, 599.5922241210938], "conf": 0.6447386145591736, "message": "Litter #5 dropped near person #1"}
+{"tier": "TIER2A_CONFIRMED_ABANDONED", "timestamp_s": 11.6, "litter_track_id": 5, "actor_track_id": 1, "actor_cls": 0, "xyxy": [595.5892944335938, 532.8405151367188, 696.951171875, 599.6361083984375], "conf": 0.6497387886047363, "message": "Litter #5 confirmed abandoned after 4.0s"}

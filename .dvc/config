@@ -1,0 +1,4 @@
+[core]
+    remote = t7storage
+['remote "t7storage"']
+    url = /Volumes/T7/hobbies/litter-edge-ml/.dvc_storage

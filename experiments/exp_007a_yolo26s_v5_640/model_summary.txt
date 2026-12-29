@@ -1,0 +1,388 @@
+layer                                    name                type  gradient  parameters               shape        mu     sigma
+    0                     model.0.conv.weight              Conv2d     False         864       [32, 3, 3, 3]   -0.0011     0.333        float32
+    1                       model.0.bn.weight         BatchNorm2d     False          32                [32]      3.86      1.49        float32
+    1                         model.0.bn.bias         BatchNorm2d     False          32                [32]    0.0327       3.8        float32
+    2                             model.0.act                SiLU     False           0                  []         -         -              -
+    3                     model.1.conv.weight              Conv2d     False       18432      [64, 32, 3, 3] -0.000394    0.0586        float32
+    4                       model.1.bn.weight         BatchNorm2d     False          64                [64]      4.01     0.839        float32
+    4                         model.1.bn.bias         BatchNorm2d     False          64                [64]     0.852       2.2        float32
+    5                 model.2.cv1.conv.weight              Conv2d     False        4096      [64, 64, 1, 1]  -0.00707    0.0894        float32
+    6                   model.2.cv1.bn.weight         BatchNorm2d     False          64                [64]      1.73      1.02        float32
+    6                     model.2.cv1.bn.bias         BatchNorm2d     False          64                [64]     0.776      1.66        float32
+    7                 model.2.cv2.conv.weight              Conv2d     False       12288     [128, 96, 1, 1]  -0.00531    0.0768        float32
+    8                   model.2.cv2.bn.weight         BatchNorm2d     False         128               [128]      1.01     0.295        float32
+    8                     model.2.cv2.bn.bias         BatchNorm2d     False         128               [128]    -0.432     0.733        float32
+    9             model.2.m.0.cv1.conv.weight              Conv2d     False        4608      [16, 32, 3, 3]  -0.00214    0.0538        float32
+   10               model.2.m.0.cv1.bn.weight         BatchNorm2d     False          16                [16]     0.554     0.333        float32
+   10                 model.2.m.0.cv1.bn.bias         BatchNorm2d     False          16                [16]      1.16      1.09        float32
+   11             model.2.m.0.cv2.conv.weight              Conv2d     False        4608      [32, 16, 3, 3] -0.000125    0.0782        float32
+   12               model.2.m.0.cv2.bn.weight         BatchNorm2d     False          32                [32]      1.53     0.305        float32
+   12                 model.2.m.0.cv2.bn.bias         BatchNorm2d     False          32                [32]       2.2      1.96        float32
+   13                     model.3.conv.weight              Conv2d     False      147456    [128, 128, 3, 3] -0.000974    0.0291        float32
+   14                       model.3.bn.weight         BatchNorm2d     False         128               [128]     0.616     0.189        float32
+   14                         model.3.bn.bias         BatchNorm2d     False         128               [128]     0.215      1.15        float32
+   15                 model.4.cv1.conv.weight              Conv2d     False       16384    [128, 128, 1, 1]  -0.00372     0.061        float32
+   16                   model.4.cv1.bn.weight         BatchNorm2d     False         128               [128]     0.604     0.252        float32
+   16                     model.4.cv1.bn.bias         BatchNorm2d     False         128               [128]     0.598      1.12        float32
+   17                 model.4.cv2.conv.weight              Conv2d     False       49152    [256, 192, 1, 1]  -0.00368    0.0514        float32
+   18                   model.4.cv2.bn.weight         BatchNorm2d     False         256               [256]     0.692     0.179        float32
+   18                     model.4.cv2.bn.bias         BatchNorm2d     False         256               [256]    -0.713     0.718        float32
+   19             model.4.m.0.cv1.conv.weight              Conv2d     False       18432      [32, 64, 3, 3]  -0.00236    0.0365        float32
+   20               model.4.m.0.cv1.bn.weight         BatchNorm2d     False          32                [32]     0.568     0.133        float32
+   20                 model.4.m.0.cv1.bn.bias         BatchNorm2d     False          32                [32]     0.337     0.764        float32
+   21             model.4.m.0.cv2.conv.weight              Conv2d     False       18432      [64, 32, 3, 3] -0.000441    0.0485        float32
+   22               model.4.m.0.cv2.bn.weight         BatchNorm2d     False          64                [64]     0.753     0.173        float32
+   22                 model.4.m.0.cv2.bn.bias         BatchNorm2d     False          64                [64]     0.986      1.44        float32
+   23                     model.5.conv.weight              Conv2d     False      589824    [256, 256, 3, 3] -0.000359    0.0205        float32
+   24                       model.5.bn.weight         BatchNorm2d     False         256               [256]     0.669     0.225        float32
+   24                         model.5.bn.bias         BatchNorm2d     False         256               [256]  -0.00757      1.35        float32
+   25                 model.6.cv1.conv.weight              Conv2d     False       65536    [256, 256, 1, 1]  -0.00356    0.0411        float32
+   26                   model.6.cv1.bn.weight         BatchNorm2d     False         256               [256]     0.724     0.167        float32
+   26                     model.6.cv1.bn.bias         BatchNorm2d     False         256               [256]     0.131      1.09        float32
+   27                 model.6.cv2.conv.weight              Conv2d     False       98304    [256, 384, 1, 1]  -0.00242    0.0371        float32
+   28                   model.6.cv2.bn.weight         BatchNorm2d     False         256               [256]      0.71     0.166        float32
+   28                     model.6.cv2.bn.bias         BatchNorm2d     False         256               [256]    -0.405         1        float32
+   29             model.6.m.0.cv1.conv.weight              Conv2d     False        8192     [64, 128, 1, 1]  -0.00803    0.0569        float32
+   30               model.6.m.0.cv1.bn.weight         BatchNorm2d     False          64                [64]     0.416     0.156        float32
+   30                 model.6.m.0.cv1.bn.bias         BatchNorm2d     False          64                [64]     0.403     0.629        float32
+   31             model.6.m.0.cv2.conv.weight              Conv2d     False        8192     [64, 128, 1, 1]  -0.00325     0.054        float32
+   32               model.6.m.0.cv2.bn.weight         BatchNorm2d     False          64                [64]     0.995       0.3        float32
+   32                 model.6.m.0.cv2.bn.bias         BatchNorm2d     False          64                [64]   -0.0439      1.02        float32
+   33             model.6.m.0.cv3.conv.weight              Conv2d     False       16384    [128, 128, 1, 1]  -0.00236     0.053        float32
+   34               model.6.m.0.cv3.bn.weight         BatchNorm2d     False         128               [128]      0.97     0.194        float32
+   34                 model.6.m.0.cv3.bn.bias         BatchNorm2d     False         128               [128]    -0.376     0.945        float32
+   35         model.6.m.0.m.0.cv1.conv.weight              Conv2d     False       36864      [64, 64, 3, 3]  -0.00164    0.0317        float32
+   36           model.6.m.0.m.0.cv1.bn.weight         BatchNorm2d     False          64                [64]     0.927     0.108        float32
+   36             model.6.m.0.m.0.cv1.bn.bias         BatchNorm2d     False          64                [64]    -0.682     0.722        float32
+   37         model.6.m.0.m.0.cv2.conv.weight              Conv2d     False       36864      [64, 64, 3, 3]  -0.00194    0.0311        float32
+   38           model.6.m.0.m.0.cv2.bn.weight         BatchNorm2d     False          64                [64]     0.728       0.2        float32
+   38             model.6.m.0.m.0.cv2.bn.bias         BatchNorm2d     False          64                [64]    -0.113     0.786        float32
+   39         model.6.m.0.m.1.cv1.conv.weight              Conv2d     False       36864      [64, 64, 3, 3]  -0.00183    0.0317        float32
+   40           model.6.m.0.m.1.cv1.bn.weight         BatchNorm2d     False          64                [64]     0.849     0.159        float32
+   40             model.6.m.0.m.1.cv1.bn.bias         BatchNorm2d     False          64                [64]    -0.528     0.669        float32
+   41         model.6.m.0.m.1.cv2.conv.weight              Conv2d     False       36864      [64, 64, 3, 3] -0.000736    0.0318        float32
+   42           model.6.m.0.m.1.cv2.bn.weight         BatchNorm2d     False          64                [64]      1.16     0.261        float32
+   42             model.6.m.0.m.1.cv2.bn.bias         BatchNorm2d     False          64                [64]      1.35      1.57        float32
+   43                     model.7.conv.weight              Conv2d     False 1.17965e+06    [512, 256, 3, 3] -0.000369    0.0173        float32
+   44                       model.7.bn.weight         BatchNorm2d     False         512               [512]      0.81     0.153        float32
+   44                         model.7.bn.bias         BatchNorm2d     False         512               [512]     -0.28      1.24        float32
+   45                 model.8.cv1.conv.weight              Conv2d     False      262144    [512, 512, 1, 1]  -0.00204    0.0278        float32
+   46                   model.8.cv1.bn.weight         BatchNorm2d     False         512               [512]     0.904     0.182        float32
+   46                     model.8.cv1.bn.bias         BatchNorm2d     False         512               [512]    -0.277      1.34        float32
+   47                 model.8.cv2.conv.weight              Conv2d     False      393216    [512, 768, 1, 1]  -0.00175    0.0255        float32
+   48                   model.8.cv2.bn.weight         BatchNorm2d     False         512               [512]     0.938     0.213        float32
+   48                     model.8.cv2.bn.bias         BatchNorm2d     False         512               [512]    -0.296      1.53        float32
+   49             model.8.m.0.cv1.conv.weight              Conv2d     False       32768    [128, 256, 1, 1]  -0.00508    0.0389        float32
+   50               model.8.m.0.cv1.bn.weight         BatchNorm2d     False         128               [128]     0.566     0.148        float32
+   50                 model.8.m.0.cv1.bn.bias         BatchNorm2d     False         128               [128]    -0.265     0.857        float32
+   51             model.8.m.0.cv2.conv.weight              Conv2d     False       32768    [128, 256, 1, 1]  -0.00311     0.037        float32
+   52               model.8.m.0.cv2.bn.weight         BatchNorm2d     False         128               [128]       1.1     0.114        float32
+   52                 model.8.m.0.cv2.bn.bias         BatchNorm2d     False         128               [128]     -0.34      1.31        float32
+   53             model.8.m.0.cv3.conv.weight              Conv2d     False       65536    [256, 256, 1, 1]  -0.00194    0.0361        float32
+   54               model.8.m.0.cv3.bn.weight         BatchNorm2d     False         256               [256]      1.22     0.215        float32
+   54                 model.8.m.0.cv3.bn.bias         BatchNorm2d     False         256               [256]    -0.499       1.3        float32
+   55         model.8.m.0.m.0.cv1.conv.weight              Conv2d     False      147456    [128, 128, 3, 3]  -0.00113    0.0234        float32
+   56           model.8.m.0.m.0.cv1.bn.weight         BatchNorm2d     False         128               [128]      1.19     0.169        float32
+   56             model.8.m.0.m.0.cv1.bn.bias         BatchNorm2d     False         128               [128]     -1.08     0.986        float32
+   57         model.8.m.0.m.0.cv2.conv.weight              Conv2d     False      147456    [128, 128, 3, 3]  -0.00111    0.0223        float32
+   58           model.8.m.0.m.0.cv2.bn.weight         BatchNorm2d     False         128               [128]      1.15     0.246        float32
+   58             model.8.m.0.m.0.cv2.bn.bias         BatchNorm2d     False         128               [128]    -0.122      1.01        float32
+   59         model.8.m.0.m.1.cv1.conv.weight              Conv2d     False      147456    [128, 128, 3, 3]  -0.00167    0.0228        float32
+   60           model.8.m.0.m.1.cv1.bn.weight         BatchNorm2d     False         128               [128]      1.19     0.195        float32
+   60             model.8.m.0.m.1.cv1.bn.bias         BatchNorm2d     False         128               [128]    -0.641      1.09        float32
+   61         model.8.m.0.m.1.cv2.conv.weight              Conv2d     False      147456    [128, 128, 3, 3]  -0.00107    0.0219        float32
+   62           model.8.m.0.m.1.cv2.bn.weight         BatchNorm2d     False         128               [128]      1.68     0.408        float32
+   62             model.8.m.0.m.1.cv2.bn.bias         BatchNorm2d     False         128               [128]     0.417      1.44        float32
+   63                 model.9.cv1.conv.weight              Conv2d     False      131072    [256, 512, 1, 1]  -0.00323    0.0305        float32
+   64                   model.9.cv1.bn.weight         BatchNorm2d     False         256               [256]      1.01     0.252        float32
+   64                     model.9.cv1.bn.bias         BatchNorm2d     False         256               [256]    0.0118    0.0973        float32
+   65                         model.9.cv1.act            Identity     False           0                  []         -         -              -
+   66                 model.9.cv2.conv.weight              Conv2d     False      524288   [512, 1024, 1, 1] -0.000102    0.0237        float32
+   67                   model.9.cv2.bn.weight         BatchNorm2d     False         512               [512]      1.02     0.336        float32
+   67                     model.9.cv2.bn.bias         BatchNorm2d     False         512               [512]     -1.14      1.55        float32
+   68                               model.9.m           MaxPool2d     False           0                  []         -         -              -
+   69                model.10.cv1.conv.weight              Conv2d     False      262144    [512, 512, 1, 1]  -0.00214    0.0295        float32
+   70                  model.10.cv1.bn.weight         BatchNorm2d     False         512               [512]      1.19     0.318        float32
+   70                    model.10.cv1.bn.bias         BatchNorm2d     False         512               [512]    -0.328      1.64        float32
+   71                model.10.cv2.conv.weight              Conv2d     False      262144    [512, 512, 1, 1] -0.000865    0.0304        float32
+   72                  model.10.cv2.bn.weight         BatchNorm2d     False         512               [512]     0.915     0.253        float32
+   72                    model.10.cv2.bn.bias         BatchNorm2d     False         512               [512]     -1.58      1.68        float32
+   73       model.10.m.0.attn.qkv.conv.weight              Conv2d     False      131072    [512, 256, 1, 1] -0.000278    0.0328        float32
+   74         model.10.m.0.attn.qkv.bn.weight         BatchNorm2d     False         512               [512]       1.2     0.407        float32
+   74           model.10.m.0.attn.qkv.bn.bias         BatchNorm2d     False         512               [512]    0.0853     0.996        float32
+   75               model.10.m.0.attn.qkv.act            Identity     False           0                  []         -         -              -
+   76      model.10.m.0.attn.proj.conv.weight              Conv2d     False       65536    [256, 256, 1, 1] -4.63e-05    0.0405        float32
+   77        model.10.m.0.attn.proj.bn.weight         BatchNorm2d     False         256               [256]     0.739     0.178        float32
+   77          model.10.m.0.attn.proj.bn.bias         BatchNorm2d     False         256               [256]   0.00157      0.15        float32
+   78              model.10.m.0.attn.proj.act            Identity     False           0                  []         -         -              -
+   79        model.10.m.0.attn.pe.conv.weight              Conv2d     False        2304      [256, 1, 3, 3]   -0.0211    0.0571        float32
+   80          model.10.m.0.attn.pe.bn.weight         BatchNorm2d     False         256               [256]     0.666     0.278        float32
+   80            model.10.m.0.attn.pe.bn.bias         BatchNorm2d     False         256               [256]    0.0142     0.133        float32
+   81                model.10.m.0.attn.pe.act            Identity     False           0                  []         -         -              -
+   82          model.10.m.0.ffn.0.conv.weight              Conv2d     False      131072    [512, 256, 1, 1]  -0.00173    0.0335        float32
+   83            model.10.m.0.ffn.0.bn.weight         BatchNorm2d     False         512               [512]     0.981     0.154        float32
+   83              model.10.m.0.ffn.0.bn.bias         BatchNorm2d     False         512               [512]     -1.65      1.27        float32
+   84          model.10.m.0.ffn.1.conv.weight              Conv2d     False      131072    [256, 512, 1, 1]  7.38e-05    0.0316        float32
+   85            model.10.m.0.ffn.1.bn.weight         BatchNorm2d     False         256               [256]     0.658     0.136        float32
+   85              model.10.m.0.ffn.1.bn.bias         BatchNorm2d     False         256               [256]  -0.00245      0.12        float32
+   86                  model.10.m.0.ffn.1.act            Identity     False           0                  []         -         -              -
+   87                                model.11            Upsample     False           0                  []         -         -              -
+   88                                model.12              Concat     False           0                  []         -         -              -
+   89                model.13.cv1.conv.weight              Conv2d     False      196608    [256, 768, 1, 1]  -0.00181      0.03        float32
+   90                  model.13.cv1.bn.weight         BatchNorm2d     False         256               [256]     0.745     0.203        float32
+   90                    model.13.cv1.bn.bias         BatchNorm2d     False         256               [256]    0.0292      1.45        float32
+   91                model.13.cv2.conv.weight              Conv2d     False       98304    [256, 384, 1, 1]  -0.00328    0.0371        float32
+   92                  model.13.cv2.bn.weight         BatchNorm2d     False         256               [256]      0.62     0.175        float32
+   92                    model.13.cv2.bn.bias         BatchNorm2d     False         256               [256]    -0.637      1.18        float32
+   93            model.13.m.0.cv1.conv.weight              Conv2d     False        8192     [64, 128, 1, 1]  -0.00398    0.0568        float32
+   94              model.13.m.0.cv1.bn.weight         BatchNorm2d     False          64                [64]     0.535     0.165        float32
+   94                model.13.m.0.cv1.bn.bias         BatchNorm2d     False          64                [64]     0.155      1.05        float32
+   95            model.13.m.0.cv2.conv.weight              Conv2d     False        8192     [64, 128, 1, 1]  -0.00518    0.0528        float32
+   96              model.13.m.0.cv2.bn.weight         BatchNorm2d     False          64                [64]      1.24     0.125        float32
+   96                model.13.m.0.cv2.bn.bias         BatchNorm2d     False          64                [64]    -0.556      1.38        float32
+   97            model.13.m.0.cv3.conv.weight              Conv2d     False       16384    [128, 128, 1, 1]  -0.00552    0.0518        float32
+   98              model.13.m.0.cv3.bn.weight         BatchNorm2d     False         128               [128]      0.91     0.169        float32
+   98                model.13.m.0.cv3.bn.bias         BatchNorm2d     False         128               [128]    -0.571      1.35        float32
+   99        model.13.m.0.m.0.cv1.conv.weight              Conv2d     False       36864      [64, 64, 3, 3]  -0.00179    0.0319        float32
+  100          model.13.m.0.m.0.cv1.bn.weight         BatchNorm2d     False          64                [64]     0.943     0.145        float32
+  100            model.13.m.0.m.0.cv1.bn.bias         BatchNorm2d     False          64                [64]    -0.961      1.01        float32
+  101        model.13.m.0.m.0.cv2.conv.weight              Conv2d     False       36864      [64, 64, 3, 3]  -0.00173     0.031        float32
+  102          model.13.m.0.m.0.cv2.bn.weight         BatchNorm2d     False          64                [64]     0.799     0.208        float32
+  102            model.13.m.0.m.0.cv2.bn.bias         BatchNorm2d     False          64                [64]     0.485      1.35        float32
+  103        model.13.m.0.m.1.cv1.conv.weight              Conv2d     False       36864      [64, 64, 3, 3]  -0.00205    0.0314        float32
+  104          model.13.m.0.m.1.cv1.bn.weight         BatchNorm2d     False          64                [64]     0.817     0.149        float32
+  104            model.13.m.0.m.1.cv1.bn.bias         BatchNorm2d     False          64                [64]    -0.635      1.13        float32
+  105        model.13.m.0.m.1.cv2.conv.weight              Conv2d     False       36864      [64, 64, 3, 3] -0.000533     0.031        float32
+  106          model.13.m.0.m.1.cv2.bn.weight         BatchNorm2d     False          64                [64]      1.17     0.239        float32
+  106            model.13.m.0.m.1.cv2.bn.bias         BatchNorm2d     False          64                [64]      1.72      1.69        float32
+  107                                model.14            Upsample     False           0                  []         -         -              -
+  108                                model.15              Concat     False           0                  []         -         -              -
+  109                model.16.cv1.conv.weight              Conv2d     False       65536    [128, 512, 1, 1]  -0.00162    0.0363        float32
+  110                  model.16.cv1.bn.weight         BatchNorm2d     False         128               [128]     0.448     0.127        float32
+  110                    model.16.cv1.bn.bias         BatchNorm2d     False         128               [128]     0.697      1.27        float32
+  111                model.16.cv2.conv.weight              Conv2d     False       24576    [128, 192, 1, 1]   -0.0027    0.0518        float32
+  112                  model.16.cv2.bn.weight         BatchNorm2d     False         128               [128]     0.646     0.365        float32
+  112                    model.16.cv2.bn.bias         BatchNorm2d     False         128               [128]     -0.16       1.1        float32
+  113            model.16.m.0.cv1.conv.weight              Conv2d     False        2048      [32, 64, 1, 1]  -0.00643    0.0885        float32
+  114              model.16.m.0.cv1.bn.weight         BatchNorm2d     False          32                [32]     0.227     0.075        float32
+  114                model.16.m.0.cv1.bn.bias         BatchNorm2d     False          32                [32]     0.345     0.504        float32
+  115            model.16.m.0.cv2.conv.weight              Conv2d     False        2048      [32, 64, 1, 1]  -0.00255    0.0775        float32
+  116              model.16.m.0.cv2.bn.weight         BatchNorm2d     False          32                [32]     0.961     0.235        float32
+  116                model.16.m.0.cv2.bn.bias         BatchNorm2d     False          32                [32]     0.323      1.05        float32
+  117            model.16.m.0.cv3.conv.weight              Conv2d     False        4096      [64, 64, 1, 1]  -0.00601    0.0786        float32
+  118              model.16.m.0.cv3.bn.weight         BatchNorm2d     False          64                [64]      1.18     0.971        float32
+  118                model.16.m.0.cv3.bn.bias         BatchNorm2d     False          64                [64]    0.0804      1.17        float32
+  119        model.16.m.0.m.0.cv1.conv.weight              Conv2d     False        9216      [32, 32, 3, 3]  -0.00211    0.0461        float32
+  120          model.16.m.0.m.0.cv1.bn.weight         BatchNorm2d     False          32                [32]     0.856    0.0928        float32
+  120            model.16.m.0.m.0.cv1.bn.bias         BatchNorm2d     False          32                [32]    -0.112     0.646        float32
+  121        model.16.m.0.m.0.cv2.conv.weight              Conv2d     False        9216      [32, 32, 3, 3]  -0.00364    0.0461        float32
+  122          model.16.m.0.m.0.cv2.bn.weight         BatchNorm2d     False          32                [32]     0.768     0.163        float32
+  122            model.16.m.0.m.0.cv2.bn.bias         BatchNorm2d     False          32                [32]     -0.37     0.685        float32
+  123        model.16.m.0.m.1.cv1.conv.weight              Conv2d     False        9216      [32, 32, 3, 3]  -0.00346    0.0452        float32
+  124          model.16.m.0.m.1.cv1.bn.weight         BatchNorm2d     False          32                [32]      0.75     0.128        float32
+  124            model.16.m.0.m.1.cv1.bn.bias         BatchNorm2d     False          32                [32]    -0.435     0.532        float32
+  125        model.16.m.0.m.1.cv2.conv.weight              Conv2d     False        9216      [32, 32, 3, 3] -0.000364    0.0454        float32
+  126          model.16.m.0.m.1.cv2.bn.weight         BatchNorm2d     False          32                [32]         2     0.921        float32
+  126            model.16.m.0.m.1.cv2.bn.bias         BatchNorm2d     False          32                [32]      2.23      1.81        float32
+  127                    model.17.conv.weight              Conv2d     False      147456    [128, 128, 3, 3] -0.000692    0.0244        float32
+  128                      model.17.bn.weight         BatchNorm2d     False         128               [128]     0.805     0.169        float32
+  128                        model.17.bn.bias         BatchNorm2d     False         128               [128]    -0.506     0.874        float32
+  129                                model.18              Concat     False           0                  []         -         -              -
+  130                model.19.cv1.conv.weight              Conv2d     False       98304    [256, 384, 1, 1]  -0.00162     0.035        float32
+  131                  model.19.cv1.bn.weight         BatchNorm2d     False         256               [256]     0.798     0.191        float32
+  131                    model.19.cv1.bn.bias         BatchNorm2d     False         256               [256]     -0.12      1.34        float32
+  132                model.19.cv2.conv.weight              Conv2d     False       98304    [256, 384, 1, 1]  -0.00227    0.0358        float32
+  133                  model.19.cv2.bn.weight         BatchNorm2d     False         256               [256]     0.808     0.535        float32
+  133                    model.19.cv2.bn.bias         BatchNorm2d     False         256               [256]    -0.469      1.14        float32
+  134            model.19.m.0.cv1.conv.weight              Conv2d     False        8192     [64, 128, 1, 1]  -0.00558    0.0556        float32
+  135              model.19.m.0.cv1.bn.weight         BatchNorm2d     False          64                [64]     0.294     0.118        float32
+  135                model.19.m.0.cv1.bn.bias         BatchNorm2d     False          64                [64]     0.203     0.577        float32
+  136            model.19.m.0.cv2.conv.weight              Conv2d     False        8192     [64, 128, 1, 1]  -0.00407    0.0511        float32
+  137              model.19.m.0.cv2.bn.weight         BatchNorm2d     False          64                [64]     0.927     0.226        float32
+  137                model.19.m.0.cv2.bn.bias         BatchNorm2d     False          64                [64]    -0.201      1.16        float32
+  138            model.19.m.0.cv3.conv.weight              Conv2d     False       16384    [128, 128, 1, 1]  -0.00317    0.0538        float32
+  139              model.19.m.0.cv3.bn.weight         BatchNorm2d     False         128               [128]      1.44      0.64        float32
+  139                model.19.m.0.cv3.bn.bias         BatchNorm2d     False         128               [128]   -0.0846      1.02        float32
+  140        model.19.m.0.m.0.cv1.conv.weight              Conv2d     False       36864      [64, 64, 3, 3]  -0.00117    0.0323        float32
+  141          model.19.m.0.m.0.cv1.bn.weight         BatchNorm2d     False          64                [64]     0.959     0.168        float32
+  141            model.19.m.0.m.0.cv1.bn.bias         BatchNorm2d     False          64                [64]    -0.622     0.733        float32
+  142        model.19.m.0.m.0.cv2.conv.weight              Conv2d     False       36864      [64, 64, 3, 3]  -0.00205    0.0309        float32
+  143          model.19.m.0.m.0.cv2.bn.weight         BatchNorm2d     False          64                [64]      0.72     0.168        float32
+  143            model.19.m.0.m.0.cv2.bn.bias         BatchNorm2d     False          64                [64]    -0.419      0.64        float32
+  144        model.19.m.0.m.1.cv1.conv.weight              Conv2d     False       36864      [64, 64, 3, 3]  -0.00199    0.0308        float32
+  145          model.19.m.0.m.1.cv1.bn.weight         BatchNorm2d     False          64                [64]     0.965     0.222        float32
+  145            model.19.m.0.m.1.cv1.bn.bias         BatchNorm2d     False          64                [64]    -0.636     0.766        float32
+  146        model.19.m.0.m.1.cv2.conv.weight              Conv2d     False       36864      [64, 64, 3, 3] -0.000849    0.0317        float32
+  147          model.19.m.0.m.1.cv2.bn.weight         BatchNorm2d     False          64                [64]      1.79     0.676        float32
+  147            model.19.m.0.m.1.cv2.bn.bias         BatchNorm2d     False          64                [64]     0.797      1.37        float32
+  148                    model.20.conv.weight              Conv2d     False      589824    [256, 256, 3, 3] -0.000401    0.0165        float32
+  149                      model.20.bn.weight         BatchNorm2d     False         256               [256]      1.07     0.204        float32
+  149                        model.20.bn.bias         BatchNorm2d     False         256               [256]    -0.614      1.07        float32
+  150                                model.21              Concat     False           0                  []         -         -              -
+  151                model.22.cv1.conv.weight              Conv2d     False      393216    [512, 768, 1, 1] -0.000986    0.0249        float32
+  152                  model.22.cv1.bn.weight         BatchNorm2d     False         512               [512]      1.03     0.375        float32
+  152                    model.22.cv1.bn.bias         BatchNorm2d     False         512               [512]    -0.488      1.56        float32
+  153                model.22.cv2.conv.weight              Conv2d     False      393216    [512, 768, 1, 1]  -0.00088    0.0257        float32
+  154                  model.22.cv2.bn.weight         BatchNorm2d     False         512               [512]      1.05     0.521        float32
+  154                    model.22.cv2.bn.bias         BatchNorm2d     False         512               [512]        -1      1.29        float32
+  155          model.22.m.0.0.cv1.conv.weight              Conv2d     False      294912    [128, 256, 3, 3]  -0.00111     0.017        float32
+  156            model.22.m.0.0.cv1.bn.weight         BatchNorm2d     False         128               [128]      1.11     0.163        float32
+  156              model.22.m.0.0.cv1.bn.bias         BatchNorm2d     False         128               [128]    -0.749      1.09        float32
+  157          model.22.m.0.0.cv2.conv.weight              Conv2d     False      294912    [256, 128, 3, 3]  -0.00158    0.0211        float32
+  158            model.22.m.0.0.cv2.bn.weight         BatchNorm2d     False         256               [256]      1.23     0.322        float32
+  158              model.22.m.0.0.cv2.bn.bias         BatchNorm2d     False         256               [256]    -0.274     0.967        float32
+  159     model.22.m.0.1.attn.qkv.conv.weight              Conv2d     False      131072    [512, 256, 1, 1]  0.000112    0.0279        float32
+  160       model.22.m.0.1.attn.qkv.bn.weight         BatchNorm2d     False         512               [512]      1.16     0.281        float32
+  160         model.22.m.0.1.attn.qkv.bn.bias         BatchNorm2d     False         512               [512]    0.0429     0.978        float32
+  161             model.22.m.0.1.attn.qkv.act            Identity     False           0                  []         -         -              -
+  162    model.22.m.0.1.attn.proj.conv.weight              Conv2d     False       65536    [256, 256, 1, 1]  7.84e-05    0.0354        float32
+  163      model.22.m.0.1.attn.proj.bn.weight         BatchNorm2d     False         256               [256]     0.755     0.138        float32
+  163        model.22.m.0.1.attn.proj.bn.bias         BatchNorm2d     False         256               [256]  -0.00387    0.0348        float32
+  164            model.22.m.0.1.attn.proj.act            Identity     False           0                  []         -         -              -
+  165      model.22.m.0.1.attn.pe.conv.weight              Conv2d     False        2304      [256, 1, 3, 3]   -0.0121    0.0434        float32
+  166        model.22.m.0.1.attn.pe.bn.weight         BatchNorm2d     False         256               [256]      0.88     0.209        float32
+  166          model.22.m.0.1.attn.pe.bn.bias         BatchNorm2d     False         256               [256]   -0.0033    0.0274        float32
+  167              model.22.m.0.1.attn.pe.act            Identity     False           0                  []         -         -              -
+  168        model.22.m.0.1.ffn.0.conv.weight              Conv2d     False      131072    [512, 256, 1, 1]  -0.00199    0.0275        float32
+  169          model.22.m.0.1.ffn.0.bn.weight         BatchNorm2d     False         512               [512]      1.21     0.247        float32
+  169            model.22.m.0.1.ffn.0.bn.bias         BatchNorm2d     False         512               [512]    -0.845     0.922        float32
+  170        model.22.m.0.1.ffn.1.conv.weight              Conv2d     False      131072    [256, 512, 1, 1]  0.000606    0.0277        float32
+  171          model.22.m.0.1.ffn.1.bn.weight         BatchNorm2d     False         256               [256]     0.979     0.101        float32
+  171            model.22.m.0.1.ffn.1.bn.bias         BatchNorm2d     False         256               [256]   -0.0026    0.0243        float32
+  172                model.22.m.0.1.ffn.1.act            Identity     False           0                  []         -         -              -
+  173            model.23.cv2.0.0.conv.weight              Conv2d     False       36864     [32, 128, 3, 3]  -0.00075    0.0254        float32
+  174              model.23.cv2.0.0.bn.weight         BatchNorm2d     False          32                [32]      1.82      1.03        float32
+  174                model.23.cv2.0.0.bn.bias         BatchNorm2d     False          32                [32]     0.709      1.66        float32
+  175            model.23.cv2.0.1.conv.weight              Conv2d     False        9216      [32, 32, 3, 3]  -0.00149    0.0503        float32
+  176              model.23.cv2.0.1.bn.weight         BatchNorm2d     False          32                [32]      1.27      0.93        float32
+  176                model.23.cv2.0.1.bn.bias         BatchNorm2d     False          32                [32]    -0.373      1.24        float32
+  177                 model.23.cv2.0.2.weight              Conv2d     False         128       [4, 32, 1, 1]    0.0674     0.209        float32
+  177                   model.23.cv2.0.2.bias              Conv2d     False           4                 [4]     0.915     0.106        float32
+  178            model.23.cv2.1.0.conv.weight              Conv2d     False       73728     [32, 256, 3, 3]  -0.00055     0.018        float32
+  179              model.23.cv2.1.0.bn.weight         BatchNorm2d     False          32                [32]      1.86      0.89        float32
+  179                model.23.cv2.1.0.bn.bias         BatchNorm2d     False          32                [32]     0.743      2.08        float32
+  180            model.23.cv2.1.1.conv.weight              Conv2d     False        9216      [32, 32, 3, 3]  -0.00103    0.0492        float32
+  181              model.23.cv2.1.1.bn.weight         BatchNorm2d     False          32                [32]      1.09     0.775        float32
+  181                model.23.cv2.1.1.bn.bias         BatchNorm2d     False          32                [32]    0.0791     0.853        float32
+  182                 model.23.cv2.1.2.weight              Conv2d     False         128       [4, 32, 1, 1]    0.0778     0.203        float32
+  182                   model.23.cv2.1.2.bias              Conv2d     False           4                 [4]      1.36     0.408        float32
+  183            model.23.cv2.2.0.conv.weight              Conv2d     False      147456     [32, 512, 3, 3] -0.000883    0.0136        float32
+  184              model.23.cv2.2.0.bn.weight         BatchNorm2d     False          32                [32]      1.87     0.927        float32
+  184                model.23.cv2.2.0.bn.bias         BatchNorm2d     False          32                [32]    0.0782      1.55        float32
+  185            model.23.cv2.2.1.conv.weight              Conv2d     False        9216      [32, 32, 3, 3]  -0.00273    0.0451        float32
+  186              model.23.cv2.2.1.bn.weight         BatchNorm2d     False          32                [32]      1.31      0.92        float32
+  186                model.23.cv2.2.1.bn.bias         BatchNorm2d     False          32                [32]     0.025      1.06        float32
+  187                 model.23.cv2.2.2.weight              Conv2d     False         128       [4, 32, 1, 1]    0.0695     0.211        float32
+  187                   model.23.cv2.2.2.bias              Conv2d     False           4                 [4]      1.49     0.345        float32
+  188          model.23.cv3.0.0.0.conv.weight              Conv2d     False        1152      [128, 1, 3, 3]     0.012     0.068        float32
+  189            model.23.cv3.0.0.0.bn.weight         BatchNorm2d     False         128               [128]     0.458     0.288        float32
+  189              model.23.cv3.0.0.0.bn.bias         BatchNorm2d     False         128               [128]       1.8      2.11        float32
+  190          model.23.cv3.0.0.1.conv.weight              Conv2d     False       16384    [128, 128, 1, 1]  -0.00219    0.0673        float32
+  191            model.23.cv3.0.0.1.bn.weight         BatchNorm2d     False         128               [128]     0.681     0.316        float32
+  191              model.23.cv3.0.0.1.bn.bias         BatchNorm2d     False         128               [128]     0.253      1.75        float32
+  192          model.23.cv3.0.1.0.conv.weight              Conv2d     False        1152      [128, 1, 3, 3]   0.00663    0.0777        float32
+  193            model.23.cv3.0.1.0.bn.weight         BatchNorm2d     False         128               [128]      0.64      0.37        float32
+  193              model.23.cv3.0.1.0.bn.bias         BatchNorm2d     False         128               [128]     0.852      2.03        float32
+  194          model.23.cv3.0.1.1.conv.weight              Conv2d     False       16384    [128, 128, 1, 1]  -0.00285    0.0606        float32
+  195            model.23.cv3.0.1.1.bn.weight         BatchNorm2d     False         128               [128]      2.15     0.442        float32
+  195              model.23.cv3.0.1.1.bn.bias         BatchNorm2d     False         128               [128]     0.408      2.14        float32
+  196                 model.23.cv3.0.2.weight              Conv2d     False         384      [3, 128, 1, 1]   -0.0103    0.0665        float32
+  196                   model.23.cv3.0.2.bias              Conv2d     False           3                 [3]     -9.46     0.227        float32
+  197          model.23.cv3.1.0.0.conv.weight              Conv2d     False        2304      [256, 1, 3, 3]    0.0104    0.0499        float32
+  198            model.23.cv3.1.0.0.bn.weight         BatchNorm2d     False         256               [256]     0.735     0.252        float32
+  198              model.23.cv3.1.0.0.bn.bias         BatchNorm2d     False         256               [256]     0.557      1.86        float32
+  199          model.23.cv3.1.0.1.conv.weight              Conv2d     False       32768    [128, 256, 1, 1]  -0.00305    0.0497        float32
+  200            model.23.cv3.1.0.1.bn.weight         BatchNorm2d     False         128               [128]     0.766     0.241        float32
+  200              model.23.cv3.1.0.1.bn.bias         BatchNorm2d     False         128               [128]     0.516      1.94        float32
+  201          model.23.cv3.1.1.0.conv.weight              Conv2d     False        1152      [128, 1, 3, 3]   0.00768    0.0659        float32
+  202            model.23.cv3.1.1.0.bn.weight         BatchNorm2d     False         128               [128]     0.644     0.295        float32
+  202              model.23.cv3.1.1.0.bn.bias         BatchNorm2d     False         128               [128]     0.936      2.14        float32
+  203          model.23.cv3.1.1.1.conv.weight              Conv2d     False       16384    [128, 128, 1, 1]  -0.00226     0.057        float32
+  204            model.23.cv3.1.1.1.bn.weight         BatchNorm2d     False         128               [128]      2.07     0.825        float32
+  204              model.23.cv3.1.1.1.bn.bias         BatchNorm2d     False         128               [128]    0.0466      2.23        float32
+  205                 model.23.cv3.1.2.weight              Conv2d     False         384      [3, 128, 1, 1]   -0.0153    0.0683        float32
+  205                   model.23.cv3.1.2.bias              Conv2d     False           3                 [3]     -7.88     0.844        float32
+  206          model.23.cv3.2.0.0.conv.weight              Conv2d     False        4608      [512, 1, 3, 3]   0.00807    0.0377        float32
+  207            model.23.cv3.2.0.0.bn.weight         BatchNorm2d     False         512               [512]     0.968     0.223        float32
+  207              model.23.cv3.2.0.0.bn.bias         BatchNorm2d     False         512               [512]    0.0451      2.01        float32
+  208          model.23.cv3.2.0.1.conv.weight              Conv2d     False       65536    [128, 512, 1, 1]  -0.00226    0.0362        float32
+  209            model.23.cv3.2.0.1.bn.weight         BatchNorm2d     False         128               [128]      0.96     0.215        float32
+  209              model.23.cv3.2.0.1.bn.bias         BatchNorm2d     False         128               [128]     0.519      2.02        float32
+  210          model.23.cv3.2.1.0.conv.weight              Conv2d     False        1152      [128, 1, 3, 3]  -0.00379    0.0649        float32
+  211            model.23.cv3.2.1.0.bn.weight         BatchNorm2d     False         128               [128]      0.79      0.35        float32
+  211              model.23.cv3.2.1.0.bn.bias         BatchNorm2d     False         128               [128]     0.209      1.98        float32
+  212          model.23.cv3.2.1.1.conv.weight              Conv2d     False       16384    [128, 128, 1, 1]  -0.00373    0.0601        float32
+  213            model.23.cv3.2.1.1.bn.weight         BatchNorm2d     False         128               [128]      1.75     0.805        float32
+  213              model.23.cv3.2.1.1.bn.bias         BatchNorm2d     False         128               [128]    -0.144      1.96        float32
+  214                 model.23.cv3.2.2.weight              Conv2d     False         384      [3, 128, 1, 1]   -0.0151    0.0773        float32
+  214                   model.23.cv3.2.2.bias              Conv2d     False           3                 [3]     -7.06     0.371        float32
+  215                            model.23.dfl            Identity     False           0                  []         -         -              -
+  216    model.23.one2one_cv2.0.0.conv.weight              Conv2d     False       36864     [32, 128, 3, 3] -0.000813    0.0471        float32
+  217      model.23.one2one_cv2.0.0.bn.weight         BatchNorm2d     False          32                [32]      1.99      1.09        float32
+  217        model.23.one2one_cv2.0.0.bn.bias         BatchNorm2d     False          32                [32]     0.797      1.88        float32
+  218            model.23.one2one_cv2.0.0.act                SiLU     False           0                  []         -         -              -
+  219    model.23.one2one_cv2.0.1.conv.weight              Conv2d     False        9216      [32, 32, 3, 3]   -0.0056    0.0882        float32
+  220      model.23.one2one_cv2.0.1.bn.weight         BatchNorm2d     False          32                [32]     0.949     0.743        float32
+  220        model.23.one2one_cv2.0.1.bn.bias         BatchNorm2d     False          32                [32]    -0.196     0.944        float32
+  221         model.23.one2one_cv2.0.2.weight              Conv2d     False         128       [4, 32, 1, 1]    0.0663     0.246        float32
+  221           model.23.one2one_cv2.0.2.bias              Conv2d     False           4                 [4]     0.921     0.192        float32
+  222    model.23.one2one_cv2.1.0.conv.weight              Conv2d     False       73728     [32, 256, 3, 3] -0.000866    0.0287        float32
+  223      model.23.one2one_cv2.1.0.bn.weight         BatchNorm2d     False          32                [32]      1.92      0.91        float32
+  223        model.23.one2one_cv2.1.0.bn.bias         BatchNorm2d     False          32                [32]     0.452      1.78        float32
+  224    model.23.one2one_cv2.1.1.conv.weight              Conv2d     False        9216      [32, 32, 3, 3]   -0.0028    0.0712        float32
+  225      model.23.one2one_cv2.1.1.bn.weight         BatchNorm2d     False          32                [32]      1.07     0.798        float32
+  225        model.23.one2one_cv2.1.1.bn.bias         BatchNorm2d     False          32                [32]    -0.272      1.09        float32
+  226         model.23.one2one_cv2.1.2.weight              Conv2d     False         128       [4, 32, 1, 1]    0.0831     0.257        float32
+  226           model.23.one2one_cv2.1.2.bias              Conv2d     False           4                 [4]      1.33     0.213        float32
+  227    model.23.one2one_cv2.2.0.conv.weight              Conv2d     False      147456     [32, 512, 3, 3]  -0.00109    0.0207        float32
+  228      model.23.one2one_cv2.2.0.bn.weight         BatchNorm2d     False          32                [32]      1.88     0.771        float32
+  228        model.23.one2one_cv2.2.0.bn.bias         BatchNorm2d     False          32                [32]     0.149      1.35        float32
+  229    model.23.one2one_cv2.2.1.conv.weight              Conv2d     False        9216      [32, 32, 3, 3]  -0.00427    0.0619        float32
+  230      model.23.one2one_cv2.2.1.bn.weight         BatchNorm2d     False          32                [32]      1.21     0.787        float32
+  230        model.23.one2one_cv2.2.1.bn.bias         BatchNorm2d     False          32                [32]    -0.149      1.04        float32
+  231         model.23.one2one_cv2.2.2.weight              Conv2d     False         128       [4, 32, 1, 1]    0.0708     0.239        float32
+  231           model.23.one2one_cv2.2.2.bias              Conv2d     False           4                 [4]      1.66     0.161        float32
+  232  model.23.one2one_cv3.0.0.0.conv.weight              Conv2d     False        1152      [128, 1, 3, 3]    0.0138    0.0954        float32
+  233    model.23.one2one_cv3.0.0.0.bn.weight         BatchNorm2d     False         128               [128]     0.538     0.269        float32
+  233      model.23.one2one_cv3.0.0.0.bn.bias         BatchNorm2d     False         128               [128]      2.32      3.04        float32
+  234          model.23.one2one_cv3.0.0.0.act                SiLU     False           0                  []         -         -              -
+  235  model.23.one2one_cv3.0.0.1.conv.weight              Conv2d     False       16384    [128, 128, 1, 1]  -0.00108    0.0806        float32
+  236    model.23.one2one_cv3.0.0.1.bn.weight         BatchNorm2d     False         128               [128]     0.477     0.299        float32
+  236      model.23.one2one_cv3.0.0.1.bn.bias         BatchNorm2d     False         128               [128]     0.498      2.67        float32
+  237  model.23.one2one_cv3.0.1.0.conv.weight              Conv2d     False        1152      [128, 1, 3, 3]    0.0054     0.108        float32
+  238    model.23.one2one_cv3.0.1.0.bn.weight         BatchNorm2d     False         128               [128]      0.76     0.456        float32
+  238      model.23.one2one_cv3.0.1.0.bn.bias         BatchNorm2d     False         128               [128]      0.97      2.68        float32
+  239  model.23.one2one_cv3.0.1.1.conv.weight              Conv2d     False       16384    [128, 128, 1, 1]   -0.0018    0.0799        float32
+  240    model.23.one2one_cv3.0.1.1.bn.weight         BatchNorm2d     False         128               [128]      2.12     0.928        float32
+  240      model.23.one2one_cv3.0.1.1.bn.bias         BatchNorm2d     False         128               [128]      0.49      2.48        float32
+  241         model.23.one2one_cv3.0.2.weight              Conv2d     False         384      [3, 128, 1, 1]   -0.0117    0.0722        float32
+  241           model.23.one2one_cv3.0.2.bias              Conv2d     False           3                 [3]     -9.96     0.364        float32
+  242  model.23.one2one_cv3.1.0.0.conv.weight              Conv2d     False        2304      [256, 1, 3, 3]    0.0119    0.0779        float32
+  243    model.23.one2one_cv3.1.0.0.bn.weight         BatchNorm2d     False         256               [256]     0.633     0.315        float32
+  243      model.23.one2one_cv3.1.0.0.bn.bias         BatchNorm2d     False         256               [256]     0.993       2.3        float32
+  244  model.23.one2one_cv3.1.0.1.conv.weight              Conv2d     False       32768    [128, 256, 1, 1]  -0.00219    0.0635        float32
+  245    model.23.one2one_cv3.1.0.1.bn.weight         BatchNorm2d     False         128               [128]     0.748     0.446        float32
+  245      model.23.one2one_cv3.1.0.1.bn.bias         BatchNorm2d     False         128               [128]     0.325      2.22        float32
+  246  model.23.one2one_cv3.1.1.0.conv.weight              Conv2d     False        1152      [128, 1, 3, 3]   0.00563    0.0946        float32
+  247    model.23.one2one_cv3.1.1.0.bn.weight         BatchNorm2d     False         128               [128]     0.894      0.58        float32
+  247      model.23.one2one_cv3.1.1.0.bn.bias         BatchNorm2d     False         128               [128]     0.781      2.66        float32
+  248  model.23.one2one_cv3.1.1.1.conv.weight              Conv2d     False       16384    [128, 128, 1, 1]  -0.00284    0.0695        float32
+  249    model.23.one2one_cv3.1.1.1.bn.weight         BatchNorm2d     False         128               [128]      2.33      1.62        float32
+  249      model.23.one2one_cv3.1.1.1.bn.bias         BatchNorm2d     False         128               [128]     0.197      2.61        float32
+  250         model.23.one2one_cv3.1.2.weight              Conv2d     False         384      [3, 128, 1, 1]   -0.0245    0.0769        float32
+  250           model.23.one2one_cv3.1.2.bias              Conv2d     False           3                 [3]     -8.07     0.891        float32
+  251  model.23.one2one_cv3.2.0.0.conv.weight              Conv2d     False        4608      [512, 1, 3, 3]   0.00617    0.0534        float32
+  252    model.23.one2one_cv3.2.0.0.bn.weight         BatchNorm2d     False         512               [512]     0.918      0.29        float32
+  252      model.23.one2one_cv3.2.0.0.bn.bias         BatchNorm2d     False         512               [512]    0.0672      2.32        float32
+  253  model.23.one2one_cv3.2.0.1.conv.weight              Conv2d     False       65536    [128, 512, 1, 1]   -0.0019     0.045        float32
+  254    model.23.one2one_cv3.2.0.1.bn.weight         BatchNorm2d     False         128               [128]      0.91     0.242        float32
+  254      model.23.one2one_cv3.2.0.1.bn.bias         BatchNorm2d     False         128               [128]  -0.00623      2.18        float32
+  255  model.23.one2one_cv3.2.1.0.conv.weight              Conv2d     False        1152      [128, 1, 3, 3]  -0.00369    0.0841        float32
+  256    model.23.one2one_cv3.2.1.0.bn.weight         BatchNorm2d     False         128               [128]     0.871     0.655        float32
+  256      model.23.one2one_cv3.2.1.0.bn.bias         BatchNorm2d     False         128               [128]     0.244      2.45        float32
+  257  model.23.one2one_cv3.2.1.1.conv.weight              Conv2d     False       16384    [128, 128, 1, 1]  -0.00257    0.0701        float32
+  258    model.23.one2one_cv3.2.1.1.bn.weight         BatchNorm2d     False         128               [128]      2.03      1.12        float32
+  258      model.23.one2one_cv3.2.1.1.bn.bias         BatchNorm2d     False         128               [128]     0.417       2.6        float32
+  259         model.23.one2one_cv3.2.2.weight              Conv2d     False         384      [3, 128, 1, 1]   -0.0248    0.0844        float32
+  259           model.23.one2one_cv3.2.2.bias              Conv2d     False           3                 [3]      -7.2     0.844        float32
+YOLO26s summary: 260 layers, 9,950,186 parameters, 0 gradients, 22.7 GFLOPs

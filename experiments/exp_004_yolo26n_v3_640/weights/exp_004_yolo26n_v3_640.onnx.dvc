@@ -1,0 +1,5 @@
+outs:
+- md5: f70d02f482331941c6660ee98b272a5a
+  size: 9854172
+  hash: md5
+  path: exp_004_yolo26n_v3_640.onnx

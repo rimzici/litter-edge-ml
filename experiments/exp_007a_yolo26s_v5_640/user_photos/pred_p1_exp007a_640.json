@@ -1,0 +1,131 @@
+{
+  "source": "/Users/rimneshfernandez/.gemini/antigravity/brain/c62b65e9-64b7-4fc2-af11-89f258b1e18f/.user_uploaded/media_1798345482207_6d07988c.jpg",
+  "model": "/Volumes/T7/hobbies/litter-edge-ml/experiments/exp_007a_yolo26s_v5_640/weights/best.pt",
+  "image_size": {
+    "width": 2000,
+    "height": 1500
+  },
+  "config": {
+    "grid": "1x1",
+    "overlap": 0.2,
+    "imgsz": 640,
+    "conf": 0.25,
+    "iou": 0.45,
+    "ios_thresh": 0.75,
+    "include_global": true,
+    "device": "mps"
+  },
+  "tile_count": 1,
+  "elapsed_ms": 317.87,
+  "counts_by_class": {
+    "person": 0,
+    "vehicle": 0,
+    "litter": 8
+  },
+  "detections": [
+    {
+      "class_id": 2,
+      "class_name": "litter",
+      "conf": 0.7628,
+      "xyxy": [
+        1347.81,
+        744.31,
+        1523.58,
+        904.41
+      ],
+      "width": 175.77,
+      "height": 160.1
+    },
+    {
+      "class_id": 2,
+      "class_name": "litter",
+      "conf": 0.756,
+      "xyxy": [
+        947.53,
+        1210.52,
+        1059.94,
+        1303.47
+      ],
+      "width": 112.41,
+      "height": 92.95
+    },
+    {
+      "class_id": 2,
+      "class_name": "litter",
+      "conf": 0.5632,
+      "xyxy": [
+        1426.85,
+        667.99,
+        1500.19,
+        727.12
+      ],
+      "width": 73.33,
+      "height": 59.13
+    },
+    {
+      "class_id": 2,
+      "class_name": "litter",
+      "conf": 0.4929,
+      "xyxy": [
+        1124.18,
+        554.58,
+        1204.58,
+        653.14
+      ],
+      "width": 80.4,
+      "height": 98.57
+    },
+    {
+      "class_id": 2,
+      "class_name": "litter",
+      "conf": 0.4816,
+      "xyxy": [
+        1492.42,
+        575.81,
+        1545.26,
+        651.73
+      ],
+      "width": 52.84,
+      "height": 75.92
+    },
+    {
+      "class_id": 2,
+      "class_name": "litter",
+      "conf": 0.4507,
+      "xyxy": [
+        1753.46,
+        836.87,
+        1860.18,
+        961.13
+      ],
+      "width": 106.72,
+      "height": 124.26
+    },
+    {
+      "class_id": 2,
+      "class_name": "litter",
+      "conf": 0.3852,
+      "xyxy": [
+        1478.28,
+        523.12,
+        1521.76,
+        571.93
+      ],
+      "width": 43.48,
+      "height": 48.81
+    },
+    {
+      "class_id": 2,
+      "class_name": "litter",
+      "conf": 0.3823,
+      "xyxy": [
+        324.89,
+        653.18,
+        424.49,
+        708.93
+      ],
+      "width": 99.6,
+      "height": 55.75
+    }
+  ]
+}
