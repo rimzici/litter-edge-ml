@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>litter-edge-ml v2.1 — Edge Runtime</title>
+  <style>
+    :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --fg:#e6edf3; --muted:#8b949e; --accent:#58a6ff; --ok:#3fb950; --warn:#d29922; --bad:#f85149; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--fg); }
+    header { display:flex; align-items:center; justify-content:space-between; padding:12px 20px; border-bottom:1px solid var(--border); background:var(--card); }
+    h1 { margin:0; font-size:16px; }
+    .badges span { display:inline-block; margin-left:8px; padding:3px 9px; border-radius:999px; font-size:12px; background:#21262d; border:1px solid var(--border); }
+    main { display:grid; grid-template-columns:2fr 1fr; gap:16px; padding:16px; max-width:1400px; margin:0 auto; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px; }
+    .card h2 { margin:0 0 10px 0; font-size:14px; color:var(--accent); }
+    .stream-wrap { position:relative; width:100%; background:#000; border-radius:8px; overflow:hidden; }
+    .stream-wrap img { width:100%; display:block; }
+    .stream-wrap canvas { position:absolute; inset:0; width:100%; height:100%; cursor:crosshair; }
+    .row { display:flex; align-items:center; justify-content:space-between; margin:8px 0; font-size:13px; gap:8px; }
+    input[type=range] { flex:1; }
+    button { background:#21262d; color:var(--fg); border:1px solid var(--border); border-radius:6px; padding:6px 10px; cursor:pointer; font-size:12px; }
+    button:hover { border-color:var(--accent); }
+    button.danger { border-color:var(--bad); color:var(--bad); }
+    button.ok { border-color:var(--ok); color:var(--ok); }
+    .gallery { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:12px; margin-top:8px; }
+    .ev-card { border:1px solid var(--border); border-radius:8px; padding:10px; background:#0d1117; font-size:12px; }
+    .ev-card img, .ev-card video { width:100%; border-radius:6px; margin-top:6px; }
+    .full { grid-column:1 / -1; }
+    @media (max-width:900px) { main { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>litter-edge-ml v2.1 Runtime Control</h1>
+    <div class="badges" id="telemetry"><span>Connecting…</span></div>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Live Stream &amp; Click-to-Draw ROI Polygon</h2>
+      <div class="stream-wrap">
+        <img id="liveImg" src="/api/stream.mjpeg" alt="Live MJPEG stream" />
+        <canvas id="roiCanvas"></canvas>
+      </div>
+      <div class="row">
+        <span style="color:var(--muted)">Click canvas vertices to draw ROI polygon.</span>
+        <div>
+          <button id="saveRoiBtn" class="ok">Save ROI</button>
+          <button id="clearRoiBtn">Clear ROI</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Hot-Reload Controls</h2>
+      <div class="row"><label>Actor Conf <strong id="confVal">0.35</strong></label><input id="confSlider" type="range" min="0.1" max="0.9" step="0.05" value="0.35" /></div>
+      <div class="row"><label>Litter Conf <strong id="lconfVal">0.35</strong></label><input id="lconfSlider" type="range" min="0.1" max="0.9" step="0.05" value="0.35" /></div>
+      <div class="row"><label>Zoom Cascade</label><input id="zoomChk" type="checkbox" checked /></div>
+      <div class="row"><label>Gated MOG2 Diff</label><input id="diffChk" type="checkbox" checked /></div>
+      <div class="row"><button id="applyCfgBtn" class="ok">Apply Config</button></div>
+      <h2 style="margin-top:16px">Outdoor Night LED (GPIO 17)</h2>
+      <div class="row">
+        <button onclick="setLed('auto')">Auto</button>
+        <button onclick="setLed('force_on')" class="ok">Force ON</button>
+        <button onclick="setLed('force_off')" class="danger">Force OFF</button>
+      </div>
+    </section>
+
+    <section class="card full">
+      <h2>Human-in-the-Loop Review Queue (Stage-3 Rejections — Never Auto-Ingested)</h2>
+      <div class="gallery" id="reviewGallery"></div>
+    </section>
+
+    <section class="card full">
+      <h2>Confirmed Litter Events</h2>
+      <div class="gallery" id="eventsGallery"></div>
+    </section>
+  </main>
+
+  <script>
+    let roiPts = [];
+    const canvas = document.getElementById('roiCanvas');
+    const img = document.getElementById('liveImg');
+    const ctx = canvas.getContext('2d');
+
+    function drawRoi() {
+      canvas.width = img.clientWidth || 640;
+      canvas.height = img.clientHeight || 360;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!roiPts.length) return;
+      ctx.strokeStyle = '#ffd700'; ctx.lineWidth = 2; ctx.beginPath();
+      roiPts.forEach(([x, y], i) => { const px = x * canvas.width, py = y * canvas.height; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
+      if (roiPts.length >= 3) ctx.closePath();
+      ctx.stroke();
+    }
+    canvas.addEventListener('click', (e) => {
+      const r = canvas.getBoundingClientRect();
+      roiPts.push([(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]);
+      drawRoi();
+    });
+    document.getElementById('clearRoiBtn').onclick = () => { roiPts = []; drawRoi(); };
+    document.getElementById('saveRoiBtn').onclick = async () => {
+      await fetch('/api/config', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({roi_polygon: roiPts}) });
+    };
+
+    const confSlider = document.getElementById('confSlider');
+    const lconfSlider = document.getElementById('lconfSlider');
+    confSlider.oninput = () => document.getElementById('confVal').textContent = confSlider.value;
+    lconfSlider.oninput = () => document.getElementById('lconfVal').textContent = lconfSlider.value;
+    document.getElementById('applyCfgBtn').onclick = async () => {
+      await fetch('/api/config', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          conf: parseFloat(confSlider.value),
+          litter_conf: parseFloat(lconfSlider.value),
+          zoom_cascade: document.getElementById('zoomChk').checked,
+          enable_static_diff: document.getElementById('diffChk').checked
+        })
+      });
+    };
+
+    async function setLed(mode) {
+      await fetch('/api/led/override', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({mode}) });
+      poll();
+    }
+    async function approveFp(id) {
+      await fetch(`/api/review_queue/${id}/approve_fp`, { method:'POST' });
+      poll();
+    }
+    async function dismissItem(id) {
+      await fetch(`/api/review_queue/${id}/dismiss`, { method:'POST' });
+      poll();
+    }
+
+    function mediaUrl(p) { return p ? '/' + p.replace(/^\/+/, '') : ''; }
+
+    async function poll() {
+      const [h, rq, ev] = await Promise.all([
+        fetch('/api/health').then(r => r.json()),
+        fetch('/api/review_queue').then(r => r.json()),
+        fetch('/api/events').then(r => r.json())
+      ]);
+      document.getElementById('telemetry').innerHTML =
+        `<span>Profile: ${h.profile || '-'}</span><span>FPS: ${h.fps ?? '-'}</span><span>LED: ${h.led_on ? 'ON' : 'OFF'}</span><span>Confirmed: ${h.confirmed_events ?? 0}</span><span>Review: ${rq.items.length}</span>`;
+
+      document.getElementById('reviewGallery').innerHTML = rq.items.map(it => `
+        <div class="ev-card">
+          <strong>${it.event_id}</strong> (${it.source || 'detector'})
+          <div>${it.stage3_verdict ? it.stage3_verdict.reason : ''}</div>
+          ${it.crop_after_path ? `<img src="${mediaUrl(it.crop_after_path)}" />` : (it.panel_path ? `<img src="${mediaUrl(it.panel_path)}" />` : '')}
+          <div class="row">
+            <button class="danger" onclick="approveFp('${it.event_id}')">Mark False Positive</button>
+            <button onclick="dismissItem('${it.event_id}')">Dismiss</button>
+          </div>
+        </div>`).join('') || '<div style="color:var(--muted);font-size:12px">Queue empty.</div>';
+
+      document.getElementById('eventsGallery').innerHTML = ev.events.map(it => `
+        <div class="ev-card">
+          <strong>${it.event_id}</strong> (${it.tier || ''})
+          <div>${it.message || ''}</div>
+          ${it.clip_path ? `<video controls muted src="${mediaUrl(it.clip_path)}"></video>` : ''}
+          ${it.crop_after_path ? `<img src="${mediaUrl(it.crop_after_path)}" />` : (it.panel_path ? `<img src="${mediaUrl(it.panel_path)}" />` : '')}
+        </div>`).join('') || '<div style="color:var(--muted);font-size:12px">No confirmed events yet.</div>';
+    }
+    setInterval(poll, 2000);
+    poll();
+  </script>
+</body>
+</html>

@@ -4,8 +4,8 @@ set -euo pipefail
 # Raspberry Pi 5 + Hailo AI HAT+ (Hailo-8 / Hailo-8L) DFC compilation template
 ONNX_PATH="${1:-/Volumes/T7/hobbies/litter-edge-ml/exports/best.onnx}"
 HW_ARCH="${HW_ARCH:-hailo8l}"   # Use 'hailo8' for 26 TOPS AI HAT+ or 'hailo8l' for 13 TOPS
-IMGSZ="${IMGSZ:-384}"
-CALIB_DIR="${CALIB_DIR:-/Volumes/T7/hobbies/litter-edge-ml/exports/int8_calib_v6_600}"
+IMGSZ="${IMGSZ:-640}"
+CALIB_DIR="${CALIB_DIR:-/Volumes/T7/hobbies/litter-edge-ml/exports/int8_calib_v6_1024}"
 OUT_DIR="${OUT_DIR:-/Volumes/T7/hobbies/litter-edge-ml/exports}"
 MODEL_NAME="${MODEL_NAME:-$(basename "$ONNX_PATH" .onnx)_${IMGSZ}}"
 

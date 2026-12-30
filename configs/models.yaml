@@ -91,21 +91,35 @@ profiles:
       fppi_opt: 0.192
 
   yolox_s_hailo_v6:
-    status: planned
+    status: active
     role: hailo_cnn_candidate
     run_id: exp_011_yolox_s_v6_640
-    backend: onnx
+    backend: yolox
     architecture: cnn_100pct
     license: Apache-2.0
     dataset: v6
     imgsz: 640
-    conf: 0.30
+    conf: 0.25
     litter_conf: 0.30
     targets:
       - rpi5_hailo10h
       - jetson_orin_nano
       - mac_mps_dev
-    notes: Phase 1 permissive 100% CNN candidate for Hailo-8/8L/10H INT8 .hef compilation.
+    weights: experiments/exp_011_yolox_s_v6_640/weights/best.pth
+    weights_dvc: experiments/exp_011_yolox_s_v6_640/weights/best.pth.dvc
+    onnx_fp32: experiments/exp_011_yolox_s_v6_640/weights/exp_011_yolox_s_v6_640.onnx
+    onnx_fp16: experiments/exp_011_yolox_s_v6_640/weights/exp_011_yolox_s_v6_640_fp16.onnx
+    reports_dir: experiments/exp_011_yolox_s_v6_640/reports
+    metrics_v6_test:
+      map50_all: 0.511
+      person_ap50: 0.336
+      vehicle_ap50: 0.707
+      litter_ap50: 0.490
+      litter_f1_opt: 0.524
+      small_litter_r: 0.420
+      stress_clean_to_worst: "0.480 -> 0.430"
+      fppi_opt: 0.241
+    notes: 10-epoch Phase-1 permissive 100% CNN baseline for Hailo-8/8L/10H INT8 .hef (still climbing at Ep 10; FP16 ONNX 17.20 MB, parity F1=1.000 IoU=0.9926).
 
   yolo26s_v5_960:
     status: archived

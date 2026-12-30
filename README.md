@@ -281,7 +281,8 @@ litter-edge-ml/
 │   ├── verify_onnx_parity.py      # PyTorch vs ONNX Runtime parity checker
 │   └── download_resumable.py      # Chunked HTTP Range downloader with MD5 verification
 ├── tests/                         # pytest suite (288 unit & smoke tests)
-├── exports/                       # int8_calib_v6_600 + Hailo/Jetson compile templates
+├── exports/                       # int8_calib_v6_600 / int8_calib_v6_1024 + Hailo/Jetson compile templates
+├── edge_runtime/                  # Composable v2.1 edge daemon, RTSP grabber, ring buffer, LED, Stage-3 VLM & FastAPI Web UI
 ├── experiments/                   # Gitignored heavy weights (.pt/.pth/.onnx via DVC) + tracked summary plots/metrics
 ├── models/                        # Base pretrained checkpoints (gitignored)
 └── data/                          # Permissive raw/processed datasets & DVC pointer (v6.dvc)
@@ -308,7 +309,9 @@ litter-edge-ml/
 | Library | License | Notes |
 | --- | --- | --- |
 | **RF-DETR (`rfdetr`)** | **Apache-2.0** | Primary permissive edge transformer detector & teacher auto-labeler. |
+| **YOLOX** *(pure-PyTorch port + Megvii COCO weights)* | **Apache-2.0** | Hailo-track 100% CNN detector (`P3–P5`, RGB `[0, 1]` folded stem). |
 | **Albumentations `2.0.8`** | **MIT** | Pinned at `2.0.8` for pixel-only `edge_robust` degradations. |
+| **FastAPI** / **Uvicorn** / **`httpx`** / **`python-multipart`** | **MIT** / **BSD-3** / **BSD-3** / **Apache-2.0** | Local edge runtime Web UI (`:8000`) & async Stage-3 VLM HTTP clients. |
 | **PyTorch & TorchVision** | **BSD-3-Clause** | Training and Apple Silicon MPS backend. |
 | **OpenCV (`opencv-python`)** | **Apache-2.0** | Video I/O, HUD rendering, image transforms. |
 | **ONNX / ONNX Runtime / ONNXSlim** | **Apache-2.0 / MIT** | Edge model export, simplification, and parity verification. |

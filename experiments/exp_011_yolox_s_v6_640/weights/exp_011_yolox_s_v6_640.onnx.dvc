@@ -1,0 +1,5 @@
+outs:
+- md5: 6c410b0eb8604955c7f15c3bac654769
+  size: 35919908
+  hash: md5
+  path: exp_011_yolox_s_v6_640.onnx

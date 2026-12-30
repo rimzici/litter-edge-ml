@@ -6,6 +6,7 @@ from scripts.detectors import (
     onnx_adapter,  # noqa: F401
     rfdetr_adapter,  # noqa: F401
     ultralytics_adapter,  # noqa: F401
+    yolox_adapter,  # noqa: F401
 )
 from scripts.detectors.base import (
     CLASS_NAMES,

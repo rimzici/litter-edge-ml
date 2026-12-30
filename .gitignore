@@ -6,6 +6,7 @@ __pycache__/
 .pytest_cache/
 data/.metadata_never_index
 data/cache/
+data/hard_negatives/
 data/raw_clips/
 data/raw_datasets/
 data/datasets/*
@@ -27,6 +28,8 @@ experiments/detect/
 experiments/_smoke*
 experiments/*/predictions.json
 experiments/live_recordings/
+experiments/edge_runtime_data/
+experiments/gate_eval_clips/
 experiments/predict_user_sample/
 experiments/*/weights/*
 !experiments/*/weights/*.dvc

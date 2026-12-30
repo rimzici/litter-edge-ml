@@ -1,0 +1,11 @@
+{
+  "pt_cpu_ms": 84.94,
+  "onnx_cpu_ms": 190.41,
+  "tp": 55,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "mean_iou": 1.0
+}

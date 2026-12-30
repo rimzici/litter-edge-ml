@@ -1,0 +1,13 @@
+{
+  "backend": "yolox",
+  "variant": "yolox_s",
+  "num_classes": 3,
+  "imgsz": 640,
+  "input_format": "rgb01",
+  "aug_preset": "edge_robust",
+  "epochs_requested": 3,
+  "best_epoch": 3,
+  "best_val_map50": 0.4198,
+  "data": "/Volumes/T7/hobbies/litter-edge-ml/configs/dataset_v6.yaml",
+  "seed": 43
+}

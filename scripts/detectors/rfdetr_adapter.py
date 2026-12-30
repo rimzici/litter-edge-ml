@@ -133,6 +133,19 @@ class RFDETRDetector(BaseDetector):
             init_kwargs["num_classes"] = int(cfg["num_classes"])
 
         self._model = cls(**init_kwargs)
+        if self.options.get("optimize_for_inference", False) and hasattr(
+            self._model, "optimize_for_inference"
+        ):
+            import logging
+
+            try:
+                self._model.optimize_for_inference()
+            except Exception as exc:  # pragma: no cover - backend/MPS fallback
+                logging.getLogger(__name__).warning(
+                    "RF-DETR optimize_for_inference() failed on device=%s; falling back to eager mode: %s",
+                    self.device,
+                    exc,
+                )
         return self._model
 
     def predict_batch(

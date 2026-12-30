@@ -54,6 +54,8 @@ def resolve_backend(model_ref: str | Path, backend: str = "auto") -> str:
         or "rfdetr" in Path(ref).name
     ):
         resolved = "rfdetr"
+    elif "yolox" in ref:
+        resolved = "yolox"
     else:
         resolved = "ultralytics"
 

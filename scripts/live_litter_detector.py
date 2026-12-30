@@ -63,6 +63,8 @@ class AlertEvent:
     xyxy: tuple[float, float, float, float]
     conf: float
     message: str
+    source: str = "detector"
+    requires_stage3: bool = False
 
 
 @dataclass
@@ -83,7 +85,10 @@ class _LitterTrackState:
     last_xyxy: tuple[float, float, float, float]
     last_conf: float
     missing_since_s: float | None = None
+    last_occluded_s: float | None = None
     status: str = "CANDIDATE"
+    source: str = "detector"
+    requires_stage3: bool = False
 
 
 def _box_center(xyxy: BoxXYXY) -> tuple[float, float]:
@@ -243,6 +248,11 @@ class LitterEventEngine:
         reassoc_window_sec: float = 1.5,
         reassoc_iou_thresh: float = 0.25,
         actor_classes: tuple[int, ...] = (0, 1),
+        vehicle_wake_sec: float = 5.0,
+        vehicle_wake_min_disp_px: float = 12.0,
+        occlusion_grace_sec: float = 1.5,
+        aec_settle_sec: float = 0.5,
+        luma_delta_thresh: float = 15.0,
     ) -> None:
         self.warmup_sec = float(warmup_sec)
         self.tier1_sec = float(tier1_sec)
@@ -261,22 +271,47 @@ class LitterEventEngine:
         self.reassoc_window_sec = float(reassoc_window_sec)
         self.reassoc_iou_thresh = float(reassoc_iou_thresh)
         self.actor_classes = tuple(sorted(set(actor_classes)))
+        self.vehicle_wake_sec = float(vehicle_wake_sec)
+        self.vehicle_wake_min_disp_px = float(vehicle_wake_min_disp_px)
+        self.occlusion_grace_sec = float(occlusion_grace_sec)
+        self.aec_settle_sec = float(aec_settle_sec)
+        self.luma_delta_thresh = float(luma_delta_thresh)
 
         self._start_s: float | None = None
         self._last_timestamp_s: float | None = None
         self._static_litter_boxes: list[BoxXYXY] = []
         self._static_vehicle_boxes: list[BoxXYXY] = []
         self._actor_history: list[tuple[float, int, int, BoxXYXY]] = []
+        self._vehicle_last_center: dict[int, tuple[float, tuple[float, float], bool]] = {}
+        self._vehicle_wake_history: list[tuple[float, int, BoxXYXY]] = []
         self._tracks: dict[int, _LitterTrackState] = {}
         self._frame_pre_existing: dict[int, BoxXYXY] = {}
+        self._prev_luma: float | None = None
+        self._spawn_pause_until_s: float = -float("inf")
+        self._diff_tracker = SimpleIoUTracker(iou_thresh=0.25, max_age_frames=10, start_id=200_000)
+
+    def notify_led_transition(self, timestamp_s: float) -> None:
+        """Pause new track spawns while camera AEC settles after an illumination step."""
+        self._spawn_pause_until_s = max(
+            self._spawn_pause_until_s, float(timestamp_s) + self.aec_settle_sec
+        )
+
+    def is_spawn_paused(self, timestamp_s: float) -> bool:
+        """Return True if new track spawns are currently paused for AEC settle."""
+        return float(timestamp_s) < self._spawn_pause_until_s
 
     def recalibrate_background(self, now_s: float | None = None) -> None:
         """Clear static baselines, active candidates/alerts, and restart warmup."""
         self._static_litter_boxes.clear()
         self._static_vehicle_boxes.clear()
         self._actor_history.clear()
+        self._vehicle_last_center.clear()
+        self._vehicle_wake_history.clear()
         self._tracks.clear()
         self._frame_pre_existing.clear()
+        self._diff_tracker.reset()
+        self._prev_luma = None
+        self._spawn_pause_until_s = -float("inf")
         self._start_s = float(now_s) if now_s is not None else None
         self._last_timestamp_s = float(now_s) if now_s is not None else None
 
@@ -327,6 +362,8 @@ class LitterEventEngine:
                 "actor_id": st.associated_actor_id,
                 "actor_cls": st.associated_actor_cls,
                 "stationary_elapsed_s": max(0.0, now_s - st.stationary_since_s),
+                "source": st.source,
+                "requires_stage3": st.requires_stage3,
             }
         return snapshot
 
@@ -401,7 +438,37 @@ class LitterEventEngine:
 
         if best_person[0] is not None:
             return best_person
-        return best_vehicle
+        if best_vehicle[0] is not None:
+            return best_vehicle
+
+        # Fallback: 5-second moving-vehicle wake corridor for tossed items settling post-exit
+        if 1 in self.actor_classes and self.vehicle_wake_sec > 0.0:
+            wake_min_ts = timestamp_s - self.vehicle_wake_sec
+            wake_exp_x = max(self.actor_expand_x, 0.75)
+            wake_exp_y = max(self.actor_expand_y, 0.65)
+            best_wake_dist = float("inf")
+            best_wake_ts = -float("inf")
+            best_wake: tuple[int | None, int | None] = (None, None)
+            for wts, vid, vxyxy in self._vehicle_wake_history:
+                if wts < wake_min_ts or wts > timestamp_s:
+                    continue
+                is_near, dist = _is_actor_near_litter(
+                    litter_xyxy=litter_xyxy,
+                    actor_xyxy=vxyxy,
+                    expand_x=wake_exp_x,
+                    expand_y=wake_exp_y,
+                )
+                if not is_near:
+                    continue
+                if dist < best_wake_dist - 1e-6 or (
+                    abs(dist - best_wake_dist) <= 1e-6 and wts > best_wake_ts
+                ):
+                    best_wake_dist = dist
+                    best_wake_ts = wts
+                    best_wake = (vid, 1)
+            return best_wake
+
+        return (None, None)
 
     def _person_near_between(
         self,
@@ -430,12 +497,25 @@ class LitterEventEngine:
         observations: list[TrackObs],
         timestamp_s: float,
         frame_h: int | None = None,
+        frame_luma: float | None = None,
+        diff_boxes: list[BoxXYXY] | None = None,
     ) -> list[AlertEvent]:
         """Process one frame of tracked observations and return any newly emitted AlertEvents."""
         if self._start_s is None:
             self._start_s = float(timestamp_s)
         self._last_timestamp_s = float(timestamp_s)
         self._frame_pre_existing.clear()
+
+        # AEC settle / sudden illumination jump spawn-pause guard (never drops active tracks)
+        if frame_luma is not None:
+            luma_val = float(frame_luma)
+            if (
+                self._prev_luma is not None
+                and abs(luma_val - self._prev_luma) >= self.luma_delta_thresh
+            ):
+                self.notify_led_transition(timestamp_s)
+            self._prev_luma = luma_val
+        spawn_paused = self.is_spawn_paused(timestamp_s)
 
         # 0. During warmup, absorb static background vehicles before recording actor history
         in_warmup_now = self.in_warmup(timestamp_s)
@@ -444,12 +524,25 @@ class LitterEventEngine:
                 if obs.cls_id == 1 and obs.conf >= self.actor_conf_thresh:
                     self._merge_static_vehicle(obs.xyxy)
 
-        # 1. Record recent allowed person (0) and non-static vehicle (1) boxes
+        # 1. Record recent allowed person (0) and non-static vehicle (1) boxes + wake corridor
         keep_after = timestamp_s - max(self.actor_window_sec, self.pickup_clear_sec + 2.5)
         self._actor_history = [
             entry for entry in self._actor_history if entry[0] >= keep_after
         ]
+        wake_keep_after = timestamp_s - max(self.vehicle_wake_sec, 0.0)
+        self._vehicle_wake_history = [
+            entry for entry in self._vehicle_wake_history if entry[0] >= wake_keep_after
+        ]
+        stale_vids = [
+            vid
+            for vid, (last_ts, _c, _mv) in self._vehicle_last_center.items()
+            if last_ts < wake_keep_after
+        ]
+        for vid in stale_vids:
+            del self._vehicle_last_center[vid]
+
         current_persons: list[TrackObs] = []
+        current_actors: list[TrackObs] = []
         for obs in observations:
             if obs.cls_id == 0 and obs.conf >= self.actor_conf_thresh:
                 current_persons.append(obs)
@@ -459,33 +552,79 @@ class LitterEventEngine:
                     for static_vbox in self._static_vehicle_boxes
                 ):
                     continue
+                current_actors.append(obs)
                 self._actor_history.append(
                     (timestamp_s, obs.track_id, obs.cls_id, obs.xyxy)
                 )
+                if obs.cls_id == 1:
+                    vcx, vcy = _box_center(obs.xyxy)
+                    prev_v = self._vehicle_last_center.get(obs.track_id)
+                    is_moving = False
+                    if prev_v is not None:
+                        _pts, (pcx, pcy), was_moving = prev_v
+                        disp = math.hypot(vcx - pcx, vcy - pcy)
+                        is_moving = was_moving or (disp >= self.vehicle_wake_min_disp_px)
+                    self._vehicle_last_center[obs.track_id] = (timestamp_s, (vcx, vcy), is_moving)
+                    if is_moving:
+                        self._vehicle_wake_history.append(
+                            (timestamp_s, obs.track_id, obs.xyxy)
+                        )
 
         # 2. Filter litter (2) observations by confidence and optional ROI polygon
-        litter_obs: list[TrackObs] = []
+        litter_obs: list[tuple[TrackObs, str, bool]] = []
+        detector_litter_boxes: list[BoxXYXY] = []
         for obs in observations:
             if obs.cls_id != 2 or obs.conf < self.litter_conf_thresh:
                 continue
             cx, cy = _box_center(obs.xyxy)
             if self.roi_polygon and not point_in_polygon(cx, cy, self.roi_polygon):
                 continue
-            litter_obs.append(obs)
+            litter_obs.append((obs, "detector", False))
+            detector_litter_boxes.append(obs.xyxy)
+
+        # 2b. Optional gated class-agnostic MOG2 static-diff blobs (mandatory Stage-3 flag)
+        if diff_boxes and not in_warmup_now and not spawn_paused:
+            diff_preds: list[PredBox] = []
+            for dbox in diff_boxes:
+                dx1, dy1, dx2, dy2 = dbox
+                if dx2 <= dx1 or dy2 <= dy1:
+                    continue
+                dcx, dcy = _box_center(dbox)
+                if self.roi_polygon and not point_in_polygon(dcx, dcy, self.roi_polygon):
+                    continue
+                if any(
+                    _matches_static_box(dbox, sb, self.static_iou_thresh)
+                    for sb in self._static_litter_boxes
+                ):
+                    continue
+                if any(compute_iou_xyxy(dbox, db) >= 0.25 for db in detector_litter_boxes):
+                    continue
+                diff_preds.append((2, float(dx1), float(dy1), float(dx2), float(dy2), 1.0))
+            tracked_diffs = self._diff_tracker.update(diff_preds)
+            for dobs in tracked_diffs:
+                # Promote diff blobs only if overlapping a recent actor or 5s vehicle wake
+                if dobs.track_id in self._tracks:
+                    litter_obs.append((dobs, "mog2_diff", True))
+                else:
+                    aid, _acls = self._associate_actor(dobs.xyxy, timestamp_s)
+                    if aid is not None:
+                        litter_obs.append((dobs, "mog2_diff", True))
+        elif diff_boxes is not None and not in_warmup_now and not spawn_paused:
+            self._diff_tracker.update([])
 
         # 3. Warmup phase: absorb static background litter, never alert
         if in_warmup_now:
-            for obs in litter_obs:
+            for obs, _src, _req in litter_obs:
                 self._merge_static_litter(obs.xyxy)
                 self._frame_pre_existing[obs.track_id] = obs.xyxy
             return []
 
         events: list[AlertEvent] = []
         seen_ids: set[int] = set()
-        current_litter_ids = {obs.track_id for obs in litter_obs}
+        current_litter_ids = {obs.track_id for obs, _src, _req in litter_obs}
 
         # 4. Update active non-static litter tracks
-        for obs in litter_obs:
+        for obs, obs_source, obs_requires_stage3 in litter_obs:
             if any(
                 _matches_static_box(obs.xyxy, static_box, self.static_iou_thresh)
                 for static_box in self._static_litter_boxes
@@ -504,7 +643,7 @@ class LitterEventEngine:
             if state is None:
                 best_old_tid: int | None = None
                 best_old_dist = float("inf")
-                reassoc_max_gap = min(self.reassoc_window_sec, self.max_miss_sec)
+                reassoc_max_gap = min(self.reassoc_window_sec, max(self.max_miss_sec, self.occlusion_grace_sec))
                 for old_tid, old_st in self._tracks.items():
                     if old_tid in current_litter_ids or old_tid in seen_ids:
                         continue
@@ -524,6 +663,9 @@ class LitterEventEngine:
                 if best_old_tid is not None:
                     old_st = self._tracks.pop(best_old_tid)
                     old_st.track_id = obs.track_id
+                    if obs_source == "detector" and old_st.source == "mog2_diff":
+                        old_st.source = "detector"
+                        old_st.requires_stage3 = False
                     self._tracks[obs.track_id] = old_st
                     state = old_st
 
@@ -539,6 +681,9 @@ class LitterEventEngine:
                     break
 
             if state is None:
+                if spawn_paused:
+                    seen_ids.discard(obs.track_id)
+                    continue
                 actor_id, actor_cls = self._associate_actor(obs.xyxy, timestamp_s)
                 if carried_person is not None and 0 in self.actor_classes:
                     actor_id, actor_cls = carried_person.track_id, 0
@@ -557,7 +702,10 @@ class LitterEventEngine:
                     last_xyxy=obs.xyxy,
                     last_conf=obs.conf,
                     missing_since_s=None,
+                    last_occluded_s=None,
                     status="CARRIED" if carried_person is not None else "CANDIDATE",
+                    source=obs_source,
+                    requires_stage3=obs_requires_stage3,
                 )
                 self._tracks[obs.track_id] = state
                 if carried_person is not None:
@@ -567,6 +715,9 @@ class LitterEventEngine:
                 state.missing_since_s = None
                 state.last_xyxy = obs.xyxy
                 state.last_conf = obs.conf
+                if obs_source == "detector" and state.source == "mog2_diff":
+                    state.source = "detector"
+                    state.requires_stage3 = False
 
                 if carried_person is not None and not state.tier1_fired:
                     state.status = "CARRIED"
@@ -617,6 +768,7 @@ class LitterEventEngine:
                     state.associated_actor_cls if state.associated_actor_cls is not None else -1,
                     "actor",
                 )
+                src_suffix = " [MOG2-DIFF]" if state.source == "mog2_diff" else ""
                 events.append(
                     AlertEvent(
                         tier="TIER1_LITTER_DROPPED",
@@ -628,8 +780,10 @@ class LitterEventEngine:
                         conf=state.last_conf,
                         message=(
                             f"Litter #{state.track_id} dropped near "
-                            f"{actor_label} #{state.associated_actor_id}"
+                            f"{actor_label} #{state.associated_actor_id}{src_suffix}"
                         ),
+                        source=state.source,
+                        requires_stage3=state.requires_stage3,
                     )
                 )
 
@@ -655,10 +809,12 @@ class LitterEventEngine:
                             f"Litter #{state.track_id} confirmed abandoned after "
                             f"{timestamp_s - state.tier1_time_s:.1f}s"
                         ),
+                        source=state.source,
+                        requires_stage3=state.requires_stage3,
                     )
                 )
 
-        # 5. Handle tracks missing in current frame
+        # 5. Handle tracks missing in current frame (with 1.5s actor-occlusion grace buffer)
         to_prune: list[int] = []
         for tid, state in self._tracks.items():
             if tid in seen_ids:
@@ -690,6 +846,8 @@ class LitterEventEngine:
                                     f"Litter #{state.track_id} picked up by person; "
                                     "alert cancelled"
                                 ),
+                                source=state.source,
+                                requires_stage3=state.requires_stage3,
                             )
                         )
                 elif (
@@ -711,10 +869,29 @@ class LitterEventEngine:
                                 f"Litter #{state.track_id} confirmed abandoned after "
                                 f"{timestamp_s - state.tier1_time_s:.1f}s"
                             ),
+                            source=state.source,
+                            requires_stage3=state.requires_stage3,
                         )
                     )
             elif not state.tier1_fired:
-                if (timestamp_s - state.last_seen_s) > self.max_miss_sec:
+                lcx, lcy = _box_center(state.last_xyxy)
+                is_occluded = any(
+                    compute_iou_xyxy(state.last_xyxy, aobs.xyxy) >= 0.05
+                    or (
+                        aobs.xyxy[0] <= lcx <= aobs.xyxy[2]
+                        and aobs.xyxy[1] <= lcy <= aobs.xyxy[3]
+                    )
+                    for aobs in current_actors
+                )
+                if is_occluded:
+                    state.last_occluded_s = timestamp_s
+                grace_limit = (
+                    max(self.max_miss_sec, self.occlusion_grace_sec)
+                    if state.last_occluded_s is not None
+                    and (timestamp_s - state.last_occluded_s) <= self.occlusion_grace_sec
+                    else self.max_miss_sec
+                )
+                if (timestamp_s - state.last_seen_s) > grace_limit:
                     to_prune.append(tid)
 
         for tid in to_prune:
@@ -1069,20 +1246,33 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Live camera / video ByteTrack two-tier littering detection pipeline."
     )
+    parser.add_argument("--profile", default=None, help="Named model profile from configs/models.yaml.")
+    parser.add_argument("--use-onnx", action="store_true", help="Use ONNX artifact when --profile is set.")
     parser.add_argument("--model", default=None, help="Path to model weights, ONNX file, or variant.")
     parser.add_argument(
         "--backend",
         default="auto",
-        help="Detector backend (auto, ultralytics, onnx, rfdetr, or custom registered).",
+        help="Detector backend (auto, ultralytics, onnx, rfdetr, yolox, or custom registered).",
     )
     parser.add_argument("--source", default="0", help="Camera index or video file path (default: 0).")
-    parser.add_argument("--imgsz", type=int, default=640, help="Inference image size.")
-    parser.add_argument("--conf", type=float, default=0.30, help="Person/vehicle confidence threshold.")
-    parser.add_argument("--litter-conf", type=float, default=0.28, help="Litter confidence threshold.")
+    parser.add_argument("--imgsz", type=int, default=None, help="Inference image size (default: profile or 640).")
+    parser.add_argument("--conf", type=float, default=None, help="Person/vehicle confidence threshold.")
+    parser.add_argument("--litter-conf", type=float, default=None, help="Litter confidence threshold.")
     parser.add_argument("--device", default="mps", help="Inference device (default: mps).")
     parser.add_argument("--warmup-sec", type=float, default=3.0, help="Background warmup seconds.")
     parser.add_argument("--tier1-sec", type=float, default=1.5, help="Tier 1 stationary drop seconds.")
     parser.add_argument("--tier2-sec", type=float, default=5.0, help="Tier 2 confirmed abandoned seconds.")
+    parser.add_argument(
+        "--vehicle-wake-sec",
+        type=float,
+        default=5.0,
+        help="Rolling wake corridor seconds behind moving vehicles.",
+    )
+    parser.add_argument(
+        "--enable-static-diff",
+        action="store_true",
+        help="Enable shadow-filtered MOG2 static-background diff catcher (requires Stage 3).",
+    )
     parser.add_argument("--roi-json", type=Path, default=None, help="Optional ROI polygon JSON path.")
     parser.add_argument(
         "--actor-classes",
@@ -1118,11 +1308,30 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Available cameras: {cams}")
         return 0
 
-    if not args.model:
-        parser.error("--model is required unless --list-cameras is specified.")
+    if not args.model and not args.profile:
+        parser.error("Specify --profile or --model unless --list-cameras is specified.")
 
     import cv2
-    from scripts.detectors import create_detector
+    from scripts.detectors import create_detector, create_detector_from_profile, load_model_profile
+    from scripts.static_diff_catcher import StaticDiffCatcher
+
+    if args.profile:
+        profile_data = load_model_profile(args.profile)
+        eff_imgsz = int(args.imgsz if args.imgsz is not None else profile_data.get("imgsz", 640))
+        eff_conf = float(args.conf if args.conf is not None else profile_data.get("conf", 0.30))
+        eff_litter_conf = float(
+            args.litter_conf if args.litter_conf is not None else profile_data.get("litter_conf", 0.28)
+        )
+        detector = create_detector_from_profile(
+            args.profile,
+            use_onnx=bool(args.use_onnx),
+            device="cpu" if args.use_onnx else str(args.device),
+        )
+    else:
+        eff_imgsz = int(args.imgsz if args.imgsz is not None else 640)
+        eff_conf = float(args.conf if args.conf is not None else 0.30)
+        eff_litter_conf = float(args.litter_conf if args.litter_conf is not None else 0.28)
+        detector = create_detector(args.model, backend=args.backend, device=args.device)
 
     is_camera = str(args.source).isdigit()
     src_val: int | str = int(args.source) if is_camera else str(args.source)
@@ -1140,16 +1349,17 @@ def main(argv: list[str] | None = None) -> int:
         roi_polygon = load_roi_polygon(args.roi_json, frame_w, frame_h)
 
     actor_classes = parse_actor_classes(args.actor_classes)
-    detector = create_detector(args.model, backend=args.backend, device=args.device)
     engine = LitterEventEngine(
         warmup_sec=args.warmup_sec,
         tier1_sec=args.tier1_sec,
         tier2_sec=args.tier2_sec,
         roi_polygon=roi_polygon,
-        litter_conf_thresh=args.litter_conf,
-        actor_conf_thresh=args.conf,
+        litter_conf_thresh=eff_litter_conf,
+        actor_conf_thresh=eff_conf,
         actor_classes=actor_classes,
+        vehicle_wake_sec=args.vehicle_wake_sec,
     )
+    diff_catcher = StaticDiffCatcher() if args.enable_static_diff else None
     fallback_tracker = SimpleIoUTracker()
     zoom_tracker = SimpleIoUTracker(start_id=100_000)
 
@@ -1168,7 +1378,7 @@ def main(argv: list[str] | None = None) -> int:
     frame_idx = 0
     prev_wall = time.perf_counter()
     fps_ema = video_fps
-    base_conf = min(args.conf, args.litter_conf)
+    base_conf = min(eff_conf, eff_litter_conf)
 
     try:
         while True:
@@ -1202,7 +1412,7 @@ def main(argv: list[str] | None = None) -> int:
 
             tracked = detector.track_frame(
                 frame_bgr,
-                imgsz=args.imgsz,
+                imgsz=eff_imgsz,
                 conf=base_conf,
             )
             if tracked is not None:
@@ -1210,7 +1420,7 @@ def main(argv: list[str] | None = None) -> int:
                 for tid, cid, x1, y1, x2, y2, cf in tracked:
                     if cid in (0, 1) and cid not in actor_classes:
                         continue
-                    min_c = args.litter_conf if cid == 2 else args.conf
+                    min_c = eff_litter_conf if cid == 2 else eff_conf
                     if cf < min_c:
                         continue
                     if x2 > x1 and y2 > y1:
@@ -1221,14 +1431,14 @@ def main(argv: list[str] | None = None) -> int:
                 frame_rgb = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)
                 raw_dets = detector.predict_one(
                     frame_rgb,
-                    imgsz=args.imgsz,
+                    imgsz=eff_imgsz,
                     conf=base_conf,
                 )
                 filtered_preds: list[PredBox] = []
                 for cid, x1, y1, x2, y2, cf in raw_dets:
                     if cid in (0, 1) and cid not in actor_classes:
                         continue
-                    min_c = args.litter_conf if cid == 2 else args.conf
+                    min_c = eff_litter_conf if cid == 2 else eff_conf
                     if cf < min_c:
                         continue
                     if x2 > x1 and y2 > y1:
@@ -1247,15 +1457,15 @@ def main(argv: list[str] | None = None) -> int:
                         ]
                         crop_preds = detector.predict_batch(
                             crop_rgbs,
-                            imgsz=min(args.imgsz, 640),
-                            conf=args.litter_conf,
+                            imgsz=min(eff_imgsz, 640),
+                            conf=eff_litter_conf,
                         )
                         base_litter_boxes = [obs.xyxy for obs in observations if obs.cls_id == 2]
                         extra_litter: list[PredBox] = []
                         for tile, tile_preds in zip(crops_coords, crop_preds):
                             local_litter = [
                                 d for d in tile_preds
-                                if d[0] == 2 and d[5] >= args.litter_conf
+                                if d[0] == 2 and d[5] >= eff_litter_conf
                             ]
                             mapped = map_tile_boxes_to_global(local_litter, tile, fw, fh)
                             for det in mapped:
@@ -1272,7 +1482,19 @@ def main(argv: list[str] | None = None) -> int:
                 else:
                     zoom_tracker.update([])
 
-            new_events = engine.update(observations, timestamp_s=timestamp_s, frame_h=fh)
+            diff_boxes = None
+            frame_luma = None
+            if diff_catcher is not None:
+                diff_boxes, _paused, frame_luma = diff_catcher.update(
+                    frame_bgr, timestamp_s=timestamp_s
+                )
+            new_events = engine.update(
+                observations,
+                timestamp_s=timestamp_s,
+                frame_h=fh,
+                frame_luma=frame_luma,
+                diff_boxes=diff_boxes,
+            )
             annotated = render_hud(
                 frame_bgr=frame_bgr,
                 observations=observations,

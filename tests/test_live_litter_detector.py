@@ -571,3 +571,129 @@ class TestHeadlessSmoke:
         assert lines[0]["tier"] == "TIER1_LITTER_DROPPED"
         assert (session_dir / "alert_1_TIER1_LITTER_DROPPED.jpg").is_file()
         assert (session_dir / "recording.mp4").is_file()
+
+
+class TestV21RuntimeUpgrades:
+    def test_10_vehicle_wake_corridor_associates_post_exit_drop_and_expires(self) -> None:
+        engine = LitterEventEngine(
+            warmup_sec=1.0,
+            tier1_sec=1.0,
+            actor_window_sec=1.0,
+            vehicle_wake_sec=5.0,
+            vehicle_wake_min_disp_px=12.0,
+            min_confirm_hits=3,
+        )
+        # Warmup empty
+        for t in (0.0, 0.5, 1.0):
+            assert engine.update([], timestamp_s=t) == []
+
+        # Moving vehicle passes across road (x=100 -> x=420) between t=2.0 and t=3.5
+        for idx, vx in enumerate((100.0, 180.0, 260.0, 340.0, 420.0)):
+            ts = 2.0 + idx * 0.25
+            car = TrackObs(track_id=10, cls_id=1, xyxy=(vx, 200.0, vx + 120.0, 320.0), conf=0.92)
+            assert engine.update([car], timestamp_s=ts) == []
+
+        # Car exited completely at t=3.5; tossed wrapper settles at t=5.5 (2.5s after car passed x=260)
+        wrapper = TrackObs(track_id=50, cls_id=2, xyxy=(295.0, 290.0, 325.0, 315.0), conf=0.75)
+        events: list[AlertEvent] = []
+        for t in (5.5, 5.75, 6.0, 6.25, 6.5, 6.75):
+            events.extend(engine.update([wrapper], timestamp_s=t))
+        assert len(events) == 1
+        assert events[0].tier == "TIER1_LITTER_DROPPED"
+        assert events[0].actor_track_id == 10
+        assert events[0].actor_cls == 1
+
+        # Outside 5s wake window (t=12.0) -> new litter #51 has NO wake association -> no alert
+        # (#50 properly upgrades to TIER2A_CONFIRMED_ABANDONED at t=12.0)
+        late_wrapper = TrackObs(track_id=51, cls_id=2, xyxy=(140.0, 290.0, 170.0, 315.0), conf=0.75)
+        late_events: list[AlertEvent] = []
+        for t in (12.0, 12.5, 13.0, 13.5, 14.0):
+            late_events.extend(engine.update([late_wrapper], timestamp_s=t))
+        assert [e for e in late_events if e.litter_track_id == 51] == []
+        assert any(e.litter_track_id == 50 and e.tier == "TIER2A_CONFIRMED_ABANDONED" for e in late_events)
+
+    def test_11_static_vehicle_does_not_create_wake_corridor(self) -> None:
+        engine = LitterEventEngine(
+            warmup_sec=1.0,
+            tier1_sec=1.0,
+            actor_window_sec=1.0,
+            vehicle_wake_sec=5.0,
+            min_confirm_hits=2,
+        )
+        parked = TrackObs(track_id=9, cls_id=1, xyxy=(200.0, 200.0, 360.0, 320.0), conf=0.9)
+        for t in (0.0, 0.5, 1.0):
+            engine.update([parked], timestamp_s=t)
+        assert engine._vehicle_wake_history == []
+
+    def test_12_occlusion_grace_preserves_candidate_timer(self) -> None:
+        engine = LitterEventEngine(
+            warmup_sec=0.0,
+            tier1_sec=1.5,
+            max_miss_sec=0.4,
+            occlusion_grace_sec=1.5,
+            min_confirm_hits=3,
+        )
+        person = TrackObs(track_id=1, cls_id=0, xyxy=(100.0, 100.0, 220.0, 400.0), conf=0.9)
+        bottle = TrackObs(track_id=20, cls_id=2, xyxy=(250.0, 360.0, 280.0, 395.0), conf=0.8)
+        # Establish candidate
+        assert engine.update([person, bottle], timestamp_s=1.0) == []
+        assert engine.update([person, bottle], timestamp_s=1.25) == []
+
+        # Passing pedestrian occludes bottle for 1.0s (> max_miss_sec=0.4, < occlusion_grace_sec=1.5)
+        occluder = TrackObs(track_id=2, cls_id=0, xyxy=(220.0, 120.0, 320.0, 420.0), conf=0.9)
+        for t in (1.5, 1.75, 2.0, 2.25):
+            assert engine.update([occluder], timestamp_s=t) == []
+        assert 20 in engine._tracks
+
+        # Bottle reappears at t=2.5 (elapsed since 1.0s == 1.5s, hits now 3) -> immediately fires Tier 1
+        evs = engine.update([person, bottle], timestamp_s=2.5)
+        assert len(evs) == 1
+        assert evs[0].tier == "TIER1_LITTER_DROPPED"
+        assert evs[0].litter_track_id == 20
+
+    def test_13_luma_delta_pauses_new_spawns_without_dropping_active_track(self) -> None:
+        engine = LitterEventEngine(
+            warmup_sec=0.0,
+            tier1_sec=1.0,
+            aec_settle_sec=0.5,
+            luma_delta_thresh=15.0,
+            min_confirm_hits=3,
+        )
+        person = TrackObs(track_id=1, cls_id=0, xyxy=(100.0, 100.0, 220.0, 400.0), conf=0.9)
+        active = TrackObs(track_id=30, cls_id=2, xyxy=(240.0, 360.0, 270.0, 395.0), conf=0.8)
+        new_glare_fp = TrackObs(track_id=31, cls_id=2, xyxy=(280.0, 360.0, 310.0, 395.0), conf=0.6)
+
+        engine.update([person, active], timestamp_s=1.0, frame_luma=40.0)
+        engine.update([person, active], timestamp_s=1.3, frame_luma=42.0)
+
+        # Sudden +50 luma jump (Night LED turns ON) pauses new spawns for 0.5s
+        evs = engine.update([person, active, new_glare_fp], timestamp_s=1.5, frame_luma=92.0)
+        assert evs == []
+        assert 30 in engine._tracks
+        assert 31 not in engine._tracks
+
+        # Active track #30 progresses and fires Tier 1 at t=2.0 while #31 stayed blocked at 1.5
+        evs2 = engine.update([person, active], timestamp_s=2.0, frame_luma=93.0)
+        assert len(evs2) == 1
+        assert evs2[0].litter_track_id == 30
+
+    def test_14_mog2_diff_blob_requires_actor_and_flags_stage3(self) -> None:
+        engine = LitterEventEngine(
+            warmup_sec=0.0,
+            tier1_sec=0.5,
+            min_confirm_hits=2,
+        )
+        # Unassociated diff blob -> ignored (never spawns)
+        assert engine.update([], timestamp_s=1.0, diff_boxes=[(400.0, 300.0, 430.0, 330.0)]) == []
+        assert engine._tracks == {}
+
+        # Diff blob inside active person's zone -> spawns and fires with requires_stage3=True
+        person = TrackObs(track_id=5, cls_id=0, xyxy=(100.0, 100.0, 220.0, 380.0), conf=0.92)
+        blob = (180.0, 350.0, 210.0, 375.0)
+        evs: list[AlertEvent] = []
+        for t in (2.0, 2.25, 2.5, 2.75):
+            evs.extend(engine.update([person], timestamp_s=t, diff_boxes=[blob]))
+        assert len(evs) == 1
+        assert evs[0].tier == "TIER1_LITTER_DROPPED"
+        assert evs[0].source == "mog2_diff"
+        assert evs[0].requires_stage3 is True

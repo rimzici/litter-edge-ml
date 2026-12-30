@@ -134,6 +134,67 @@ def decode_onnx_e2e_output(
     return dets
 
 
+def decode_onnx_yolox_output(
+    raw_output: np.ndarray,
+    orig_w: int,
+    orig_h: int,
+    imgsz: int,
+    conf_thresh: float = 0.25,
+    iou_thresh: float = 0.45,
+    scale: float = 1.0,
+    pad_xy: tuple[float, float] = (0.0, 0.0),
+) -> list[PredBox]:
+    """Decode decoded YOLOX ONNX output ``(1, A, 5+nc)`` ``[cx, cy, w, h, obj, cls...]``."""
+    from scripts.eval_inference_tuning import class_aware_nms_xyxy
+
+    arr = np.asarray(raw_output, dtype=np.float32)
+    if arr.ndim != 3 or arr.shape[0] != 1 or arr.shape[2] < 6:
+        raise ValueError(
+            f"Expected YOLOX output shape (1, A, 5+nc >= 6), got {tuple(arr.shape)}."
+        )
+    if orig_w <= 0 or orig_h <= 0:
+        raise ValueError(f"orig_w and orig_h must be positive, got {(orig_w, orig_h)}.")
+    if scale <= 0.0:
+        raise ValueError(f"scale must be positive, got {scale}.")
+
+    rows = arr[0]
+    obj = rows[:, 4:5]
+    cls_scores = rows[:, 5:]
+    scores = obj * cls_scores
+    best_cls = np.argmax(scores, axis=1)
+    best_conf = scores[np.arange(scores.shape[0]), best_cls]
+
+    keep = best_conf >= float(conf_thresh)
+    if not np.any(keep):
+        return []
+
+    kept_boxes = rows[keep, :4]
+    kept_conf = best_conf[keep]
+    kept_cls = best_cls[keep]
+
+    pad_x, pad_y = float(pad_xy[0]), float(pad_xy[1])
+    w_f = float(orig_w)
+    h_f = float(orig_h)
+
+    cx = kept_boxes[:, 0]
+    cy = kept_boxes[:, 1]
+    bw = kept_boxes[:, 2]
+    bh = kept_boxes[:, 3]
+
+    x1 = np.clip((cx - 0.5 * bw - pad_x) / float(scale), 0.0, w_f)
+    y1 = np.clip((cy - 0.5 * bh - pad_y) / float(scale), 0.0, h_f)
+    x2 = np.clip((cx + 0.5 * bw - pad_x) / float(scale), 0.0, w_f)
+    y2 = np.clip((cy + 0.5 * bh - pad_y) / float(scale), 0.0, h_f)
+
+    preds: list[PredBox] = []
+    for cid, bx1, by1, bx2, by2, cf in zip(kept_cls, x1, y1, x2, y2, kept_conf):
+        if bx2 > bx1 and by2 > by1:
+            preds.append((int(cid), float(bx1), float(by1), float(bx2), float(by2), float(cf)))
+    if not preds:
+        return []
+    return class_aware_nms_xyxy(preds, iou_thresh=float(iou_thresh))
+
+
 def decode_onnx_auto(
     raw_output: np.ndarray,
     orig_w: int,
@@ -144,7 +205,7 @@ def decode_onnx_auto(
     scale: float = 1.0,
     pad_xy: tuple[float, float] = (0.0, 0.0),
 ) -> list[PredBox]:
-    """Dispatch ONNX output decoding between E2E ``(1, N, 6)`` and YOLO ``(1, 4+nc, A)``."""
+    """Dispatch ONNX output decoding among E2E ``(1, N, 6)``, YOLOX ``(1, A, 5+nc)``, and YOLO ``(1, 4+nc, A)``."""
     arr = np.asarray(raw_output)
     if arr.ndim == 3 and arr.shape[0] == 1 and arr.shape[2] == 6:
         return decode_onnx_e2e_output(
@@ -153,6 +214,17 @@ def decode_onnx_auto(
             orig_h=orig_h,
             imgsz=imgsz,
             conf_thresh=conf_thresh,
+            scale=scale,
+            pad_xy=pad_xy,
+        )
+    if arr.ndim == 3 and arr.shape[0] == 1 and arr.shape[1] > arr.shape[2] and arr.shape[2] >= 7:
+        return decode_onnx_yolox_output(
+            arr,
+            orig_w=orig_w,
+            orig_h=orig_h,
+            imgsz=imgsz,
+            conf_thresh=conf_thresh,
+            iou_thresh=iou_thresh,
             scale=scale,
             pad_xy=pad_xy,
         )

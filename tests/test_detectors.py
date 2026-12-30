@@ -94,10 +94,14 @@ class TestRegistryAndResolution:
         assert "yolox_s_hailo_v6" in all_profiles
 
         active_jetson = list_model_profiles(target="jetson_orin_nano", status="active")
-        assert active_jetson == ["rfdetr_nano_384_robust", "rfdetr_small_512"]
+        assert active_jetson == [
+            "rfdetr_nano_384_robust",
+            "rfdetr_small_512",
+            "yolox_s_hailo_v6",
+        ]
 
-        hailo_planned = list_model_profiles(target="rpi5_hailo10h", status="planned")
-        assert hailo_planned == ["yolox_s_hailo_v6"]
+        hailo_active = list_model_profiles(target="rpi5_hailo10h", status="active")
+        assert hailo_active == ["yolox_s_hailo_v6"]
 
         flagship = load_model_profile("rfdetr_small_512")
         assert flagship["license"] == "Apache-2.0"
