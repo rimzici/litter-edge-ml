@@ -1,0 +1,5 @@
+outs:
+- md5: 26e492e93a6229367d754cb4789f7926
+  size: 127514879
+  hash: md5
+  path: best.pth

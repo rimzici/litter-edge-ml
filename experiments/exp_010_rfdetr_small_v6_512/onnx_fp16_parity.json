@@ -1,0 +1,42 @@
+{
+  "input_onnx": "experiments/exp_010_rfdetr_small_v6_512/weights/exp_010_rfdetr_small_v6_512.onnx",
+  "output_onnx": "experiments/exp_010_rfdetr_small_v6_512/weights/exp_010_rfdetr_small_v6_512_fp16.onnx",
+  "fp32_mb": 116.36,
+  "fp16_mb": 54.85,
+  "compression_ratio": 2.12,
+  "op_block_list": [
+    "LayerNormalization",
+    "Softmax",
+    "Resize",
+    "TopK",
+    "NonMaxSuppression",
+    "Range",
+    "ConstantOfShape"
+  ],
+  "parity": {
+    "num_images": 10,
+    "imgsz": 512,
+    "conf": 0.25,
+    "fp32_cpu_ms_per_img": 158.93,
+    "fp16_cpu_ms_per_img": 164.54,
+    "tp": 91,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.9891,
+    "recall": 1.0,
+    "f1": 0.9945,
+    "mean_iou": 0.987,
+    "images": [
+      "coco_val2017_comm_000000281759.jpg",
+      "garbage_detection_6cls_biodegradable1319_jpg_rf_b632036a5bb75669af53e751715f83e6.jpg",
+      "openimages_ccby_b226e1df04d87820.jpg",
+      "plastopol_393635.jpg",
+      "plitterstreet_Taladthai_2021_GX054430_016.jpg",
+      "taco_kaggle_batch_3_IMG_4977.jpg",
+      "uavvaste_hf_batch_s02_img_144.jpg",
+      "coco_val2017_comm_000000140658.jpg",
+      "garbage_detection_6cls_glass2418_jpg_rf_b5505ef9c1091bd061273eae010b1415.jpg",
+      "openimages_ccby_52d9e0ec3517761f.jpg"
+    ]
+  }
+}

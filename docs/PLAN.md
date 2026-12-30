@@ -24,9 +24,8 @@ Train and evaluate a lightweight, accurate 3-class edge detector (`0: person`, `
 - **Storage:** DVC-tracked at `data/datasets/v6.dvc` (remote `t7storage`); zero-copy COCO layout at `data/datasets/v6_coco/`.
 
 ## 4. Current Roadmap
-1. **Completed:** Environment setup on T7 SSD (`activate.sh` including `RF_HOME` / `XDG_CACHE_HOME`), `BaseDetector` plugin architecture (with auto-variant `RFDETRDetector` and 2-output DETR `ONNXDetector`), live webcam hardening, Dataset `v6` build & `v6_coco` export, **`exp_008_rfdetr_nano_v6`** training (`6` epochs, best Epoch 2 EMA `val mAP50=0.6870 / mAP50:95=0.4786`, `4h 29m`), static opset-17 ONNX export (`109.56 MB`, parity `P=0.963, R=0.975, IoU=0.989`, DVC-pushed), and full 3-way `v6 test` (`1,628` imgs) + 300-image 5-profile quality-stress benchmark ([benchmark_v6_rfdetr_vs_yolo26.md](benchmark_v6_rfdetr_vs_yolo26.md)).
-2. **Next — Operating-Point Tuning & Robustness Iteration:**
-   - Sweep `eval_conf` (`0.30..0.55`) on `exp_008_rfdetr_nano_v6` to optimize live-tracking `Hard-Neg FPPI` vs recall.
-   - Train `exp_009_rfdetr_nano_v6_robust` with `edge_robust` Albumentations pixel degradations (low-light, IR grayscale, motion blur, JPEG compression) to close the `low_light_ir` litter gap (`0.381` → `>0.43`).
-   - Test `exp_008_rfdetr_nano_v6` (`best.pth` and `.onnx`) live in `scripts/live_litter_detector.py --source 0 --zoom-cascade --actor-classes person`.
-   - Evaluate FP16/INT8 quantization & deploy compiled artifacts to Raspberry Pi 5 + Hailo AI HAT+ / NVIDIA Jetson Orin Nano.
+1. **Completed:** Environment setup on T7 SSD (`activate.sh`), `BaseDetector` plugin architecture (auto-variant `RFDETRDetector` + `EDGE_ROBUST_RFDETR_AUG_CONFIG` + 2-output DETR `ONNXDetector`), live webcam hardening, Dataset `v6` & `v6_coco`, **`exp_008_rfdetr_nano_v6`** (`384×384`), threshold sweep (`scripts/sweep_eval_thresholds.py`) & recorded-webcam replay, **`exp_009_rfdetr_nano_v6_robust`** (`384×384` + `edge_robust`), **`exp_010_rfdetr_small_v6_512`** (`512×512` + `edge_robust`, new flagship: **`mAP50=0.719`, `Litter AP50=0.599`, `F1=0.610 @ 0.35`, `combined_worst=0.682`**), `onnxslim` + FP16 conversion (`scripts/optimize_onnx_edge.py`, `2.12×` smaller, `IoU=0.987–0.988`), permissive `exports/int8_calib_v6_600`, and updated `exports/compile_jetson_trt.sh`.
+2. **Next — Field Validation & Edge Deployment:**
+   - Live MacBook / external webcam verification with `exp_010_rfdetr_small_v6_512` (`--conf 0.35 --litter-conf 0.35 --zoom-cascade --actor-classes person`).
+   - Compile `exp_010_rfdetr_small_v6_512_fp16.onnx` (`54.85 MB`) and/or `exp_009_rfdetr_nano_v6_robust_fp16.onnx` (`51.67 MB`) with TensorRT on NVIDIA Jetson Orin Nano using `exports/compile_jetson_trt.sh`.
+   - Optionally evaluate a permissive CNN detector (e.g., YOLOX / RT-DETR-R18) if targeting Raspberry Pi 5 + Hailo AI HAT+ NPU constraints.

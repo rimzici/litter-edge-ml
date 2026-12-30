@@ -33,7 +33,7 @@ from scripts.detectors.onnx_adapter import (
     decode_onnx_e2e_output,
     preprocess_detr_image,
 )
-from scripts.detectors.rfdetr_adapter import RFDETRDetector
+from scripts.detectors.rfdetr_adapter import EDGE_ROBUST_RFDETR_AUG_CONFIG, RFDETRDetector
 from scripts.eval_inference_tuning import _run_mode_on_weights
 from scripts.eval_quality_stress import evaluate_profile
 from scripts.live_litter_detector import main as live_main
@@ -355,6 +355,23 @@ class TestONNXAdapter:
 
 
 class TestRFDETRAdapter:
+    def test_rfdetr_edge_robust_aug_config_instantiates_in_albumentations(self) -> None:
+        import albumentations as A
+
+        assert "HorizontalFlip" in EDGE_ROBUST_RFDETR_AUG_CONFIG
+        assert "ToGray" in EDGE_ROBUST_RFDETR_AUG_CONFIG
+        transforms = []
+        for name, params in EDGE_ROBUST_RFDETR_AUG_CONFIG.items():
+            cls = getattr(A, name)
+            transforms.append(cls(**params))
+        pipe = A.Compose(
+            transforms,
+            bbox_params=A.BboxParams(format="pascal_voc", label_fields=["labels"]),
+        )
+        img = np.zeros((384, 384, 3), dtype=np.uint8)
+        out = pipe(image=img, bboxes=[[40, 50, 120, 140]], labels=[2])
+        assert out["image"].shape == (384, 384, 3)
+
     def test_rfdetr_infer_variant_from_training_config(self, tmp_path: Path) -> None:
         exp_dir = tmp_path / "exp_custom"
         weights_dir = exp_dir / "weights"

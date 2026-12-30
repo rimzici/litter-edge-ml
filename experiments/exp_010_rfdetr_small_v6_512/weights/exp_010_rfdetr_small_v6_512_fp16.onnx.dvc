@@ -1,0 +1,5 @@
+outs:
+- md5: 589b0610327b94ce6e40acb148141906
+  size: 57513077
+  hash: md5
+  path: exp_010_rfdetr_small_v6_512_fp16.onnx

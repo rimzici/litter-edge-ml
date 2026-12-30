@@ -29,15 +29,17 @@ flowchart LR
 
 ### 1. Permissive Dataset `v6 test` (`1,628` Real Images, `eval_conf=0.25`)
 
-Full comparison: [benchmark_v6_rfdetr_vs_yolo26.md](docs/benchmark_v6_rfdetr_vs_yolo26.md) · Stress scorecards: [exp_008](docs/quality_stress_v6_exp008_rfdetr.md), [exp_006](docs/quality_stress_v6_exp006.md), [exp_007](docs/quality_stress_v6_exp007.md).
+Full 5-way comparison: [benchmark_v6_rfdetr_vs_yolo26.md](docs/benchmark_v6_rfdetr_vs_yolo26.md) · Stress scorecards: [exp_010](docs/quality_stress_v6_exp010_rfdetr_small_512.md), [exp_009](docs/quality_stress_v6_exp009_rfdetr_robust.md), [exp_008](docs/quality_stress_v6_exp008_rfdetr.md), [exp_007](docs/quality_stress_v6_exp007.md), [exp_006](docs/quality_stress_v6_exp006.md) · Sweeps: [exp_010](docs/threshold_sweep_v6_exp010.md), [exp_009](docs/threshold_sweep_v6_exp009.md), [exp_008](docs/threshold_sweep_v6_exp008.md).
 
-| Model | Backend / `imgsz` | `mAP50` (all) | `person` AP50 | `vehicle` AP50 | `litter` AP50 | `litter` P / R / F1 | Small Litter R | Hard-Neg FPPI | Stress (`clean` → `worst`) | ONNX Size / Parity |
-| --- | --- | ---: | ---: | ---: | ---: | :---: | ---: | ---: | :---: | --- |
-| **`exp_008_rfdetr_nano_v6`** (`Apache-2.0`) | `rfdetr` @ `384` | **0.684** | **0.629** | **0.882** | 0.540 | 0.503 / **0.598** / 0.546 | **0.520** | 0.632 | **0.661 → 0.634** | `109.56 MB` (`P=0.963, R=0.975, IoU=0.989`) |
-| **`exp_007_yolo26s_v5_960`** | `ultralytics` @ `960` | 0.639 | 0.486 | 0.846 | **0.585** | **0.721** / 0.466 / **0.566** | 0.452 | **0.172** | 0.636 → 0.581 | `36.6 MB` (`P=1.000, R=0.980, IoU=0.979`) |
-| **`exp_006_yolo26n_v4_960`** | `ultralytics` @ `960` | 0.613 | 0.480 | 0.806 | 0.554 | **0.721** / 0.433 / 0.541 | 0.372 | 0.230 | 0.624 → 0.535 | **`10.06 MB`** (`P=0.952, IoU=0.957`) |
+| Model | Backend / `imgsz` | `mAP50` (all) | `person` AP50 | `vehicle` AP50 | `litter` AP50 | `litter` F1 @ opt `conf` | Small Litter R | Stress (`clean` → `worst`) | ONNX FP32 → FP16 |
+| --- | --- | ---: | ---: | ---: | ---: | :---: | ---: | :---: | --- |
+| **`exp_010_rfdetr_small_v6_512`** *(Flagship, `Apache-2.0`)* | `rfdetr` @ `512` | **0.719** | **0.656** | **0.901** | **0.599** | **0.610** @ `0.35` *(FPPI `0.172`)* | **0.611** | **0.721 → 0.682** | `116.4` → **`54.9 MB`** (`IoU=0.987`) |
+| **`exp_009_rfdetr_nano_v6_robust`** *(Compact, `Apache-2.0`)* | `rfdetr` @ `384` | 0.682 | 0.613 | 0.889 | 0.544 | 0.576 @ `0.35` *(FPPI `0.245`)* | 0.537 | 0.672 → 0.651 | `109.6` → **`51.7 MB`** (`IoU=0.988`) |
+| `exp_008_rfdetr_nano_v6` (`Apache-2.0`) | `rfdetr` @ `384` | 0.684 | 0.629 | 0.882 | 0.540 | 0.572 @ `0.35` *(FPPI `0.261`)* | 0.520 | 0.661 → 0.634 | `109.6 MB` (`IoU=0.989`) |
+| `exp_007_yolo26s_v5_960` | `ultralytics` @ `960` | 0.639 | 0.486 | 0.846 | 0.585 | 0.566 @ `0.25` *(FPPI **`0.172`**)* | 0.452 | 0.636 → 0.581 | `36.6 MB` (`IoU=0.979`) |
+| `exp_006_yolo26n_v4_960` | `ultralytics` @ `960` | 0.613 | 0.480 | 0.806 | 0.554 | 0.541 @ `0.25` *(FPPI `0.230`)* | 0.372 | 0.624 → 0.535 | **`10.1 MB`** (`IoU=0.957`) |
 
-*(Note: `exp_008` trained on `v6` with `RFDETRBase` teacher actor labels; `Litter AP50` is 100% human-annotated across all 7 sources. See the benchmark report for full analysis and `eval_conf` trade-offs.)*
+*(Note: `exp_008`–`exp_010` trained on `v6` with `RFDETRBase` teacher actor labels; `Litter AP50` is 100% human-annotated across all 7 sources. See the benchmark report for full `0.25` and swept operating-point breakdowns.)*
 
 ### 2. Earlier `v5 test` Reference Baselines (`1,900` Images)
 
@@ -108,7 +110,7 @@ pip install torch torchvision "rfdetr[train]" ultralytics "albumentations==2.0.8
 # 6. Verify Apple Silicon MPS acceleration
 python3 -c "import torch; print('MPS available:', torch.backends.mps.is_available())"
 
-# 7. Run the full unit test suite (expects 277 passed)
+# 7. Run the full unit test suite (expects 283 passed)
 pytest -q tests/
 ```
 
@@ -192,10 +194,11 @@ python3 scripts/predict_tiled.py \
 # List available camera indices
 python3 scripts/live_litter_detector.py --list-cameras
 
-# Indoor / workspace test (person-only actors avoids chair->vehicle false positives + zoom-cascade for small items)
+# Indoor / workspace test with flagship exp_010 (person-only actors + zoom-cascade + tuned conf=0.35)
 python3 scripts/live_litter_detector.py \
-  --model path/to/model.onnx \
-  --source 0 --imgsz 960 --device mps --sound --zoom-cascade --actor-classes person
+  --model experiments/exp_010_rfdetr_small_v6_512/weights/best.pth \
+  --backend rfdetr --source 0 --imgsz 512 --device mps \
+  --conf 0.35 --litter-conf 0.35 --sound --zoom-cascade --actor-classes person
 
 # Outdoor / street CCTV test (tracks both person and vehicle, with optional ROI polygon)
 python3 scripts/live_litter_detector.py \
@@ -275,7 +278,7 @@ litter-edge-ml/
 │   ├── prepare_edge_calibration.py # Stratified INT8 calibration builder & compile scripts
 │   ├── verify_onnx_parity.py      # PyTorch vs ONNX Runtime parity checker
 │   └── download_resumable.py      # Chunked HTTP Range downloader with MD5 verification
-├── tests/                         # pytest suite (277 unit & smoke tests)
+├── tests/                         # pytest suite (283 unit & smoke tests)
 ├── exports/                       # int8_calib_600 + Hailo/Jetson compile templates
 ├── experiments/                   # Gitignored heavy weights (.pt/.pth/.onnx via DVC) + tracked summary plots/metrics
 ├── models/                        # Base pretrained checkpoints (gitignored)

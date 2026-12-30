@@ -11,6 +11,29 @@ from scripts.detectors.base import BaseDetector, PredBox, TrainConfig, to_rgb_pi
 from scripts.detectors.registry import register_detector
 from scripts.export_dataset_coco import export_yolo_to_coco
 
+EDGE_ROBUST_RFDETR_AUG_CONFIG: dict[str, dict[str, Any]] = {
+    "HorizontalFlip": {"p": 0.5},
+    "ImageCompression": {"compression_type": "jpeg", "quality_range": (20, 85), "p": 0.18},
+    "Downscale": {"scale_range": (0.25, 0.75), "p": 0.15},
+    "MotionBlur": {"blur_limit": (3, 7), "p": 0.12},
+    "Defocus": {"radius": (2, 5), "alias_blur": (0.1, 0.35), "p": 0.10},
+    "ISONoise": {"color_shift": (0.01, 0.05), "intensity": (0.1, 0.45), "p": 0.12},
+    "RandomBrightnessContrast": {
+        "brightness_limit": (-0.25, 0.25),
+        "contrast_limit": (-0.25, 0.25),
+        "p": 0.18,
+    },
+    "RandomGamma": {"gamma_limit": (65, 135), "p": 0.12},
+    "ToGray": {"num_output_channels": 3, "p": 0.08},
+    "RandomShadow": {
+        "shadow_roi": (0.0, 0.3, 1.0, 1.0),
+        "num_shadows_limit": (1, 2),
+        "shadow_dimension": 5,
+        "shadow_intensity_range": (0.4, 0.65),
+        "p": 0.10,
+    },
+}
+
 
 def _to_seq(val: Any) -> list[Any]:
     if val is None:

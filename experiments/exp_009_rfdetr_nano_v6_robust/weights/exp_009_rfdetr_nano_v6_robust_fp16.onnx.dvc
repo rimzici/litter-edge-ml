@@ -1,0 +1,5 @@
+outs:
+- md5: 2ebcb1b4020fcb8ebbf7e0f67ce38efe
+  size: 54184073
+  hash: md5
+  path: exp_009_rfdetr_nano_v6_robust_fp16.onnx

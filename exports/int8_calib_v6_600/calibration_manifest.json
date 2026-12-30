@@ -1,0 +1,4235 @@
+{
+  "dataset_dir": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6",
+  "output_dir": "/Volumes/T7/hobbies/litter-edge-ml/exports/int8_calib_v6_600",
+  "total_images": 600,
+  "clean_count": 480,
+  "degraded_count": 120,
+  "degraded_frac": 0.2,
+  "imgsz": 384,
+  "seed": 42,
+  "source_counts": {
+    "coco_val2017": 63,
+    "garbage_detection_6cls": 93,
+    "openimages_ccby": 93,
+    "plastopol": 93,
+    "plitterstreet": 93,
+    "taco_kaggle": 93,
+    "uavvaste_hf": 72
+  },
+  "profile_counts": {
+    "clean": 480,
+    "combined_worst": 30,
+    "compressed_480p": 30,
+    "low_light_ir": 30,
+    "motion_blur": 30
+  },
+  "split_counts": {
+    "val": 600
+  },
+  "compile_scripts": {
+    "jetson_trt": "/Volumes/T7/hobbies/litter-edge-ml/exports/compile_jetson_trt.sh",
+    "hailo_hef": "/Volumes/T7/hobbies/litter-edge-ml/exports/compile_hailo_hef.sh"
+  },
+  "items": [
+    {
+      "filename": "0000_val_coco_val2017_comm_000000403353.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000403353.jpg"
+    },
+    {
+      "filename": "0001_val_garbage_detection_6cls_biodegradable140_jpg_rf_10df83d027ba5326af0830a0342a2cc6.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable140_jpg_rf_10df83d027ba5326af0830a0342a2cc6.jpg"
+    },
+    {
+      "filename": "0002_val_openimages_ccby_aeb065a113586816.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_aeb065a113586816.jpg"
+    },
+    {
+      "filename": "0003_val_plastopol_393624.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_393624.jpg"
+    },
+    {
+      "filename": "0004_val_plitterstreet_ATT146_B388AE21-6C2C-46F2-B368-DF9EC74F189A.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_ATT146_B388AE21-6C2C-46F2-B368-DF9EC74F189A.jpg"
+    },
+    {
+      "filename": "0005_val_taco_kaggle_batch_5_000063.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_5_000063.jpg"
+    },
+    {
+      "filename": "0006_val_uavvaste_hf_BATCH_d08_img_4850.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_BATCH_d08_img_4850.jpg"
+    },
+    {
+      "filename": "0007_val_coco_val2017_comm_000000276707.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000276707.jpg"
+    },
+    {
+      "filename": "0008_val_garbage_detection_6cls_glass3113_jpg_rf_c95bd69187f55f061ae06587e4fbe032.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_glass3113_jpg_rf_c95bd69187f55f061ae06587e4fbe032.jpg"
+    },
+    {
+      "filename": "0009_val_openimages_ccby_5c7c02ea2b523938.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_5c7c02ea2b523938.jpg"
+    },
+    {
+      "filename": "0010_val_plastopol_135628.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_135628.jpg"
+    },
+    {
+      "filename": "0011_val_plitterstreet_Rangsit_2021_GX044614_52.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX044614_52.jpg"
+    },
+    {
+      "filename": "0012_val_taco_kaggle_batch_14_000070.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_14_000070.jpg"
+    },
+    {
+      "filename": "0013_val_uavvaste_hf_batch_02_img_1140.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_02_img_1140.jpg"
+    },
+    {
+      "filename": "0014_val_coco_val2017_comm_000000463690.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000463690.jpg"
+    },
+    {
+      "filename": "0015_val_garbage_detection_6cls_cardboard459_jpg_rf_a7247d25e268cf9c764dc312da4d0041.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_cardboard459_jpg_rf_a7247d25e268cf9c764dc312da4d0041.jpg"
+    },
+    {
+      "filename": "0016_val_openimages_ccby_373c26ce480f8d29.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_373c26ce480f8d29.jpg"
+    },
+    {
+      "filename": "0017_val_plastopol_248174.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_248174.jpg"
+    },
+    {
+      "filename": "0018_val_plitterstreet_Rangsit_2021_GX024613_17.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX024613_17.jpg"
+    },
+    {
+      "filename": "0019_val_taco_kaggle_batch_5_000052.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_5_000052.jpg"
+    },
+    {
+      "filename": "0020_val_uavvaste_hf_batch_05_img_1440.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_05_img_1440.jpg"
+    },
+    {
+      "filename": "0021_val_coco_val2017_comm_000000372819.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000372819.jpg"
+    },
+    {
+      "filename": "0022_val_garbage_detection_6cls_biodegradable382_jpg_rf_f5edc44351938c139973f9e746a48663.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable382_jpg_rf_f5edc44351938c139973f9e746a48663.jpg"
+    },
+    {
+      "filename": "0023_val_openimages_ccby_5e62e3e9d47e8763.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_5e62e3e9d47e8763.jpg"
+    },
+    {
+      "filename": "0024_val_plastopol_325071.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_325071.jpg"
+    },
+    {
+      "filename": "0025_val_plitterstreet_Chiangrai_2021_GH020112_99.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Chiangrai_2021_GH020112_99.jpg"
+    },
+    {
+      "filename": "0026_val_taco_kaggle_batch_7_000068.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_7_000068.jpg"
+    },
+    {
+      "filename": "0027_val_uavvaste_hf_batch_01_frame_24.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_01_frame_24.jpg"
+    },
+    {
+      "filename": "0028_val_coco_val2017_comm_000000181859.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000181859.jpg"
+    },
+    {
+      "filename": "0029_val_garbage_detection_6cls_glass2369_jpg_rf_8969bfe167bdb7ae3d2dab8009d63c85.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_glass2369_jpg_rf_8969bfe167bdb7ae3d2dab8009d63c85.jpg"
+    },
+    {
+      "filename": "0030_val_openimages_ccby_7408fef212a5d3bc.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_7408fef212a5d3bc.jpg"
+    },
+    {
+      "filename": "0031_val_plastopol_204568.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_204568.jpg"
+    },
+    {
+      "filename": "0032_val_plitterstreet_Rangsit_2021_GX044614_45.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX044614_45.jpg"
+    },
+    {
+      "filename": "0033_val_taco_kaggle_batch_4_000015.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_4_000015.jpg"
+    },
+    {
+      "filename": "0034_val_uavvaste_hf_BATCH_s03_img_3340.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_BATCH_s03_img_3340.jpg"
+    },
+    {
+      "filename": "0035_val_coco_val2017_comm_000000578500.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000578500.jpg"
+    },
+    {
+      "filename": "0036_val_garbage_detection_6cls_biodegradable541_jpg_rf_baee5c039345169c84591774095bb7f5.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable541_jpg_rf_baee5c039345169c84591774095bb7f5.jpg"
+    },
+    {
+      "filename": "0037_val_openimages_ccby_670662dad9ab9069.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_670662dad9ab9069.jpg"
+    },
+    {
+      "filename": "0038_val_plastopol_338495.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_338495.jpg"
+    },
+    {
+      "filename": "0039_val_plitterstreet_Rangsit_2021_GX024613_9.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX024613_9.jpg"
+    },
+    {
+      "filename": "0040_val_taco_kaggle_batch_10_000033.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_10_000033.jpg"
+    },
+    {
+      "filename": "0041_val_uavvaste_hf_batch_02_img_320.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_02_img_320.jpg"
+    },
+    {
+      "filename": "0042_val_coco_val2017_comm_000000546964.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000546964.jpg"
+    },
+    {
+      "filename": "0043_val_garbage_detection_6cls_biodegradable1854_jpeg_rf_af51d213f6b601912e74d04825eec15d.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable1854_jpeg_rf_af51d213f6b601912e74d04825eec15d.jpg"
+    },
+    {
+      "filename": "0044_val_openimages_ccby_2fe4f21e409f0a56.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_2fe4f21e409f0a56.jpg"
+    },
+    {
+      "filename": "0045_val_plastopol_213023.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_213023.jpg"
+    },
+    {
+      "filename": "0046_val_plitterstreet_Rangsit_2021_GX234613_22.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX234613_22.jpg"
+    },
+    {
+      "filename": "0047_val_taco_kaggle_batch_5_000040.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_5_000040.jpg"
+    },
+    {
+      "filename": "0048_val_uavvaste_hf_batch_03_img_2160.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_03_img_2160.jpg"
+    },
+    {
+      "filename": "0049_val_coco_val2017_comm_000000528980.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000528980.jpg"
+    },
+    {
+      "filename": "0050_val_garbage_detection_6cls_biodegradable1828_jpeg_rf_31bc96f05070231b1d4dcef5f1eb0a8f.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable1828_jpeg_rf_31bc96f05070231b1d4dcef5f1eb0a8f.jpg"
+    },
+    {
+      "filename": "0051_val_openimages_ccby_e4cb43222c9bee50.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_e4cb43222c9bee50.jpg"
+    },
+    {
+      "filename": "0052_val_plastopol_297179.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_297179.jpg"
+    },
+    {
+      "filename": "0053_val_plitterstreet_Taladthai_2021_GX064430_010.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Taladthai_2021_GX064430_010.jpg"
+    },
+    {
+      "filename": "0054_val_taco_kaggle_batch_10_000017.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_10_000017.jpg"
+    },
+    {
+      "filename": "0055_val_uavvaste_hf_batch_04_img_1780.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_04_img_1780.jpg"
+    },
+    {
+      "filename": "0056_val_coco_val2017_comm_000000459272.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000459272.jpg"
+    },
+    {
+      "filename": "0057_val_garbage_detection_6cls_metal559_jpeg_rf_6cbdfac70bff33836c86cdb8932a08b0.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_metal559_jpeg_rf_6cbdfac70bff33836c86cdb8932a08b0.jpg"
+    },
+    {
+      "filename": "0058_val_openimages_ccby_f4ba0a9920522dfa.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_f4ba0a9920522dfa.jpg"
+    },
+    {
+      "filename": "0059_val_plastopol_265698.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_265698.jpg"
+    },
+    {
+      "filename": "0060_val_plitterstreet_Rangsit_2021_GX234613_34.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX234613_34.jpg"
+    },
+    {
+      "filename": "0061_val_taco_kaggle_batch_8_000058.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_8_000058.jpg"
+    },
+    {
+      "filename": "0062_val_uavvaste_hf_batch_01_frame_19.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_01_frame_19.jpg"
+    },
+    {
+      "filename": "0063_val_coco_val2017_comm_000000326542.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000326542.jpg"
+    },
+    {
+      "filename": "0064_val_garbage_detection_6cls_glass2557_jpg_rf_a371d2afeb25196cb2d19d46d4c2624d.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_glass2557_jpg_rf_a371d2afeb25196cb2d19d46d4c2624d.jpg"
+    },
+    {
+      "filename": "0065_val_openimages_ccby_bd24922f1aff6df7.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_bd24922f1aff6df7.jpg"
+    },
+    {
+      "filename": "0066_val_plastopol_328990.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_328990.jpg"
+    },
+    {
+      "filename": "0067_val_plitterstreet_Rangsit_2021_GX044614_43.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX044614_43.jpg"
+    },
+    {
+      "filename": "0068_val_taco_kaggle_batch_15_000029.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_15_000029.jpg"
+    },
+    {
+      "filename": "0069_val_uavvaste_hf_batch_02_img_980.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_02_img_980.jpg"
+    },
+    {
+      "filename": "0070_val_coco_val2017_comm_000000574702.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000574702.jpg"
+    },
+    {
+      "filename": "0071_val_garbage_detection_6cls_glass1458_jpg_rf_7a36d68b2101e10e1e8761d492d2705b.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_glass1458_jpg_rf_7a36d68b2101e10e1e8761d492d2705b.jpg"
+    },
+    {
+      "filename": "0072_val_openimages_ccby_c87f1de5cbca313f.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_c87f1de5cbca313f.jpg"
+    },
+    {
+      "filename": "0073_val_plastopol_324231.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_324231.jpg"
+    },
+    {
+      "filename": "0074_val_plitterstreet_Rangsit_2021_GX234613_35.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX234613_35.jpg"
+    },
+    {
+      "filename": "0075_val_taco_kaggle_batch_5_000020.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_5_000020.jpg"
+    },
+    {
+      "filename": "0076_val_uavvaste_hf_batch_s02_img_89.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_s02_img_89.jpg"
+    },
+    {
+      "filename": "0077_val_coco_val2017_comm_000000338986.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000338986.jpg"
+    },
+    {
+      "filename": "0078_val_garbage_detection_6cls_biodegradable165_jpg_rf_2f49d887eadef242d0d11a40a154bc4a.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable165_jpg_rf_2f49d887eadef242d0d11a40a154bc4a.jpg"
+    },
+    {
+      "filename": "0079_val_openimages_ccby_d4876d4295103d3f.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_d4876d4295103d3f.jpg"
+    },
+    {
+      "filename": "0080_val_plastopol_302720.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_302720.jpg"
+    },
+    {
+      "filename": "0081_val_plitterstreet_ATT248_C8E763F0-FAB2-4175-9DFF-7A5388632F44.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_ATT248_C8E763F0-FAB2-4175-9DFF-7A5388632F44.jpg"
+    },
+    {
+      "filename": "0082_val_taco_kaggle_batch_3_IMG_5051.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_3_IMG_5051.jpg"
+    },
+    {
+      "filename": "0083_val_uavvaste_hf_GOPR0032.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_GOPR0032.jpg"
+    },
+    {
+      "filename": "0084_val_coco_val2017_comm_000000181816.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000181816.jpg"
+    },
+    {
+      "filename": "0085_val_garbage_detection_6cls_biodegradable1145_jpg_rf_b9e1cd4bc10c262d5314e200e0589b13.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable1145_jpg_rf_b9e1cd4bc10c262d5314e200e0589b13.jpg"
+    },
+    {
+      "filename": "0086_val_openimages_ccby_173054593c529943.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_173054593c529943.jpg"
+    },
+    {
+      "filename": "0087_val_plastopol_249301.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_249301.jpg"
+    },
+    {
+      "filename": "0088_val_plitterstreet_Rangsit_2021_GX044614_33.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX044614_33.jpg"
+    },
+    {
+      "filename": "0089_val_taco_kaggle_batch_8_000079.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_8_000079.jpg"
+    },
+    {
+      "filename": "0090_val_uavvaste_hf_batch_02_img_2000.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_02_img_2000.jpg"
+    },
+    {
+      "filename": "0091_val_coco_val2017_comm_000000278705.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000278705.jpg"
+    },
+    {
+      "filename": "0092_val_garbage_detection_6cls_biodegradable1491_jpg_rf_80d047948b7cf03bf04f75c64860a582.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable1491_jpg_rf_80d047948b7cf03bf04f75c64860a582.jpg"
+    },
+    {
+      "filename": "0093_val_openimages_ccby_e5bc1afa441b9b40.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_e5bc1afa441b9b40.jpg"
+    },
+    {
+      "filename": "0094_val_plastopol_249314.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_249314.jpg"
+    },
+    {
+      "filename": "0095_val_plitterstreet_Rangsit_2021_GX024613_66.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX024613_66.jpg"
+    },
+    {
+      "filename": "0096_val_taco_kaggle_batch_5_000031.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_5_000031.jpg"
+    },
+    {
+      "filename": "0097_val_uavvaste_hf_BATCH_d06_img_1500.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_BATCH_d06_img_1500.jpg"
+    },
+    {
+      "filename": "0098_val_coco_val2017_comm_000000096549.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000096549.jpg"
+    },
+    {
+      "filename": "0099_val_garbage_detection_6cls_plastic20_jpg_rf_6b6841696757c2e821b31cf4a0fd8399.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_plastic20_jpg_rf_6b6841696757c2e821b31cf4a0fd8399.jpg"
+    },
+    {
+      "filename": "0100_val_openimages_ccby_e261452b8220932d.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_e261452b8220932d.jpg"
+    },
+    {
+      "filename": "0101_val_plastopol_320413.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_320413.jpg"
+    },
+    {
+      "filename": "0102_val_plitterstreet_Chiangrai_2021_GH010114_140.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Chiangrai_2021_GH010114_140.jpg"
+    },
+    {
+      "filename": "0103_val_taco_kaggle_batch_13_000064.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_13_000064.jpg"
+    },
+    {
+      "filename": "0104_val_uavvaste_hf_batch_01_frame_28.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_01_frame_28.jpg"
+    },
+    {
+      "filename": "0105_val_coco_val2017_comm_000000139872.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000139872.jpg"
+    },
+    {
+      "filename": "0106_val_garbage_detection_6cls_biodegradable1022_jpg_rf_ecb5a5bf2a9166ebdc5bacd46c80a8f1.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable1022_jpg_rf_ecb5a5bf2a9166ebdc5bacd46c80a8f1.jpg"
+    },
+    {
+      "filename": "0107_val_openimages_ccby_75d6ce536f0e3403.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_75d6ce536f0e3403.jpg"
+    },
+    {
+      "filename": "0108_val_plastopol_307409.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_307409.jpg"
+    },
+    {
+      "filename": "0109_val_plitterstreet_Rangsit_2021_GX044614_50.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX044614_50.jpg"
+    },
+    {
+      "filename": "0110_val_taco_kaggle_batch_12_000051.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_12_000051.jpg"
+    },
+    {
+      "filename": "0111_val_uavvaste_hf_BATCH_s03_img_3460.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_BATCH_s03_img_3460.jpg"
+    },
+    {
+      "filename": "0112_val_coco_val2017_comm_000000098392.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000098392.jpg"
+    },
+    {
+      "filename": "0113_val_garbage_detection_6cls_biodegradable440_jpg_rf_5a5d385ae3fec63a3dc52ad37799b8c7.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable440_jpg_rf_5a5d385ae3fec63a3dc52ad37799b8c7.jpg"
+    },
+    {
+      "filename": "0114_val_openimages_ccby_4f951fe582ff8f6b.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_4f951fe582ff8f6b.jpg"
+    },
+    {
+      "filename": "0115_val_plastopol_257968.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_257968.jpg"
+    },
+    {
+      "filename": "0116_val_plitterstreet_Rangsit_2021_GX024613_67.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX024613_67.jpg"
+    },
+    {
+      "filename": "0117_val_taco_kaggle_batch_2_000062.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_2_000062.jpg"
+    },
+    {
+      "filename": "0118_val_uavvaste_hf_DJI_0009.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_DJI_0009.jpg"
+    },
+    {
+      "filename": "0119_val_coco_val2017_comm_000000225946.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000225946.jpg"
+    },
+    {
+      "filename": "0120_val_garbage_detection_6cls_biodegradable416_jpg_rf_7b0e30c8bc60695d81c63350dcf9b401.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable416_jpg_rf_7b0e30c8bc60695d81c63350dcf9b401.jpg"
+    },
+    {
+      "filename": "0121_val_openimages_ccby_234750e1e6e5f9b8.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_234750e1e6e5f9b8.jpg"
+    },
+    {
+      "filename": "0122_val_plastopol_416627.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_416627.jpg"
+    },
+    {
+      "filename": "0123_val_plitterstreet_Mawanella_2022_GX010144_35.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Mawanella_2022_GX010144_35.jpg"
+    },
+    {
+      "filename": "0124_val_taco_kaggle_batch_8_000038.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_8_000038.jpg"
+    },
+    {
+      "filename": "0125_val_uavvaste_hf_batch_s02_img_49.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_s02_img_49.jpg"
+    },
+    {
+      "filename": "0126_val_coco_val2017_comm_000000520531.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000520531.jpg"
+    },
+    {
+      "filename": "0127_val_garbage_detection_6cls_glass318_jpg_rf_66f5020c7cfdeeed5941211ae18c65f4.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_glass318_jpg_rf_66f5020c7cfdeeed5941211ae18c65f4.jpg"
+    },
+    {
+      "filename": "0128_val_openimages_ccby_f5127c0e18fcd5a8.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_f5127c0e18fcd5a8.jpg"
+    },
+    {
+      "filename": "0129_val_plastopol_329452.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_329452.jpg"
+    },
+    {
+      "filename": "0130_val_plitterstreet_Rangsit_2021_GX234613_16.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX234613_16.jpg"
+    },
+    {
+      "filename": "0131_val_taco_kaggle_batch_14_000060.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_14_000060.jpg"
+    },
+    {
+      "filename": "0132_val_uavvaste_hf_batch_s02_img_146.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_s02_img_146.jpg"
+    },
+    {
+      "filename": "0133_val_coco_val2017_comm_000000511760.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000511760.jpg"
+    },
+    {
+      "filename": "0134_val_garbage_detection_6cls_biodegradable2164_jpeg_rf_a49b695de20ec6ee91a811585fb92ec2.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable2164_jpeg_rf_a49b695de20ec6ee91a811585fb92ec2.jpg"
+    },
+    {
+      "filename": "0135_val_openimages_ccby_1d541e43131afd27.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_1d541e43131afd27.jpg"
+    },
+    {
+      "filename": "0136_val_plastopol_265417.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_265417.jpg"
+    },
+    {
+      "filename": "0137_val_plitterstreet_Rangsit_2021_GX044614_53.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX044614_53.jpg"
+    },
+    {
+      "filename": "0138_val_taco_kaggle_batch_10_000032.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_10_000032.jpg"
+    },
+    {
+      "filename": "0139_val_uavvaste_hf_batch_02_img_520.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_02_img_520.jpg"
+    },
+    {
+      "filename": "0140_val_coco_val2017_comm_000000039551.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000039551.jpg"
+    },
+    {
+      "filename": "0141_val_garbage_detection_6cls_plastic1147_jpg_rf_b31faca8f206919d817078f70c6abf2d.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_plastic1147_jpg_rf_b31faca8f206919d817078f70c6abf2d.jpg"
+    },
+    {
+      "filename": "0142_val_openimages_ccby_793b05bcb9445b1f.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_793b05bcb9445b1f.jpg"
+    },
+    {
+      "filename": "0143_val_plastopol_135172.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_135172.jpg"
+    },
+    {
+      "filename": "0144_val_plitterstreet_Taladthai_2021_GX064430_028.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Taladthai_2021_GX064430_028.jpg"
+    },
+    {
+      "filename": "0145_val_taco_kaggle_batch_4_000068.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_4_000068.jpg"
+    },
+    {
+      "filename": "0146_val_uavvaste_hf_batch_s02_img_64.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_s02_img_64.jpg"
+    },
+    {
+      "filename": "0147_val_coco_val2017_comm_000000322944.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000322944.jpg"
+    },
+    {
+      "filename": "0148_val_garbage_detection_6cls_biodegradable1203_jpg_rf_64503d2e91cdb8187ad8701291e5d916.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable1203_jpg_rf_64503d2e91cdb8187ad8701291e5d916.jpg"
+    },
+    {
+      "filename": "0149_val_openimages_ccby_73f6c8555abe4ac4.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_73f6c8555abe4ac4.jpg"
+    },
+    {
+      "filename": "0150_val_plastopol_193341.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_193341.jpg"
+    },
+    {
+      "filename": "0151_val_plitterstreet_Chiangrai_2021_GH010114_464.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Chiangrai_2021_GH010114_464.jpg"
+    },
+    {
+      "filename": "0152_val_taco_kaggle_batch_13_000016.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_13_000016.jpg"
+    },
+    {
+      "filename": "0153_val_uavvaste_hf_batch_05_img_4240.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_05_img_4240.jpg"
+    },
+    {
+      "filename": "0154_val_coco_val2017_comm_000000542423.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000542423.jpg"
+    },
+    {
+      "filename": "0155_val_garbage_detection_6cls_biodegradable1711_jpg_rf_94c2732b7c9a42ec4f70412735c0ea56.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable1711_jpg_rf_94c2732b7c9a42ec4f70412735c0ea56.jpg"
+    },
+    {
+      "filename": "0156_val_openimages_ccby_652ae0cb271ad8eb.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_652ae0cb271ad8eb.jpg"
+    },
+    {
+      "filename": "0157_val_plastopol_309166.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_309166.jpg"
+    },
+    {
+      "filename": "0158_val_plitterstreet_Chiangrai_2021_GH010114_469.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Chiangrai_2021_GH010114_469.jpg"
+    },
+    {
+      "filename": "0159_val_taco_kaggle_batch_13_000096.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_13_000096.jpg"
+    },
+    {
+      "filename": "0160_val_uavvaste_hf_batch_02_img_2960.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_02_img_2960.jpg"
+    },
+    {
+      "filename": "0161_val_coco_val2017_comm_000000043314.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000043314.jpg"
+    },
+    {
+      "filename": "0162_val_garbage_detection_6cls_biodegradable794_jpg_rf_1d5891e598c7ca0b9492465a7a54345e.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable794_jpg_rf_1d5891e598c7ca0b9492465a7a54345e.jpg"
+    },
+    {
+      "filename": "0163_val_openimages_ccby_45a0df80760bd709.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_45a0df80760bd709.jpg"
+    },
+    {
+      "filename": "0164_val_plastopol_299307.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_299307.jpg"
+    },
+    {
+      "filename": "0165_val_plitterstreet_Rangsit_2021_GX024613_16.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX024613_16.jpg"
+    },
+    {
+      "filename": "0166_val_taco_kaggle_batch_15_000072.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_15_000072.jpg"
+    },
+    {
+      "filename": "0167_val_uavvaste_hf_BATCH_d07_img_4880.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_BATCH_d07_img_4880.jpg"
+    },
+    {
+      "filename": "0168_val_coco_val2017_comm_000000542856.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000542856.jpg"
+    },
+    {
+      "filename": "0169_val_garbage_detection_6cls_glass861_jpg_rf_8431645cb74caadc421747007478aa01.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_glass861_jpg_rf_8431645cb74caadc421747007478aa01.jpg"
+    },
+    {
+      "filename": "0170_val_openimages_ccby_c8acedab63631b6d.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_c8acedab63631b6d.jpg"
+    },
+    {
+      "filename": "0171_val_plastopol_302940.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_302940.jpg"
+    },
+    {
+      "filename": "0172_val_plitterstreet_Taladthai_2021_GX064430_001.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Taladthai_2021_GX064430_001.jpg"
+    },
+    {
+      "filename": "0173_val_taco_kaggle_batch_9_000056.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_9_000056.jpg"
+    },
+    {
+      "filename": "0174_val_uavvaste_hf_BATCH_s04_img_3600.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_BATCH_s04_img_3600.jpg"
+    },
+    {
+      "filename": "0175_val_coco_val2017_comm_000000098261.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000098261.jpg"
+    },
+    {
+      "filename": "0176_val_garbage_detection_6cls_biodegradable362_jpg_rf_6c3700a1c52a7ec9138f0b1a8c4948f7.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable362_jpg_rf_6c3700a1c52a7ec9138f0b1a8c4948f7.jpg"
+    },
+    {
+      "filename": "0177_val_openimages_ccby_5f050d7981eafb6a.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_5f050d7981eafb6a.jpg"
+    },
+    {
+      "filename": "0178_val_plastopol_297337.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_297337.jpg"
+    },
+    {
+      "filename": "0179_val_plitterstreet_Taladthai_2021_GX064430_036.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Taladthai_2021_GX064430_036.jpg"
+    },
+    {
+      "filename": "0180_val_taco_kaggle_batch_11_000023.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_11_000023.jpg"
+    },
+    {
+      "filename": "0181_val_uavvaste_hf_batch_05_img_5980.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_05_img_5980.jpg"
+    },
+    {
+      "filename": "0182_val_coco_val2017_comm_000000540928.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000540928.jpg"
+    },
+    {
+      "filename": "0183_val_garbage_detection_6cls_biodegradable437_jpg_rf_9378a605778cb9776b31eceedaff541d.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable437_jpg_rf_9378a605778cb9776b31eceedaff541d.jpg"
+    },
+    {
+      "filename": "0184_val_openimages_ccby_e5b5f77f3787967b.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_e5b5f77f3787967b.jpg"
+    },
+    {
+      "filename": "0185_val_plastopol_136205.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_136205.jpg"
+    },
+    {
+      "filename": "0186_val_plitterstreet_Mawanella_2022_GX010144_319.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Mawanella_2022_GX010144_319.jpg"
+    },
+    {
+      "filename": "0187_val_taco_kaggle_batch_4_000055.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_4_000055.jpg"
+    },
+    {
+      "filename": "0188_val_uavvaste_hf_BATCH_d08_img_3050.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_BATCH_d08_img_3050.jpg"
+    },
+    {
+      "filename": "0189_val_coco_val2017_comm_000000278353.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000278353.jpg"
+    },
+    {
+      "filename": "0190_val_garbage_detection_6cls_biodegradable839_jpg_rf_545331c4c1f944b79a6a970eabeb4aff.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable839_jpg_rf_545331c4c1f944b79a6a970eabeb4aff.jpg"
+    },
+    {
+      "filename": "0191_val_openimages_ccby_150c869cc1783c99.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_150c869cc1783c99.jpg"
+    },
+    {
+      "filename": "0192_val_plastopol_135521.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_135521.jpg"
+    },
+    {
+      "filename": "0193_val_plitterstreet_Taladthai_2021_GX064430_027.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Taladthai_2021_GX064430_027.jpg"
+    },
+    {
+      "filename": "0194_val_taco_kaggle_batch_11_000029.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_11_000029.jpg"
+    },
+    {
+      "filename": "0195_val_uavvaste_hf_batch_02_img_3500.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_02_img_3500.jpg"
+    },
+    {
+      "filename": "0196_val_coco_val2017_comm_000000502347.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000502347.jpg"
+    },
+    {
+      "filename": "0197_val_garbage_detection_6cls_glass140_jpg_rf_28a5ac6392726d9851980ef5f7995f86.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_glass140_jpg_rf_28a5ac6392726d9851980ef5f7995f86.jpg"
+    },
+    {
+      "filename": "0198_val_openimages_ccby_049cbdf58c353959.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_049cbdf58c353959.jpg"
+    },
+    {
+      "filename": "0199_val_plastopol_210195.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_210195.jpg"
+    },
+    {
+      "filename": "0200_val_plitterstreet_Rangsit_2021_GX044614_26.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX044614_26.jpg"
+    },
+    {
+      "filename": "0201_val_taco_kaggle_batch_14_000076.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_14_000076.jpg"
+    },
+    {
+      "filename": "0202_val_uavvaste_hf_camera_img_3.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_camera_img_3.jpg"
+    },
+    {
+      "filename": "0203_val_coco_val2017_comm_000000290293.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000290293.jpg"
+    },
+    {
+      "filename": "0204_val_garbage_detection_6cls_biodegradable2228_jpeg_rf_f6b9e2aad75b3742a29cf1aca167c9e7.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable2228_jpeg_rf_f6b9e2aad75b3742a29cf1aca167c9e7.jpg"
+    },
+    {
+      "filename": "0205_val_openimages_ccby_dcb3d33073cfaa5e.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_dcb3d33073cfaa5e.jpg"
+    },
+    {
+      "filename": "0206_val_plastopol_392433.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_392433.jpg"
+    },
+    {
+      "filename": "0207_val_plitterstreet_Mawanella_2022_GX010144_246.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Mawanella_2022_GX010144_246.jpg"
+    },
+    {
+      "filename": "0208_val_taco_kaggle_batch_12_000077.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_12_000077.jpg"
+    },
+    {
+      "filename": "0209_val_uavvaste_hf_batch_s02_img_18.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_s02_img_18.jpg"
+    },
+    {
+      "filename": "0210_val_coco_val2017_comm_000000283520.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000283520.jpg"
+    },
+    {
+      "filename": "0211_val_garbage_detection_6cls_glass163_jpg_rf_f84554b481085fa9d68b383b5813f5ad.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_glass163_jpg_rf_f84554b481085fa9d68b383b5813f5ad.jpg"
+    },
+    {
+      "filename": "0212_val_openimages_ccby_6b9b9ba4d7e4173a.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_6b9b9ba4d7e4173a.jpg"
+    },
+    {
+      "filename": "0213_val_plastopol_338002.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_338002.jpg"
+    },
+    {
+      "filename": "0214_val_plitterstreet_Mawanella_2022_GX010144_120.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Mawanella_2022_GX010144_120.jpg"
+    },
+    {
+      "filename": "0215_val_taco_kaggle_batch_10_000079.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_10_000079.jpg"
+    },
+    {
+      "filename": "0216_val_uavvaste_hf_batch_s02_img_131.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_s02_img_131.jpg"
+    },
+    {
+      "filename": "0217_val_coco_val2017_comm_000000001993.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000001993.jpg"
+    },
+    {
+      "filename": "0218_val_garbage_detection_6cls_biodegradable1246_jpg_rf_d592a020456a290ebfeba4ad2f2dc2b2.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable1246_jpg_rf_d592a020456a290ebfeba4ad2f2dc2b2.jpg"
+    },
+    {
+      "filename": "0219_val_openimages_ccby_b5ccc7f3df2793cf.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_b5ccc7f3df2793cf.jpg"
+    },
+    {
+      "filename": "0220_val_plastopol_135895.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_135895.jpg"
+    },
+    {
+      "filename": "0221_val_plitterstreet_Rangsit_2021_GX234613_2.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX234613_2.jpg"
+    },
+    {
+      "filename": "0222_val_taco_kaggle_batch_9_000059.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_9_000059.jpg"
+    },
+    {
+      "filename": "0223_val_uavvaste_hf_batch_s02_img_142.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_s02_img_142.jpg"
+    },
+    {
+      "filename": "0224_val_coco_val2017_comm_000000547144.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000547144.jpg"
+    },
+    {
+      "filename": "0225_val_garbage_detection_6cls_plastic732_jpg_rf_76d0cb2a7d236b4a28b8f18354356ff0.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_plastic732_jpg_rf_76d0cb2a7d236b4a28b8f18354356ff0.jpg"
+    },
+    {
+      "filename": "0226_val_openimages_ccby_33c2195f241f468b.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_33c2195f241f468b.jpg"
+    },
+    {
+      "filename": "0227_val_plastopol_323890.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_323890.jpg"
+    },
+    {
+      "filename": "0228_val_plitterstreet_Rangsit_2021_GX044614_2.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX044614_2.jpg"
+    },
+    {
+      "filename": "0229_val_taco_kaggle_batch_6_000041.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_6_000041.jpg"
+    },
+    {
+      "filename": "0230_val_uavvaste_hf_BATCH_d08_img_2500.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_BATCH_d08_img_2500.jpg"
+    },
+    {
+      "filename": "0231_val_coco_val2017_comm_000000309452.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000309452.jpg"
+    },
+    {
+      "filename": "0232_val_garbage_detection_6cls_biodegradable651_jpg_rf_317d704db2e5654192eb2ccee100bf0e.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable651_jpg_rf_317d704db2e5654192eb2ccee100bf0e.jpg"
+    },
+    {
+      "filename": "0233_val_openimages_ccby_0b7d7b73d9bc03fd.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_0b7d7b73d9bc03fd.jpg"
+    },
+    {
+      "filename": "0234_val_plastopol_178570.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_178570.jpg"
+    },
+    {
+      "filename": "0235_val_plitterstreet_Chiangrai_2021_GH010139_504.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Chiangrai_2021_GH010139_504.jpg"
+    },
+    {
+      "filename": "0236_val_taco_kaggle_batch_11_000025.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_11_000025.jpg"
+    },
+    {
+      "filename": "0237_val_uavvaste_hf_GOPR0041.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_GOPR0041.jpg"
+    },
+    {
+      "filename": "0238_val_coco_val2017_comm_000000477288.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000477288.jpg"
+    },
+    {
+      "filename": "0239_val_garbage_detection_6cls_biodegradable2174_jpeg_rf_cccc29e7c37b65f6a577486ce4687ac7.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable2174_jpeg_rf_cccc29e7c37b65f6a577486ce4687ac7.jpg"
+    },
+    {
+      "filename": "0240_val_openimages_ccby_29aa3d94e2c026f9.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_29aa3d94e2c026f9.jpg"
+    },
+    {
+      "filename": "0241_val_plastopol_250086.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_250086.jpg"
+    },
+    {
+      "filename": "0242_val_plitterstreet_Ubon_2022_GH010245_120.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Ubon_2022_GH010245_120.jpg"
+    },
+    {
+      "filename": "0243_val_taco_kaggle_batch_6_000029.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_6_000029.jpg"
+    },
+    {
+      "filename": "0244_val_uavvaste_hf_batch_02_img_1560.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_02_img_1560.jpg"
+    },
+    {
+      "filename": "0245_val_coco_val2017_comm_000000303818.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000303818.jpg"
+    },
+    {
+      "filename": "0246_val_garbage_detection_6cls_plastic716_jpg_rf_c0eaaca83d92cea6a25a4a098842375c.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_plastic716_jpg_rf_c0eaaca83d92cea6a25a4a098842375c.jpg"
+    },
+    {
+      "filename": "0247_val_openimages_ccby_f4be863d4d54cd0f.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_f4be863d4d54cd0f.jpg"
+    },
+    {
+      "filename": "0248_val_plastopol_304689.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_304689.jpg"
+    },
+    {
+      "filename": "0249_val_plitterstreet_Chiangrai_2021_GH010139_105.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Chiangrai_2021_GH010139_105.jpg"
+    },
+    {
+      "filename": "0250_val_taco_kaggle_batch_12_000082.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_12_000082.jpg"
+    },
+    {
+      "filename": "0251_val_uavvaste_hf_batch_s02_img_65.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_s02_img_65.jpg"
+    },
+    {
+      "filename": "0252_val_coco_val2017_comm_000000527427.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000527427.jpg"
+    },
+    {
+      "filename": "0253_val_garbage_detection_6cls_biodegradable1557_jpg_rf_a1c70a02d818089b0a4978939ac06af3.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable1557_jpg_rf_a1c70a02d818089b0a4978939ac06af3.jpg"
+    },
+    {
+      "filename": "0254_val_openimages_ccby_65e9de2372502623.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_65e9de2372502623.jpg"
+    },
+    {
+      "filename": "0255_val_plastopol_136196.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_136196.jpg"
+    },
+    {
+      "filename": "0256_val_plitterstreet_Chiangrai_2021_GH020112_1.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Chiangrai_2021_GH020112_1.jpg"
+    },
+    {
+      "filename": "0257_val_taco_kaggle_batch_6_000101.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_6_000101.jpg"
+    },
+    {
+      "filename": "0258_val_uavvaste_hf_BATCH_d07_img_4970.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_BATCH_d07_img_4970.jpg"
+    },
+    {
+      "filename": "0259_val_coco_val2017_comm_000000124636.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000124636.jpg"
+    },
+    {
+      "filename": "0260_val_garbage_detection_6cls_biodegradable1852_jpeg_rf_66dfa6eebcaf776fce04e60a3b234720.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable1852_jpeg_rf_66dfa6eebcaf776fce04e60a3b234720.jpg"
+    },
+    {
+      "filename": "0261_val_openimages_ccby_bce4712aedb6eb6b.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_bce4712aedb6eb6b.jpg"
+    },
+    {
+      "filename": "0262_val_plastopol_297320.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_297320.jpg"
+    },
+    {
+      "filename": "0263_val_plitterstreet_Taladthai_2021_GX064430_022.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Taladthai_2021_GX064430_022.jpg"
+    },
+    {
+      "filename": "0264_val_taco_kaggle_batch_9_000027.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_9_000027.jpg"
+    },
+    {
+      "filename": "0265_val_uavvaste_hf_batch_s01_img_2220.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_s01_img_2220.jpg"
+    },
+    {
+      "filename": "0266_val_coco_val2017_comm_000000378454.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000378454.jpg"
+    },
+    {
+      "filename": "0267_val_garbage_detection_6cls_glass1549_jpg_rf_15c61f08ac7b7a634937bccc26cc898f.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_glass1549_jpg_rf_15c61f08ac7b7a634937bccc26cc898f.jpg"
+    },
+    {
+      "filename": "0268_val_openimages_ccby_f16ac84c228df783.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_f16ac84c228df783.jpg"
+    },
+    {
+      "filename": "0269_val_plastopol_202433.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_202433.jpg"
+    },
+    {
+      "filename": "0270_val_plitterstreet_Chiangrai_2021_GH120132_304.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Chiangrai_2021_GH120132_304.jpg"
+    },
+    {
+      "filename": "0271_val_taco_kaggle_batch_13_000019.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_13_000019.jpg"
+    },
+    {
+      "filename": "0272_val_uavvaste_hf_BATCH_s05_img_4250.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_BATCH_s05_img_4250.jpg"
+    },
+    {
+      "filename": "0273_val_coco_val2017_comm_000000507015.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000507015.jpg"
+    },
+    {
+      "filename": "0274_val_garbage_detection_6cls_biodegradable567_jpg_rf_07a0d89d75fc55d469079b9cfa90fe36.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable567_jpg_rf_07a0d89d75fc55d469079b9cfa90fe36.jpg"
+    },
+    {
+      "filename": "0275_val_openimages_ccby_efd6e2c6544a1fff.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_efd6e2c6544a1fff.jpg"
+    },
+    {
+      "filename": "0276_val_plastopol_281830.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_281830.jpg"
+    },
+    {
+      "filename": "0277_val_plitterstreet_ATT191_IMG_25630305_110225.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_ATT191_IMG_25630305_110225.jpg"
+    },
+    {
+      "filename": "0278_val_taco_kaggle_batch_1_000010.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_1_000010.jpg"
+    },
+    {
+      "filename": "0279_val_uavvaste_hf_BATCH_s05_img_3500.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_BATCH_s05_img_3500.jpg"
+    },
+    {
+      "filename": "0280_val_coco_val2017_comm_000000449406.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000449406.jpg"
+    },
+    {
+      "filename": "0281_val_garbage_detection_6cls_biodegradable2142_jpeg_rf_06183214611c4653f2a653e7f8f5b3ef.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable2142_jpeg_rf_06183214611c4653f2a653e7f8f5b3ef.jpg"
+    },
+    {
+      "filename": "0282_val_openimages_ccby_d91c4fec285d5a0e.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_d91c4fec285d5a0e.jpg"
+    },
+    {
+      "filename": "0283_val_plastopol_296905.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_296905.jpg"
+    },
+    {
+      "filename": "0284_val_plitterstreet_Rangsit_2021_GX024613_33.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX024613_33.jpg"
+    },
+    {
+      "filename": "0285_val_taco_kaggle_batch_8_000025.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_8_000025.jpg"
+    },
+    {
+      "filename": "0286_val_uavvaste_hf_batch_s02_img_154.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_s02_img_154.jpg"
+    },
+    {
+      "filename": "0287_val_coco_val2017_comm_000000343076.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000343076.jpg"
+    },
+    {
+      "filename": "0288_val_garbage_detection_6cls_plastic322_jpg_rf_8c934d730638aba060d9226cddaab1dd.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_plastic322_jpg_rf_8c934d730638aba060d9226cddaab1dd.jpg"
+    },
+    {
+      "filename": "0289_val_openimages_ccby_8990927c8bbdf344.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_8990927c8bbdf344.jpg"
+    },
+    {
+      "filename": "0290_val_plastopol_296910.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_296910.jpg"
+    },
+    {
+      "filename": "0291_val_plitterstreet_Rangsit_2021_GX044614_46.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX044614_46.jpg"
+    },
+    {
+      "filename": "0292_val_taco_kaggle_batch_5_000014.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_5_000014.jpg"
+    },
+    {
+      "filename": "0293_val_uavvaste_hf_BATCH_d07_img_2500.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_BATCH_d07_img_2500.jpg"
+    },
+    {
+      "filename": "0294_val_coco_val2017_comm_000000544519.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000544519.jpg"
+    },
+    {
+      "filename": "0295_val_garbage_detection_6cls_paper1531_jpeg_rf_69e9c1ee60673d6c9cf92d6447d00017.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_paper1531_jpeg_rf_69e9c1ee60673d6c9cf92d6447d00017.jpg"
+    },
+    {
+      "filename": "0296_val_openimages_ccby_2c9628d25f85c8d2.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_2c9628d25f85c8d2.jpg"
+    },
+    {
+      "filename": "0297_val_plastopol_135889.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_135889.jpg"
+    },
+    {
+      "filename": "0298_val_plitterstreet_Chiangrai_2021_GH010114_413.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Chiangrai_2021_GH010114_413.jpg"
+    },
+    {
+      "filename": "0299_val_taco_kaggle_batch_3_IMG_4856.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_3_IMG_4856.jpg"
+    },
+    {
+      "filename": "0300_val_uavvaste_hf_BATCH_s04_img_3460.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_BATCH_s04_img_3460.jpg"
+    },
+    {
+      "filename": "0301_val_coco_val2017_comm_000000126107.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000126107.jpg"
+    },
+    {
+      "filename": "0302_val_garbage_detection_6cls_glass2872_jpg_rf_97dda841804face117303d64275df4da.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_glass2872_jpg_rf_97dda841804face117303d64275df4da.jpg"
+    },
+    {
+      "filename": "0303_val_openimages_ccby_3120e46a6a14d2ee.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_3120e46a6a14d2ee.jpg"
+    },
+    {
+      "filename": "0304_val_plastopol_309750.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_309750.jpg"
+    },
+    {
+      "filename": "0305_val_plitterstreet_ATT55_513E74E5-E17E-46FC-8766-C60234B95865.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_ATT55_513E74E5-E17E-46FC-8766-C60234B95865.jpg"
+    },
+    {
+      "filename": "0306_val_taco_kaggle_batch_7_000103.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_7_000103.jpg"
+    },
+    {
+      "filename": "0307_val_uavvaste_hf_BATCH_d06_img_3040.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_BATCH_d06_img_3040.jpg"
+    },
+    {
+      "filename": "0308_val_coco_val2017_comm_000000520707.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000520707.jpg"
+    },
+    {
+      "filename": "0309_val_garbage_detection_6cls_plastic1029_jpg_rf_08ce629a36fc4b3ad66d9e9e88a814d6.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_plastic1029_jpg_rf_08ce629a36fc4b3ad66d9e9e88a814d6.jpg"
+    },
+    {
+      "filename": "0310_val_openimages_ccby_061089926e7cd08a.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_061089926e7cd08a.jpg"
+    },
+    {
+      "filename": "0311_val_plastopol_243638.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_243638.jpg"
+    },
+    {
+      "filename": "0312_val_plitterstreet_Taladthai_2021_GX064430_051.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Taladthai_2021_GX064430_051.jpg"
+    },
+    {
+      "filename": "0313_val_taco_kaggle_batch_8_000046.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_8_000046.jpg"
+    },
+    {
+      "filename": "0314_val_uavvaste_hf_BATCH_d06_img_200.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_BATCH_d06_img_200.jpg"
+    },
+    {
+      "filename": "0315_val_coco_val2017_comm_000000560880.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000560880.jpg"
+    },
+    {
+      "filename": "0316_val_garbage_detection_6cls_biodegradable156_jpg_rf_532fa49468ab0b51b1691f6365eed614.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable156_jpg_rf_532fa49468ab0b51b1691f6365eed614.jpg"
+    },
+    {
+      "filename": "0317_val_openimages_ccby_7c125815652e330a.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_7c125815652e330a.jpg"
+    },
+    {
+      "filename": "0318_val_plastopol_297124.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_297124.jpg"
+    },
+    {
+      "filename": "0319_val_plitterstreet_Chiangrai_2021_GH120132_287.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Chiangrai_2021_GH120132_287.jpg"
+    },
+    {
+      "filename": "0320_val_taco_kaggle_batch_9_000002.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_9_000002.jpg"
+    },
+    {
+      "filename": "0321_val_uavvaste_hf_BATCH_s04_img_1080.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_BATCH_s04_img_1080.jpg"
+    },
+    {
+      "filename": "0322_val_coco_val2017_comm_000000037751.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000037751.jpg"
+    },
+    {
+      "filename": "0323_val_garbage_detection_6cls_plastic764_jpg_rf_f9c965ffe288c4bca2c0fadcca68cded.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_plastic764_jpg_rf_f9c965ffe288c4bca2c0fadcca68cded.jpg"
+    },
+    {
+      "filename": "0324_val_openimages_ccby_744997e1f182d644.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_744997e1f182d644.jpg"
+    },
+    {
+      "filename": "0325_val_plastopol_338175.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_338175.jpg"
+    },
+    {
+      "filename": "0326_val_plitterstreet_Rangsit_2021_GX044614_9.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX044614_9.jpg"
+    },
+    {
+      "filename": "0327_val_taco_kaggle_batch_14_000058.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_14_000058.jpg"
+    },
+    {
+      "filename": "0328_val_uavvaste_hf_batch_04_img_1620.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_04_img_1620.jpg"
+    },
+    {
+      "filename": "0329_val_coco_val2017_comm_000000309391.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000309391.jpg"
+    },
+    {
+      "filename": "0330_val_garbage_detection_6cls_biodegradable1581_jpg_rf_c216ab8b4ce8b23238cd97e24d637e67.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable1581_jpg_rf_c216ab8b4ce8b23238cd97e24d637e67.jpg"
+    },
+    {
+      "filename": "0331_val_openimages_ccby_bed5bf3f7f7e9d27.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_bed5bf3f7f7e9d27.jpg"
+    },
+    {
+      "filename": "0332_val_plastopol_297532.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_297532.jpg"
+    },
+    {
+      "filename": "0333_val_plitterstreet_Taladthai_2021_GX064430_039.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Taladthai_2021_GX064430_039.jpg"
+    },
+    {
+      "filename": "0334_val_taco_kaggle_batch_15_000042.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_15_000042.jpg"
+    },
+    {
+      "filename": "0335_val_uavvaste_hf_batch_s02_img_97.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_s02_img_97.jpg"
+    },
+    {
+      "filename": "0336_val_coco_val2017_comm_000000410612.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000410612.jpg"
+    },
+    {
+      "filename": "0337_val_garbage_detection_6cls_glass893_jpg_rf_7d270431c1aae81badde12db9dcc6535.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_glass893_jpg_rf_7d270431c1aae81badde12db9dcc6535.jpg"
+    },
+    {
+      "filename": "0338_val_openimages_ccby_97d8ad15601ebfcb.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_97d8ad15601ebfcb.jpg"
+    },
+    {
+      "filename": "0339_val_plastopol_420441.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_420441.jpg"
+    },
+    {
+      "filename": "0340_val_plitterstreet_Chiangrai_2021_GH010114_130.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Chiangrai_2021_GH010114_130.jpg"
+    },
+    {
+      "filename": "0341_val_taco_kaggle_batch_3_IMG_4916.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_3_IMG_4916.jpg"
+    },
+    {
+      "filename": "0342_val_uavvaste_hf_batch_01_frame_13.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_01_frame_13.jpg"
+    },
+    {
+      "filename": "0343_val_coco_val2017_comm_000000054164.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000054164.jpg"
+    },
+    {
+      "filename": "0344_val_garbage_detection_6cls_glass2336_jpg_rf_36d8d0d9e36e05599e74ffc6ee2e9eb3.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_glass2336_jpg_rf_36d8d0d9e36e05599e74ffc6ee2e9eb3.jpg"
+    },
+    {
+      "filename": "0345_val_openimages_ccby_7fbabf8acea9341c.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_7fbabf8acea9341c.jpg"
+    },
+    {
+      "filename": "0346_val_plastopol_303464.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_303464.jpg"
+    },
+    {
+      "filename": "0347_val_plitterstreet_ATT82_4ADAA2A8-C55C-41C7-BC03-74AEFA18AF7A.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_ATT82_4ADAA2A8-C55C-41C7-BC03-74AEFA18AF7A.jpg"
+    },
+    {
+      "filename": "0348_val_taco_kaggle_batch_3_IMG_5036.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_3_IMG_5036.jpg"
+    },
+    {
+      "filename": "0349_val_uavvaste_hf_batch_05_img_820.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_05_img_820.jpg"
+    },
+    {
+      "filename": "0350_val_coco_val2017_comm_000000377882.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000377882.jpg"
+    },
+    {
+      "filename": "0351_val_garbage_detection_6cls_biodegradable665_jpg_rf_c4875efbcd1e1c5add2d5c35b8455c20.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable665_jpg_rf_c4875efbcd1e1c5add2d5c35b8455c20.jpg"
+    },
+    {
+      "filename": "0352_val_openimages_ccby_c40b8f2aedd7dbd9.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_c40b8f2aedd7dbd9.jpg"
+    },
+    {
+      "filename": "0353_val_plastopol_250076.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_250076.jpg"
+    },
+    {
+      "filename": "0354_val_plitterstreet_Chiangrai_2021_GH010110_241.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Chiangrai_2021_GH010110_241.jpg"
+    },
+    {
+      "filename": "0355_val_taco_kaggle_batch_7_000055.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_7_000055.jpg"
+    },
+    {
+      "filename": "0356_val_uavvaste_hf_batch_04_img_1640.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_04_img_1640.jpg"
+    },
+    {
+      "filename": "0357_val_coco_val2017_comm_000000542625.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000542625.jpg"
+    },
+    {
+      "filename": "0358_val_garbage_detection_6cls_biodegradable1884_jpeg_rf_32796de9d6b449cf6dab44fbdb68713e.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable1884_jpeg_rf_32796de9d6b449cf6dab44fbdb68713e.jpg"
+    },
+    {
+      "filename": "0359_val_openimages_ccby_f6256bceaf66693f.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_f6256bceaf66693f.jpg"
+    },
+    {
+      "filename": "0360_val_plastopol_352799.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_352799.jpg"
+    },
+    {
+      "filename": "0361_val_plitterstreet_ATT190_Point10.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_ATT190_Point10.jpg"
+    },
+    {
+      "filename": "0362_val_taco_kaggle_batch_2_000010.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_2_000010.jpg"
+    },
+    {
+      "filename": "0363_val_uavvaste_hf_batch_s02_img_37.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_s02_img_37.jpg"
+    },
+    {
+      "filename": "0364_val_coco_val2017_comm_000000491725.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000491725.jpg"
+    },
+    {
+      "filename": "0365_val_garbage_detection_6cls_glass720_jpg_rf_8848635971f282ead9f38359aea104a0.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_glass720_jpg_rf_8848635971f282ead9f38359aea104a0.jpg"
+    },
+    {
+      "filename": "0366_val_openimages_ccby_70c0b0bec0ccfcb8.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_70c0b0bec0ccfcb8.jpg"
+    },
+    {
+      "filename": "0367_val_plastopol_297114.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_297114.jpg"
+    },
+    {
+      "filename": "0368_val_plitterstreet_Chiangrai_2021_GH010139_149.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Chiangrai_2021_GH010139_149.jpg"
+    },
+    {
+      "filename": "0369_val_taco_kaggle_batch_7_000013.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_7_000013.jpg"
+    },
+    {
+      "filename": "0370_val_uavvaste_hf_batch_s02_img_80.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_s02_img_80.jpg"
+    },
+    {
+      "filename": "0371_val_coco_val2017_comm_000000074200.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000074200.jpg"
+    },
+    {
+      "filename": "0372_val_garbage_detection_6cls_glass766_jpg_rf_135a85604e38d7d3f3030203d656b6ea.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_glass766_jpg_rf_135a85604e38d7d3f3030203d656b6ea.jpg"
+    },
+    {
+      "filename": "0373_val_openimages_ccby_6acfd1376e8dbf14.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_6acfd1376e8dbf14.jpg"
+    },
+    {
+      "filename": "0374_val_plastopol_308263.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_308263.jpg"
+    },
+    {
+      "filename": "0375_val_plitterstreet_Rangsit_2021_GX024613_21.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX024613_21.jpg"
+    },
+    {
+      "filename": "0376_val_taco_kaggle_batch_7_000004.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_7_000004.jpg"
+    },
+    {
+      "filename": "0377_val_uavvaste_hf_BATCH_d07_img_4720.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_BATCH_d07_img_4720.jpg"
+    },
+    {
+      "filename": "0378_val_coco_val2017_comm_000000552902.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000552902.jpg"
+    },
+    {
+      "filename": "0379_val_garbage_detection_6cls_glass1151_jpg_rf_7fd8d6567a57ccdaa020a1ac30219c39.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_glass1151_jpg_rf_7fd8d6567a57ccdaa020a1ac30219c39.jpg"
+    },
+    {
+      "filename": "0380_val_openimages_ccby_44fb8cd33d9416ee.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_44fb8cd33d9416ee.jpg"
+    },
+    {
+      "filename": "0381_val_plastopol_146573.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_146573.jpg"
+    },
+    {
+      "filename": "0382_val_plitterstreet_Rangsit_2021_GX234613_20.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX234613_20.jpg"
+    },
+    {
+      "filename": "0383_val_taco_kaggle_batch_5_000045.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_5_000045.jpg"
+    },
+    {
+      "filename": "0384_val_uavvaste_hf_GOPR0050.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_GOPR0050.jpg"
+    },
+    {
+      "filename": "0385_val_coco_val2017_comm_000000080153.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000080153.jpg"
+    },
+    {
+      "filename": "0386_val_garbage_detection_6cls_glass523_jpg_rf_72ea9c47600528eb2d56edd002bb3000.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_glass523_jpg_rf_72ea9c47600528eb2d56edd002bb3000.jpg"
+    },
+    {
+      "filename": "0387_val_openimages_ccby_43924bc6f041fe36.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_43924bc6f041fe36.jpg"
+    },
+    {
+      "filename": "0388_val_plastopol_329901.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_329901.jpg"
+    },
+    {
+      "filename": "0389_val_plitterstreet_ATT28_D642232B-A780-4FDB-813F-DA549848CEC9.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_ATT28_D642232B-A780-4FDB-813F-DA549848CEC9.jpg"
+    },
+    {
+      "filename": "0390_val_taco_kaggle_batch_13_000014.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_13_000014.jpg"
+    },
+    {
+      "filename": "0391_val_uavvaste_hf_BATCH_d07_img_320.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_BATCH_d07_img_320.jpg"
+    },
+    {
+      "filename": "0392_val_coco_val2017_comm_000000130586.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000130586.jpg"
+    },
+    {
+      "filename": "0393_val_garbage_detection_6cls_paper2004_jpg_rf_fc0f393e1eec88f564c9609237a0674b.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_paper2004_jpg_rf_fc0f393e1eec88f564c9609237a0674b.jpg"
+    },
+    {
+      "filename": "0394_val_openimages_ccby_693becce4647dedb.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_693becce4647dedb.jpg"
+    },
+    {
+      "filename": "0395_val_plastopol_320069.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_320069.jpg"
+    },
+    {
+      "filename": "0396_val_plitterstreet_Taladthai_2021_GX064430_014.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Taladthai_2021_GX064430_014.jpg"
+    },
+    {
+      "filename": "0397_val_taco_kaggle_batch_9_000097.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_9_000097.jpg"
+    },
+    {
+      "filename": "0398_val_uavvaste_hf_batch_04_img_3340.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_04_img_3340.jpg"
+    },
+    {
+      "filename": "0399_val_coco_val2017_comm_000000133631.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000133631.jpg"
+    },
+    {
+      "filename": "0400_val_garbage_detection_6cls_biodegradable967_jpg_rf_fe76711fdbfc925b7beefd0d84914231.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable967_jpg_rf_fe76711fdbfc925b7beefd0d84914231.jpg"
+    },
+    {
+      "filename": "0401_val_openimages_ccby_aca30e636e2c1867.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_aca30e636e2c1867.jpg"
+    },
+    {
+      "filename": "0402_val_plastopol_178560.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_178560.jpg"
+    },
+    {
+      "filename": "0403_val_plitterstreet_Chiangrai_2021_GH010110_14.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Chiangrai_2021_GH010110_14.jpg"
+    },
+    {
+      "filename": "0404_val_taco_kaggle_batch_12_000017.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_12_000017.jpg"
+    },
+    {
+      "filename": "0405_val_uavvaste_hf_BATCH_s03_img_2160.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_BATCH_s03_img_2160.jpg"
+    },
+    {
+      "filename": "0406_val_coco_val2017_comm_000000142971.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000142971.jpg"
+    },
+    {
+      "filename": "0407_val_garbage_detection_6cls_biodegradable303_jpg_rf_f95d45e388b8da6e29cdb20a2f6e0d4a.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable303_jpg_rf_f95d45e388b8da6e29cdb20a2f6e0d4a.jpg"
+    },
+    {
+      "filename": "0408_val_openimages_ccby_267374d90f1efe1c.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_267374d90f1efe1c.jpg"
+    },
+    {
+      "filename": "0409_val_plastopol_149657.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_149657.jpg"
+    },
+    {
+      "filename": "0410_val_plitterstreet_Chiangrai_2021_GH120132_282.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Chiangrai_2021_GH120132_282.jpg"
+    },
+    {
+      "filename": "0411_val_taco_kaggle_batch_8_000049.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_8_000049.jpg"
+    },
+    {
+      "filename": "0412_val_uavvaste_hf_BATCH_s03_img_4160.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_BATCH_s03_img_4160.jpg"
+    },
+    {
+      "filename": "0413_val_coco_val2017_comm_000000513181.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000513181.jpg"
+    },
+    {
+      "filename": "0414_val_garbage_detection_6cls_paper269_jpg_rf_2075d9fbe6b5642f95a922b98380cd80.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_paper269_jpg_rf_2075d9fbe6b5642f95a922b98380cd80.jpg"
+    },
+    {
+      "filename": "0415_val_openimages_ccby_96b4b7234c2470fe.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_96b4b7234c2470fe.jpg"
+    },
+    {
+      "filename": "0416_val_plastopol_297641.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_297641.jpg"
+    },
+    {
+      "filename": "0417_val_plitterstreet_Chiangrai_2021_GH010139_428.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Chiangrai_2021_GH010139_428.jpg"
+    },
+    {
+      "filename": "0418_val_taco_kaggle_batch_15_000071.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_15_000071.jpg"
+    },
+    {
+      "filename": "0419_val_uavvaste_hf_batch_s02_img_15.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_s02_img_15.jpg"
+    },
+    {
+      "filename": "0420_val_coco_val2017_comm_000000007281.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000007281.jpg"
+    },
+    {
+      "filename": "0421_val_garbage_detection_6cls_biodegradable1525_jpg_rf_a37237dfada0ae2477d721dc30dc08a5.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable1525_jpg_rf_a37237dfada0ae2477d721dc30dc08a5.jpg"
+    },
+    {
+      "filename": "0422_val_openimages_ccby_f27f3251879aeeed.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_f27f3251879aeeed.jpg"
+    },
+    {
+      "filename": "0423_val_plastopol_300493.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_300493.jpg"
+    },
+    {
+      "filename": "0424_val_plitterstreet_ATT1_A.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_ATT1_A.jpg"
+    },
+    {
+      "filename": "0425_val_taco_kaggle_batch_15_000051.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_15_000051.jpg"
+    },
+    {
+      "filename": "0426_val_uavvaste_hf_photo_2020-10-23_14-02-03.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_photo_2020-10-23_14-02-03.jpg"
+    },
+    {
+      "filename": "0427_val_coco_val2017_comm_000000076547.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000076547.jpg"
+    },
+    {
+      "filename": "0428_val_garbage_detection_6cls_glass1874_jpg_rf_1da7ab34f1f5d5110e4aa2bd4f7dcb16.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_glass1874_jpg_rf_1da7ab34f1f5d5110e4aa2bd4f7dcb16.jpg"
+    },
+    {
+      "filename": "0429_val_openimages_ccby_8aaee92fbc92ea3b.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_8aaee92fbc92ea3b.jpg"
+    },
+    {
+      "filename": "0430_val_plastopol_265702.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_265702.jpg"
+    },
+    {
+      "filename": "0431_val_plitterstreet_Rangsit_2021_GX234613_3.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX234613_3.jpg"
+    },
+    {
+      "filename": "0432_val_taco_kaggle_batch_2_000007.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_2_000007.jpg"
+    },
+    {
+      "filename": "0433_val_uavvaste_hf_batch_s02_img_74.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_s02_img_74.jpg"
+    },
+    {
+      "filename": "0434_val_coco_val2017_comm_000000463037.jpg",
+      "source": "coco_val2017",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/coco_val2017_comm_000000463037.jpg"
+    },
+    {
+      "filename": "0435_val_garbage_detection_6cls_biodegradable1630_jpg_rf_e0b9bec884d71d31659397fdb6bc5f51.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable1630_jpg_rf_e0b9bec884d71d31659397fdb6bc5f51.jpg"
+    },
+    {
+      "filename": "0436_val_openimages_ccby_e5edf93b7c9f5edb.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_e5edf93b7c9f5edb.jpg"
+    },
+    {
+      "filename": "0437_val_plastopol_303319.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_303319.jpg"
+    },
+    {
+      "filename": "0438_val_plitterstreet_Mawanella_2022_GX010144_248.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Mawanella_2022_GX010144_248.jpg"
+    },
+    {
+      "filename": "0439_val_taco_kaggle_batch_7_000133.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_7_000133.jpg"
+    },
+    {
+      "filename": "0440_val_uavvaste_hf_BATCH_s03_img_3200.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_BATCH_s03_img_3200.jpg"
+    },
+    {
+      "filename": "0441_val_garbage_detection_6cls_biodegradable604_jpg_rf_c4fc36eb7ebf2038111b1c3a356b9fb0.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable604_jpg_rf_c4fc36eb7ebf2038111b1c3a356b9fb0.jpg"
+    },
+    {
+      "filename": "0442_val_openimages_ccby_45e84c75996a7161.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_45e84c75996a7161.jpg"
+    },
+    {
+      "filename": "0443_val_plastopol_298346.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_298346.jpg"
+    },
+    {
+      "filename": "0444_val_plitterstreet_ATT67_51CCA3B5-C65B-4067-B04C-4679643DBD20.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_ATT67_51CCA3B5-C65B-4067-B04C-4679643DBD20.jpg"
+    },
+    {
+      "filename": "0445_val_taco_kaggle_batch_11_000002.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_11_000002.jpg"
+    },
+    {
+      "filename": "0446_val_uavvaste_hf_BATCH_d07_img_4920.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_BATCH_d07_img_4920.jpg"
+    },
+    {
+      "filename": "0447_val_garbage_detection_6cls_biodegradable384_jpg_rf_49c7cd92b971e921a16a66bf106f0d07.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable384_jpg_rf_49c7cd92b971e921a16a66bf106f0d07.jpg"
+    },
+    {
+      "filename": "0448_val_openimages_ccby_e955e464ee18492a.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_e955e464ee18492a.jpg"
+    },
+    {
+      "filename": "0449_val_plastopol_135678.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_135678.jpg"
+    },
+    {
+      "filename": "0450_val_plitterstreet_Taladthai_2021_GX064430_049.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Taladthai_2021_GX064430_049.jpg"
+    },
+    {
+      "filename": "0451_val_taco_kaggle_batch_11_000079.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_11_000079.jpg"
+    },
+    {
+      "filename": "0452_val_uavvaste_hf_BATCH_d07_img_2520.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_BATCH_d07_img_2520.jpg"
+    },
+    {
+      "filename": "0453_val_garbage_detection_6cls_biodegradable1326_jpg_rf_49a605e7dc2d8dfa1be85f1cca05e2d3.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable1326_jpg_rf_49a605e7dc2d8dfa1be85f1cca05e2d3.jpg"
+    },
+    {
+      "filename": "0454_val_openimages_ccby_45d0c5eabe1d1911.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_45d0c5eabe1d1911.jpg"
+    },
+    {
+      "filename": "0455_val_plastopol_306506.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_306506.jpg"
+    },
+    {
+      "filename": "0456_val_plitterstreet_Mawanella_2022_GX010144_227.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Mawanella_2022_GX010144_227.jpg"
+    },
+    {
+      "filename": "0457_val_taco_kaggle_batch_3_IMG_4902.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_3_IMG_4902.jpg"
+    },
+    {
+      "filename": "0458_val_uavvaste_hf_batch_s02_img_46.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_s02_img_46.jpg"
+    },
+    {
+      "filename": "0459_val_garbage_detection_6cls_plastic908_jpg_rf_3095f6349ced901d99c1db82c9407cd3.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_plastic908_jpg_rf_3095f6349ced901d99c1db82c9407cd3.jpg"
+    },
+    {
+      "filename": "0460_val_openimages_ccby_997b52db61ef7740.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_997b52db61ef7740.jpg"
+    },
+    {
+      "filename": "0461_val_plastopol_328991.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_328991.jpg"
+    },
+    {
+      "filename": "0462_val_plitterstreet_Rangsit_2021_GX044614_0.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX044614_0.jpg"
+    },
+    {
+      "filename": "0463_val_taco_kaggle_batch_6_000075.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_6_000075.jpg"
+    },
+    {
+      "filename": "0464_val_uavvaste_hf_batch_03_img_1280.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_03_img_1280.jpg"
+    },
+    {
+      "filename": "0465_val_garbage_detection_6cls_biodegradable1426_jpg_rf_51df8f2c81c481f2d481194fece27e85.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable1426_jpg_rf_51df8f2c81c481f2d481194fece27e85.jpg"
+    },
+    {
+      "filename": "0466_val_openimages_ccby_7e42b3edfffa61f9.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_7e42b3edfffa61f9.jpg"
+    },
+    {
+      "filename": "0467_val_plastopol_300488.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_300488.jpg"
+    },
+    {
+      "filename": "0468_val_plitterstreet_ATT101_IMG_25630229_114255.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_ATT101_IMG_25630229_114255.jpg"
+    },
+    {
+      "filename": "0469_val_taco_kaggle_batch_15_000045.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_15_000045.jpg"
+    },
+    {
+      "filename": "0470_val_uavvaste_hf_batch_04_img_4340.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_04_img_4340.jpg"
+    },
+    {
+      "filename": "0471_val_garbage_detection_6cls_biodegradable411_jpg_rf_9f0341f1d675e42a172431313d80d96f.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable411_jpg_rf_9f0341f1d675e42a172431313d80d96f.jpg"
+    },
+    {
+      "filename": "0472_val_openimages_ccby_7dc5b57933fe5f80.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_7dc5b57933fe5f80.jpg"
+    },
+    {
+      "filename": "0473_val_plastopol_328583.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_328583.jpg"
+    },
+    {
+      "filename": "0474_val_plitterstreet_Taladthai_2021_GX064430_030.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Taladthai_2021_GX064430_030.jpg"
+    },
+    {
+      "filename": "0475_val_taco_kaggle_batch_11_000090.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_11_000090.jpg"
+    },
+    {
+      "filename": "0476_val_uavvaste_hf_batch_03_img_3120.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_03_img_3120.jpg"
+    },
+    {
+      "filename": "0477_val_garbage_detection_6cls_biodegradable2147_jpeg_rf_b76c56da0e5882d38626504c97ecb329.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable2147_jpeg_rf_b76c56da0e5882d38626504c97ecb329.jpg"
+    },
+    {
+      "filename": "0478_val_openimages_ccby_f92c9d2b8295750a.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_f92c9d2b8295750a.jpg"
+    },
+    {
+      "filename": "0479_val_plastopol_300494.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_300494.jpg"
+    },
+    {
+      "filename": "0480_val_plitterstreet_Rangsit_2021_GX234613_30.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX234613_30.jpg"
+    },
+    {
+      "filename": "0481_val_taco_kaggle_batch_1_000014.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_1_000014.jpg"
+    },
+    {
+      "filename": "0482_val_uavvaste_hf_BATCH_d07_img_5210.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_BATCH_d07_img_5210.jpg"
+    },
+    {
+      "filename": "0483_val_garbage_detection_6cls_metal386_jpg_rf_c77becc60fbb7b522b57f5ab00d48eda.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_metal386_jpg_rf_c77becc60fbb7b522b57f5ab00d48eda.jpg"
+    },
+    {
+      "filename": "0484_val_openimages_ccby_e018780584750163.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_e018780584750163.jpg"
+    },
+    {
+      "filename": "0485_val_plastopol_324802.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_324802.jpg"
+    },
+    {
+      "filename": "0486_val_plitterstreet_Rangsit_2021_GX024613_11.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX024613_11.jpg"
+    },
+    {
+      "filename": "0487_val_taco_kaggle_batch_12_000099.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_12_000099.jpg"
+    },
+    {
+      "filename": "0488_val_uavvaste_hf_batch_05_img_4180.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_05_img_4180.jpg"
+    },
+    {
+      "filename": "0489_val_garbage_detection_6cls_plastic1075_jpg_rf_74e36204020833615f0af1e3087cfae3.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_plastic1075_jpg_rf_74e36204020833615f0af1e3087cfae3.jpg"
+    },
+    {
+      "filename": "0490_val_openimages_ccby_585cfb9b59131505.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_585cfb9b59131505.jpg"
+    },
+    {
+      "filename": "0491_val_plastopol_338187.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_338187.jpg"
+    },
+    {
+      "filename": "0492_val_plitterstreet_Chiangrai_2021_GH050123_249.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Chiangrai_2021_GH050123_249.jpg"
+    },
+    {
+      "filename": "0493_val_taco_kaggle_batch_1_000030.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_1_000030.jpg"
+    },
+    {
+      "filename": "0494_val_uavvaste_hf_batch_03_img_3380.jpg",
+      "source": "uavvaste_hf",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/uavvaste_hf_batch_03_img_3380.jpg"
+    },
+    {
+      "filename": "0495_val_garbage_detection_6cls_glass1081_jpg_rf_ba2cadbefcbef18e7b21a34b135f3970.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_glass1081_jpg_rf_ba2cadbefcbef18e7b21a34b135f3970.jpg"
+    },
+    {
+      "filename": "0496_val_openimages_ccby_854307626bd17baa.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_854307626bd17baa.jpg"
+    },
+    {
+      "filename": "0497_val_plastopol_135667.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_135667.jpg"
+    },
+    {
+      "filename": "0498_val_plitterstreet_Rangsit_2021_GX234613_13.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX234613_13.jpg"
+    },
+    {
+      "filename": "0499_val_taco_kaggle_batch_1_000073.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_1_000073.jpg"
+    },
+    {
+      "filename": "0500_val_garbage_detection_6cls_paper1584_jpeg_rf_c337933bac487efaaf59ada1173ac22d.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_paper1584_jpeg_rf_c337933bac487efaaf59ada1173ac22d.jpg"
+    },
+    {
+      "filename": "0501_val_openimages_ccby_d8af5e9c82380fe5.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_d8af5e9c82380fe5.jpg"
+    },
+    {
+      "filename": "0502_val_plastopol_262113.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_262113.jpg"
+    },
+    {
+      "filename": "0503_val_plitterstreet_Chiangrai_2021_GH010114_491.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Chiangrai_2021_GH010114_491.jpg"
+    },
+    {
+      "filename": "0504_val_taco_kaggle_batch_15_000062.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_15_000062.jpg"
+    },
+    {
+      "filename": "0505_val_garbage_detection_6cls_biodegradable2168_jpeg_rf_5b7940f4122464a43546b21ff0810e69.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable2168_jpeg_rf_5b7940f4122464a43546b21ff0810e69.jpg"
+    },
+    {
+      "filename": "0506_val_openimages_ccby_ba18071eaadacb82.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_ba18071eaadacb82.jpg"
+    },
+    {
+      "filename": "0507_val_plastopol_297094.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_297094.jpg"
+    },
+    {
+      "filename": "0508_val_plitterstreet_ATT48_IMG_20200226_142731.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_ATT48_IMG_20200226_142731.jpg"
+    },
+    {
+      "filename": "0509_val_taco_kaggle_batch_5_000056.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_5_000056.jpg"
+    },
+    {
+      "filename": "0510_val_garbage_detection_6cls_glass2388_jpg_rf_00b69acffd7376e6fdd70d34c8c638fe.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_glass2388_jpg_rf_00b69acffd7376e6fdd70d34c8c638fe.jpg"
+    },
+    {
+      "filename": "0511_val_openimages_ccby_0bc7015328a7f447.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_0bc7015328a7f447.jpg"
+    },
+    {
+      "filename": "0512_val_plastopol_296433.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_296433.jpg"
+    },
+    {
+      "filename": "0513_val_plitterstreet_Rangsit_2021_GX024613_56.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX024613_56.jpg"
+    },
+    {
+      "filename": "0514_val_taco_kaggle_batch_7_000029.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_7_000029.jpg"
+    },
+    {
+      "filename": "0515_val_garbage_detection_6cls_biodegradable1758_jpg_rf_d048c317a4e07626a541aa6163472274.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable1758_jpg_rf_d048c317a4e07626a541aa6163472274.jpg"
+    },
+    {
+      "filename": "0516_val_openimages_ccby_c020aa3c539efe6f.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_c020aa3c539efe6f.jpg"
+    },
+    {
+      "filename": "0517_val_plastopol_296822.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_296822.jpg"
+    },
+    {
+      "filename": "0518_val_plitterstreet_Rangsit_2021_GX044614_42.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX044614_42.jpg"
+    },
+    {
+      "filename": "0519_val_taco_kaggle_batch_13_000039.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_13_000039.jpg"
+    },
+    {
+      "filename": "0520_val_garbage_detection_6cls_glass872_jpg_rf_5ab75a0d2224cafdca644b0ef9b32d59.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_glass872_jpg_rf_5ab75a0d2224cafdca644b0ef9b32d59.jpg"
+    },
+    {
+      "filename": "0521_val_openimages_ccby_9ec7c34a47c72991.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_9ec7c34a47c72991.jpg"
+    },
+    {
+      "filename": "0522_val_plastopol_178559.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_178559.jpg"
+    },
+    {
+      "filename": "0523_val_plitterstreet_ATT181_3F7EA247-847B-4C10-BBDA-014C68E848A6.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_ATT181_3F7EA247-847B-4C10-BBDA-014C68E848A6.jpg"
+    },
+    {
+      "filename": "0524_val_taco_kaggle_batch_5_000107.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_5_000107.jpg"
+    },
+    {
+      "filename": "0525_val_garbage_detection_6cls_biodegradable1444_jpg_rf_71ab6437778a97f771e477a09be57741.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable1444_jpg_rf_71ab6437778a97f771e477a09be57741.jpg"
+    },
+    {
+      "filename": "0526_val_openimages_ccby_baf01fa08ccc4f89.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_baf01fa08ccc4f89.jpg"
+    },
+    {
+      "filename": "0527_val_plastopol_425922.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_425922.jpg"
+    },
+    {
+      "filename": "0528_val_plitterstreet_Mawanella_2022_GX010144_43.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Mawanella_2022_GX010144_43.jpg"
+    },
+    {
+      "filename": "0529_val_taco_kaggle_batch_11_000094.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_11_000094.jpg"
+    },
+    {
+      "filename": "0530_val_garbage_detection_6cls_biodegradable278_jpg_rf_e53bcdd514d6383702b5cae27ab5481a.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable278_jpg_rf_e53bcdd514d6383702b5cae27ab5481a.jpg"
+    },
+    {
+      "filename": "0531_val_openimages_ccby_7f23a7e7d59a3beb.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_7f23a7e7d59a3beb.jpg"
+    },
+    {
+      "filename": "0532_val_plastopol_281807.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_281807.jpg"
+    },
+    {
+      "filename": "0533_val_plitterstreet_Mawanella_2022_GX010144_350.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Mawanella_2022_GX010144_350.jpg"
+    },
+    {
+      "filename": "0534_val_taco_kaggle_batch_5_000043.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_5_000043.jpg"
+    },
+    {
+      "filename": "0535_val_garbage_detection_6cls_biodegradable1986_jpeg_rf_1c5ed49d82c8204968ade8de5f86b4e2.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable1986_jpeg_rf_1c5ed49d82c8204968ade8de5f86b4e2.jpg"
+    },
+    {
+      "filename": "0536_val_openimages_ccby_6333d8db811dd128.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_6333d8db811dd128.jpg"
+    },
+    {
+      "filename": "0537_val_plastopol_222698.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_222698.jpg"
+    },
+    {
+      "filename": "0538_val_plitterstreet_Chiangrai_2021_GH010114_425.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Chiangrai_2021_GH010114_425.jpg"
+    },
+    {
+      "filename": "0539_val_taco_kaggle_batch_6_000095.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_6_000095.jpg"
+    },
+    {
+      "filename": "0540_val_garbage_detection_6cls_biodegradable469_jpg_rf_6da33c0c03107dfc41596574d6f2bd4d.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable469_jpg_rf_6da33c0c03107dfc41596574d6f2bd4d.jpg"
+    },
+    {
+      "filename": "0541_val_openimages_ccby_b3818b6704ca3270.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_b3818b6704ca3270.jpg"
+    },
+    {
+      "filename": "0542_val_plastopol_341028.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_341028.jpg"
+    },
+    {
+      "filename": "0543_val_plitterstreet_Chiangrai_2021_GH010114_57.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Chiangrai_2021_GH010114_57.jpg"
+    },
+    {
+      "filename": "0544_val_taco_kaggle_batch_8_000064.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_8_000064.jpg"
+    },
+    {
+      "filename": "0545_val_garbage_detection_6cls_biodegradable522_jpg_rf_ac1010e78c91286afa044c4aa3f21b60.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable522_jpg_rf_ac1010e78c91286afa044c4aa3f21b60.jpg"
+    },
+    {
+      "filename": "0546_val_openimages_ccby_0b424bab5710e452.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_0b424bab5710e452.jpg"
+    },
+    {
+      "filename": "0547_val_plastopol_329448.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_329448.jpg"
+    },
+    {
+      "filename": "0548_val_plitterstreet_Rangsit_2021_GX234613_51.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX234613_51.jpg"
+    },
+    {
+      "filename": "0549_val_taco_kaggle_batch_12_000080.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_12_000080.jpg"
+    },
+    {
+      "filename": "0550_val_garbage_detection_6cls_biodegradable1736_jpg_rf_a5947301d078b7eb787cb534eaba18fb.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable1736_jpg_rf_a5947301d078b7eb787cb534eaba18fb.jpg"
+    },
+    {
+      "filename": "0551_val_openimages_ccby_7db24634d94dfff1.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_7db24634d94dfff1.jpg"
+    },
+    {
+      "filename": "0552_val_plastopol_135491.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_135491.jpg"
+    },
+    {
+      "filename": "0553_val_plitterstreet_Mawanella_2022_GX010144_299.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Mawanella_2022_GX010144_299.jpg"
+    },
+    {
+      "filename": "0554_val_taco_kaggle_batch_11_000024.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_11_000024.jpg"
+    },
+    {
+      "filename": "0555_val_garbage_detection_6cls_biodegradable517_jpg_rf_76b01a36073de223a9838d6508aa03b6.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable517_jpg_rf_76b01a36073de223a9838d6508aa03b6.jpg"
+    },
+    {
+      "filename": "0556_val_openimages_ccby_853ea8dcdbcb7b72.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_853ea8dcdbcb7b72.jpg"
+    },
+    {
+      "filename": "0557_val_plastopol_427367.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_427367.jpg"
+    },
+    {
+      "filename": "0558_val_plitterstreet_Rangsit_2021_GX234613_29.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX234613_29.jpg"
+    },
+    {
+      "filename": "0559_val_taco_kaggle_batch_6_000094.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_6_000094.jpg"
+    },
+    {
+      "filename": "0560_val_garbage_detection_6cls_metal868_jpg_rf_9fd65d9652a7e38c41b7aa6c970a5c55.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_metal868_jpg_rf_9fd65d9652a7e38c41b7aa6c970a5c55.jpg"
+    },
+    {
+      "filename": "0561_val_openimages_ccby_2f187eb60ee88bdb.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_2f187eb60ee88bdb.jpg"
+    },
+    {
+      "filename": "0562_val_plastopol_296892.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_296892.jpg"
+    },
+    {
+      "filename": "0563_val_plitterstreet_Chiangrai_2021_GH010114_50.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Chiangrai_2021_GH010114_50.jpg"
+    },
+    {
+      "filename": "0564_val_taco_kaggle_batch_4_000062.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_4_000062.jpg"
+    },
+    {
+      "filename": "0565_val_garbage_detection_6cls_cardboard472_jpg_rf_ff3365b41ad2ef86a7417d0f89d72c3f.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_cardboard472_jpg_rf_ff3365b41ad2ef86a7417d0f89d72c3f.jpg"
+    },
+    {
+      "filename": "0566_val_openimages_ccby_17c6fef081fd593c.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_17c6fef081fd593c.jpg"
+    },
+    {
+      "filename": "0567_val_plastopol_245638.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_245638.jpg"
+    },
+    {
+      "filename": "0568_val_plitterstreet_Taladthai_2021_GX064430_040.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Taladthai_2021_GX064430_040.jpg"
+    },
+    {
+      "filename": "0569_val_taco_kaggle_batch_10_000003.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_10_000003.jpg"
+    },
+    {
+      "filename": "0570_val_garbage_detection_6cls_biodegradable290_jpg_rf_25f6b3e38d72f1589517c9cf34adc9a9.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable290_jpg_rf_25f6b3e38d72f1589517c9cf34adc9a9.jpg"
+    },
+    {
+      "filename": "0571_val_openimages_ccby_85f50cb36442275f.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_85f50cb36442275f.jpg"
+    },
+    {
+      "filename": "0572_val_plastopol_178681.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_178681.jpg"
+    },
+    {
+      "filename": "0573_val_plitterstreet_Chiangrai_2021_GH010110_95.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Chiangrai_2021_GH010110_95.jpg"
+    },
+    {
+      "filename": "0574_val_taco_kaggle_batch_5_000055.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_5_000055.jpg"
+    },
+    {
+      "filename": "0575_val_garbage_detection_6cls_biodegradable535_jpg_rf_9e7a4fa7a9a5165e28359cd163409635.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable535_jpg_rf_9e7a4fa7a9a5165e28359cd163409635.jpg"
+    },
+    {
+      "filename": "0576_val_openimages_ccby_af2351be94ad5c4b.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_af2351be94ad5c4b.jpg"
+    },
+    {
+      "filename": "0577_val_plastopol_276281.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_276281.jpg"
+    },
+    {
+      "filename": "0578_val_plitterstreet_Rangsit_2021_GX024613_68.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Rangsit_2021_GX024613_68.jpg"
+    },
+    {
+      "filename": "0579_val_taco_kaggle_batch_13_000076.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_13_000076.jpg"
+    },
+    {
+      "filename": "0580_val_garbage_detection_6cls_biodegradable1496_jpg_rf_5668ddeb78ed42622a9beafe732cba61.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable1496_jpg_rf_5668ddeb78ed42622a9beafe732cba61.jpg"
+    },
+    {
+      "filename": "0581_val_openimages_ccby_b8860516637800dc.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "low_light_ir",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_b8860516637800dc.jpg"
+    },
+    {
+      "filename": "0582_val_plastopol_308882.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_308882.jpg"
+    },
+    {
+      "filename": "0583_val_plitterstreet_Taladthai_2021_GX064430_034.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Taladthai_2021_GX064430_034.jpg"
+    },
+    {
+      "filename": "0584_val_taco_kaggle_batch_12_000004.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_12_000004.jpg"
+    },
+    {
+      "filename": "0585_val_garbage_detection_6cls_plastic709_jpg_rf_38eacd3744c1d28dd4cdf79fecceb5a0.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_plastic709_jpg_rf_38eacd3744c1d28dd4cdf79fecceb5a0.jpg"
+    },
+    {
+      "filename": "0586_val_openimages_ccby_618dbeb8fb32291f.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "combined_worst",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_618dbeb8fb32291f.jpg"
+    },
+    {
+      "filename": "0587_val_plastopol_339016.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_339016.jpg"
+    },
+    {
+      "filename": "0588_val_plitterstreet_ATT28_8.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_ATT28_8.jpg"
+    },
+    {
+      "filename": "0589_val_taco_kaggle_batch_12_000090.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_12_000090.jpg"
+    },
+    {
+      "filename": "0590_val_garbage_detection_6cls_biodegradable1451_jpg_rf_e12f9eb4f3a536f37d45687d39e2ccb8.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable1451_jpg_rf_e12f9eb4f3a536f37d45687d39e2ccb8.jpg"
+    },
+    {
+      "filename": "0591_val_openimages_ccby_ffcd92fa0a9e3071.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_ffcd92fa0a9e3071.jpg"
+    },
+    {
+      "filename": "0592_val_plastopol_265168.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_265168.jpg"
+    },
+    {
+      "filename": "0593_val_plitterstreet_Chiangrai_2021_GH010114_320.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Chiangrai_2021_GH010114_320.jpg"
+    },
+    {
+      "filename": "0594_val_taco_kaggle_batch_3_IMG_4941.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_3_IMG_4941.jpg"
+    },
+    {
+      "filename": "0595_val_garbage_detection_6cls_biodegradable360_jpg_rf_060dc366021014f9e9903a2dec0a6384.jpg",
+      "source": "garbage_detection_6cls",
+      "split": "val",
+      "profile": "compressed_480p",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/garbage_detection_6cls_biodegradable360_jpg_rf_060dc366021014f9e9903a2dec0a6384.jpg"
+    },
+    {
+      "filename": "0596_val_openimages_ccby_91311bc17a29755d.jpg",
+      "source": "openimages_ccby",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/openimages_ccby_91311bc17a29755d.jpg"
+    },
+    {
+      "filename": "0597_val_plastopol_297622.jpg",
+      "source": "plastopol",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plastopol_297622.jpg"
+    },
+    {
+      "filename": "0598_val_plitterstreet_Chiangrai_2021_GH010114_301.jpg",
+      "source": "plitterstreet",
+      "split": "val",
+      "profile": "clean",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/plitterstreet_Chiangrai_2021_GH010114_301.jpg"
+    },
+    {
+      "filename": "0599_val_taco_kaggle_batch_5_000094.jpg",
+      "source": "taco_kaggle",
+      "split": "val",
+      "profile": "motion_blur",
+      "original_path": "/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v6/images/val/taco_kaggle_batch_5_000094.jpg"
+    }
+  ]
+}

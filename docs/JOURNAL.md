@@ -43,3 +43,22 @@
   - **300-img 5-profile stress (`clean` → `combined_worst`):** `exp_008`: **`0.661 → 0.634`** (`compressed_480p=0.666`, `motion_blur=0.591`, `low_light_ir=0.588` / `litter=0.381`); `exp_007`: `0.636 → 0.581`; `exp_006`: `0.624 → 0.535`.
   - **Takeaway:** `RFDETRNano @ 384` dominates recall, small-object recall (`+6.8 pts` vs `exp_007 @ 960`), and blur/compression robustness; training without `edge_robust` pixel degradations left `low_light_ir` litter AP50 weaker (`0.381` vs `0.420/0.428`), and `conf=0.25` yields higher FPPI (`0.632`). Note teacher-family alignment on `v6` actor labels when comparing `person`/`vehicle` AP50 cross-family.
 - **Next Step:** Sweep `eval_conf` (`0.30..0.55`) on `exp_008`, train `exp_009_rfdetr_nano_v6_robust` with `edge_robust` pixel augmentations, test `exp_008` in live webcam pipeline (`--zoom-cascade`), and plan FP16/INT8 quantization for edge deployment.
+
+---
+
+## Overnight Sweep — `exp_008` Sweep/Replay, `exp_009` Robust, `exp_010` Small `512×512`, FP16 ONNX & `v6` Calibration
+
+- **Timestamp:** `2026-12-30T08:37+05:30`
+- **Stage / Run ID:** `overnight-sweep-exp009-exp010`
+- **Hypothesis / Objective:** Execute the full 4-step improvement loop overnight without pausing: (1) calibrate `exp_008` confidence threshold + replay recorded webcam session, (2) fine-tune `exp_009_rfdetr_nano_v6_robust` with `edge_robust` pixel degradations to close the `low_light_ir` litter gap, (3) train `exp_010_rfdetr_small_v6_512` at `512×512` with `edge_robust` to surpass `exp_007 @ 960` on human-annotated `Litter AP50`, and (4) slim/quantize top ONNX models to FP16 + rebuild permissive `v6` INT8 calibration set.
+- **Actions Taken:**
+  - Created `scripts/sweep_eval_thresholds.py` (+3 tests), `scripts/optimize_onnx_edge.py` (+2 tests), added `EDGE_ROBUST_RFDETR_AUG_CONFIG` to `scripts/detectors/rfdetr_adapter.py` (+1 test, verified building all 10 Albumentations transforms inside `rfdetr`).
+  - Replayed `experiments/live_recordings/session_20261228_145111/recording.mp4` with `exp_008` at `--conf 0.40 --litter-conf 0.40 --actor-classes person --zoom-cascade`: PT (`600` frames MPS) and ONNX (`200` frames CPU) both exited cleanly with `0` false alerts.
+  - Trained `exp_009_rfdetr_nano_v6_robust` (`384×384`, fine-tuned from `exp_008`, `5` ep, `3h 44m`), cleaned intermediate `.ckpt`/EMA files, exported FP32 + slimmed FP16 ONNX, verified parity, DVC-pushed, ran full `v6 test`, 300-img 5-profile stress, and threshold sweep.
+  - Trained `exp_010_rfdetr_small_v6_512` (`512×512`, `batch_size=4, grad_accum_steps=4`, `5` ep, `5h 57m`, zero OOM), cleaned intermediate `.ckpt`/EMA files, exported FP32 + slimmed FP16 ONNX, verified parity, DVC-pushed, ran full `v6 test`, 300-img 5-profile stress, and threshold sweep.
+  - Built permissive `exports/int8_calib_v6_600` (`600` images: `480` clean + `120` degraded across all 7 `v6` sources) and updated `exports/compile_jetson_trt.sh` with `INPUT_NAME`/`MODEL_TAG`/`CALIB_DIR`.
+- **Metrics / Findings:**
+  - **`exp_008` threshold sweep (`1,628` imgs):** best Litter F1 `0.572 @ 0.35` (`FPPI=0.261`), low-FPPI `0.40` (`F1=0.550, FPPI=0.192`).
+  - **`exp_009_rfdetr_nano_v6_robust` (`384`):** Best Ep 2 EMA `v6 val mAP50=0.6889 / 50:95=0.4800 / 75=0.4945`. Full `v6 test @ 0.25`: `mAP50=0.682`, `Litter AP50=0.544`, `SmallR=0.537`, `FPPI=0.467` (`-26%` vs `exp_008`). Optimal `conf=0.35`: `Litter P=0.665 / R=0.508 / F1=0.576 / FPPI=0.245`. Stress `low_light_ir` litter jumped **`0.381 → 0.423` (`+4.2 pts`)**; `combined_worst=0.651`. ONNX FP32 parity `P=1.000, R=0.963, IoU=0.993`; FP16 `51.67 MB` (`2.12×`), parity `P=0.987, R=0.987, IoU=0.988`.
+  - **`exp_010_rfdetr_small_v6_512` (`512`, NEW FLAGSHIP):** Best Ep 5 EMA `v6 val mAP50=0.7215 / 50:95=0.5130 / 75=0.5319 / F1=0.7101`. Full `v6 test @ 0.25`: **`mAP50=0.719`**, `person=0.656`, `vehicle=0.901`, **`Litter AP50=0.599`** (beats `exp_007 @ 960`'s `0.585`), **`SmallR=0.611`** (`+15.9 pts` vs `exp_007`), `FPPI=0.295`. Optimal **`conf=0.35`**: **`Litter P=0.674 / R=0.557 / F1=0.610 / SmallR=0.504 / FPPI=0.172`**. Stress (`clean → combined_worst`): **`0.721 → 0.682`** (`motion_blur=0.666`, `low_light_ir=0.662` / litter `0.473`). ONNX FP32 parity `P=0.978, R=0.978, IoU=0.988`; FP16 **`54.85 MB`** (`2.12×`), parity **`P=0.989, R=1.000, IoU=0.987`**.
+- **Next Step:** Run live webcam test with `exp_010_rfdetr_small_v6_512` (`--conf 0.35 --litter-conf 0.35 --zoom-cascade --actor-classes person`) and compile `exp_010_rfdetr_small_v6_512_fp16.onnx` with TensorRT on Jetson Orin Nano.
