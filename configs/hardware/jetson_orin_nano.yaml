@@ -1,0 +1,12 @@
+id: jetson_orin_nano
+display_name: NVIDIA Jetson Orin Nano Super (8GB)
+runtime: tensorrt
+supported_architectures:
+  - rfdetr
+  - detr
+  - cnn_100pct
+default_imgsz: 512
+calibration_dir: exports/int8_calib_v6_600
+compile_script: exports/compile_jetson_trt.sh
+stage3_vlm: "Qwen2.5-VL-3B (local CUDA FP16/INT4) or Cloud VLM API"
+notes: Native TensorRT FP16/INT8 support for both transformer/DETR and CNN detectors.

@@ -389,7 +389,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--report-out",
         type=Path,
-        default=Path("/Volumes/T7/hobbies/litter-edge-ml/docs/dataset_v6_report.md"),
+        default=Path("/Volumes/T7/hobbies/litter-edge-ml/docs/benchmarks/dataset_v6_report.md"),
     )
     parser.add_argument("--plitter-max", type=int, default=5000)
     parser.add_argument("--cap-garbage6", type=int, default=1000)

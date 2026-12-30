@@ -1,0 +1,166 @@
+# Declarative Multi-Model & Multi-Hardware Registry for litter-edge-ml
+# Use create_detector_from_profile("<profile_name>") in scripts/detectors/registry.py.
+version: 1
+default_profile: rfdetr_small_512
+
+profiles:
+  rfdetr_small_512:
+    status: active
+    role: flagship
+    run_id: exp_010_rfdetr_small_v6_512
+    backend: rfdetr
+    architecture: rfdetr
+    license: Apache-2.0
+    dataset: v6
+    imgsz: 512
+    conf: 0.35
+    litter_conf: 0.35
+    targets:
+      - jetson_orin_nano
+      - mac_mps_dev
+    weights: experiments/exp_010_rfdetr_small_v6_512/weights/best.pth
+    weights_dvc: experiments/exp_010_rfdetr_small_v6_512/weights/best.pth.dvc
+    onnx_fp32: experiments/exp_010_rfdetr_small_v6_512/weights/exp_010_rfdetr_small_v6_512.onnx
+    onnx_fp16: experiments/exp_010_rfdetr_small_v6_512/weights/exp_010_rfdetr_small_v6_512_fp16.onnx
+    reports_dir: experiments/exp_010_rfdetr_small_v6_512/reports
+    metrics_v6_test:
+      map50_all: 0.719
+      person_ap50: 0.656
+      vehicle_ap50: 0.901
+      litter_ap50: 0.599
+      litter_f1_opt: 0.610
+      small_litter_r: 0.611
+      stress_clean_to_worst: "0.721 -> 0.682"
+      fppi_opt: 0.172
+
+  rfdetr_nano_384_robust:
+    status: active
+    role: compact
+    run_id: exp_009_rfdetr_nano_v6_robust
+    backend: rfdetr
+    architecture: rfdetr
+    license: Apache-2.0
+    dataset: v6
+    imgsz: 384
+    conf: 0.35
+    litter_conf: 0.35
+    targets:
+      - jetson_orin_nano
+      - mac_mps_dev
+    weights: experiments/exp_009_rfdetr_nano_v6_robust/weights/best.pth
+    weights_dvc: experiments/exp_009_rfdetr_nano_v6_robust/weights/best.pth.dvc
+    onnx_fp32: experiments/exp_009_rfdetr_nano_v6_robust/weights/exp_009_rfdetr_nano_v6_robust.onnx
+    onnx_fp16: experiments/exp_009_rfdetr_nano_v6_robust/weights/exp_009_rfdetr_nano_v6_robust_fp16.onnx
+    reports_dir: experiments/exp_009_rfdetr_nano_v6_robust/reports
+    metrics_v6_test:
+      map50_all: 0.682
+      person_ap50: 0.613
+      vehicle_ap50: 0.889
+      litter_ap50: 0.544
+      litter_f1_opt: 0.576
+      small_litter_r: 0.537
+      stress_clean_to_worst: "0.672 -> 0.651"
+      fppi_opt: 0.245
+
+  rfdetr_nano_384_base:
+    status: archived
+    role: baseline_rfdetr
+    run_id: exp_008_rfdetr_nano_v6
+    backend: rfdetr
+    architecture: rfdetr
+    license: Apache-2.0
+    dataset: v6
+    imgsz: 384
+    conf: 0.40
+    litter_conf: 0.40
+    targets:
+      - jetson_orin_nano
+      - mac_mps_dev
+    weights: experiments/exp_008_rfdetr_nano_v6/weights/best.pth
+    weights_dvc: experiments/exp_008_rfdetr_nano_v6/weights/best.pth.dvc
+    onnx_fp32: experiments/exp_008_rfdetr_nano_v6/weights/exp_008_rfdetr_nano_v6.onnx
+    reports_dir: experiments/exp_008_rfdetr_nano_v6/reports
+    metrics_v6_test:
+      map50_all: 0.684
+      person_ap50: 0.629
+      vehicle_ap50: 0.882
+      litter_ap50: 0.540
+      litter_f1_opt: 0.572
+      small_litter_r: 0.520
+      stress_clean_to_worst: "0.661 -> 0.634"
+      fppi_opt: 0.192
+
+  yolox_s_hailo_v6:
+    status: planned
+    role: hailo_cnn_candidate
+    run_id: exp_011_yolox_s_v6_640
+    backend: onnx
+    architecture: cnn_100pct
+    license: Apache-2.0
+    dataset: v6
+    imgsz: 640
+    conf: 0.30
+    litter_conf: 0.30
+    targets:
+      - rpi5_hailo10h
+      - jetson_orin_nano
+      - mac_mps_dev
+    notes: Phase 1 permissive 100% CNN candidate for Hailo-8/8L/10H INT8 .hef compilation.
+
+  yolo26s_v5_960:
+    status: archived
+    role: legacy_cnn_reference
+    run_id: exp_007_yolo26s_v5_960
+    backend: ultralytics
+    architecture: cnn_100pct
+    license: see_upstream
+    dataset: v5_eval_on_v6
+    imgsz: 960
+    conf: 0.25
+    litter_conf: 0.25
+    targets:
+      - rpi5_hailo10h
+      - jetson_orin_nano
+      - mac_mps_dev
+    weights: experiments/exp_007_yolo26s_v5_960/weights/best.pt
+    weights_dvc: experiments/exp_007_yolo26s_v5_960/weights/best.pt.dvc
+    onnx_fp32: experiments/exp_007_yolo26s_v5_960/weights/exp_007_yolo26s_v5_960.onnx
+    reports_dir: experiments/exp_007_yolo26s_v5_960/reports
+    metrics_v6_test:
+      map50_all: 0.639
+      person_ap50: 0.486
+      vehicle_ap50: 0.846
+      litter_ap50: 0.585
+      litter_f1_opt: 0.566
+      small_litter_r: 0.452
+      stress_clean_to_worst: "0.636 -> 0.581"
+      fppi_opt: 0.172
+
+  yolo26n_v4_960:
+    status: archived
+    role: legacy_cnn_compact
+    run_id: exp_006_yolo26n_v4_960
+    backend: ultralytics
+    architecture: cnn_100pct
+    license: see_upstream
+    dataset: v4_eval_on_v6
+    imgsz: 960
+    conf: 0.25
+    litter_conf: 0.25
+    targets:
+      - rpi5_hailo10h
+      - jetson_orin_nano
+      - mac_mps_dev
+    weights: experiments/exp_006_yolo26n_v4_960/weights/best.pt
+    weights_dvc: experiments/exp_006_yolo26n_v4_960/weights/best.pt.dvc
+    onnx_fp32: experiments/exp_006_yolo26n_v4_960/weights/exp_006_yolo26n_v4_960.onnx
+    reports_dir: experiments/exp_006_yolo26n_v4_960/reports
+    metrics_v6_test:
+      map50_all: 0.613
+      person_ap50: 0.480
+      vehicle_ap50: 0.806
+      litter_ap50: 0.554
+      litter_f1_opt: 0.541
+      small_litter_r: 0.372
+      stress_clean_to_worst: "0.624 -> 0.535"
+      fppi_opt: 0.230

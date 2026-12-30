@@ -23,6 +23,9 @@ from scripts.detectors import (
     TrainConfig,
     create_detector,
     list_backends,
+    list_model_profiles,
+    load_model_profile,
+    load_model_registry,
     register_detector,
     resolve_backend,
 )
@@ -82,6 +85,26 @@ class TestRegistryAndResolution:
 
         with pytest.raises(ValueError, match="Unknown detector backend"):
             resolve_backend("model.pt", "nonexistent_backend")
+
+    def test_yaml_model_registry_profiles_and_filtering(self) -> None:
+        reg = load_model_registry()
+        assert "profiles" in reg
+        all_profiles = list_model_profiles()
+        assert "rfdetr_small_512" in all_profiles
+        assert "yolox_s_hailo_v6" in all_profiles
+
+        active_jetson = list_model_profiles(target="jetson_orin_nano", status="active")
+        assert active_jetson == ["rfdetr_nano_384_robust", "rfdetr_small_512"]
+
+        hailo_planned = list_model_profiles(target="rpi5_hailo10h", status="planned")
+        assert hailo_planned == ["yolox_s_hailo_v6"]
+
+        flagship = load_model_profile("rfdetr_small_512")
+        assert flagship["license"] == "Apache-2.0"
+        assert flagship["imgsz"] == 512
+
+        with pytest.raises(KeyError, match="Unknown model profile"):
+            load_model_profile("does_not_exist")
 
 
 class TestDropInCustomDetectorAcrossPipeline:

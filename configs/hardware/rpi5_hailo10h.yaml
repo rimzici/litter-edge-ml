@@ -1,0 +1,10 @@
+id: rpi5_hailo10h
+display_name: Raspberry Pi 5 (8GB) + Hailo AI HAT+ (Hailo-8L / Hailo-10H)
+runtime: hailo_hef
+supported_architectures:
+  - cnn_100pct
+default_imgsz: 640
+calibration_dir: exports/int8_calib_v6_600
+compile_script: exports/compile_hailo_hef.sh
+stage3_vlm: "Hailo VLM API (Qwen2-VL-2B @ 336x336, 2-crop) or Cloud VLM API"
+notes: Requires 100% CNN architecture (e.g., YOLOX) and x86 Linux DFC compilation; expand calibration set to 1,024+ images for final INT8 .hef.

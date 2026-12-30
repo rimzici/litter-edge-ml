@@ -42,6 +42,12 @@
 - Cover all preprocessing, deduplication, splitting, and comparison utilities with `pytest` unit tests in `tests/` (positive, negative, and edge cases).
 - Run `pytest -v tests/` and confirm all tests pass before executing scripts on real datasets.
 
+## Multi-Hardware Scaling & Anti-Bloat Protocol
+- **Model & Hardware Registry:** Register every promoted or candidate model in `configs/models.yaml` (with `license`, `targets`, `status`, and DVC pointers) and every deployment target in `configs/hardware/<target>.yaml`. Instantiate models via `create_detector_from_profile("<name>")` when switching across hardware tracks.
+- **No Flat Report Bloat in `docs/`:** Store per-run stress/sweep markdown reports inside `experiments/<run_id>/reports/`. Keep only consolidated cross-model comparisons in `docs/benchmarks/` and superseded legacy reports in `docs/archive/`.
+- **Journal Rotation:** Keep `docs/JOURNAL.md` at `<= 300` lines covering the active milestone only; rotate older milestones into `docs/journal/<YYYY-MM>_<milestone>.md` and index them in `docs/journal/README.md`.
+- **Disk & Artifact Hygiene:** Delete intermediate `.ckpt` files right after SHA256-verifying `weights/best.*`, keep only the active dataset version (`v6`) on disk + DVC, and run `python3 scripts/repo_hygiene.py --check` before pushing.
+
 ## Documentation Protocol
 - Keep `docs/PLAN.md` updated with architecture decisions and roadmap changes.
 - Append a structured entry to `docs/JOURNAL.md` at every crucial stage with:

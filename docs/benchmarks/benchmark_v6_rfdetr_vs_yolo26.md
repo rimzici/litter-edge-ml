@@ -29,7 +29,7 @@ Evaluated on the strictly held-out, 100%-real **Dataset `v6 test`** split (`1,62
 
 ### Optimal Operating Points (Single-Pass Threshold Sweep on `1,628` `v6 test` Images)
 
-Full sweep tables: [threshold_sweep_v6_exp010.md](threshold_sweep_v6_exp010.md), [threshold_sweep_v6_exp009.md](threshold_sweep_v6_exp009.md), [threshold_sweep_v6_exp008.md](threshold_sweep_v6_exp008.md).
+Full sweep tables: [exp_010](../../experiments/exp_010_rfdetr_small_v6_512/reports/threshold_sweep_v6.md), [exp_009](../../experiments/exp_009_rfdetr_nano_v6_robust/reports/threshold_sweep_v6.md), [exp_008](../../experiments/exp_008_rfdetr_nano_v6/reports/threshold_sweep_v6.md).
 
 | Model | Best Litter F1 `conf` | `Litter` P / R / F1 | Small Litter R | Hard-Neg FPPI | Low-FPPI (`<=0.25`) `conf` |
 | --- | ---: | :---: | ---: | ---: | ---: |
@@ -41,7 +41,7 @@ Full sweep tables: [threshold_sweep_v6_exp010.md](threshold_sweep_v6_exp010.md),
 
 ## 3. 300-Image Source-Stratified 5-Profile Quality Stress (`seed=42`, `eval_conf=0.25`)
 
-Full scorecards: [exp_010](quality_stress_v6_exp010_rfdetr_small_512.md), [exp_009](quality_stress_v6_exp009_rfdetr_robust.md), [exp_008](quality_stress_v6_exp008_rfdetr.md), [exp_007](quality_stress_v6_exp007.md), [exp_006](quality_stress_v6_exp006.md).
+Full scorecards: [exp_010](../../experiments/exp_010_rfdetr_small_v6_512/reports/quality_stress_v6.md), [exp_009](../../experiments/exp_009_rfdetr_nano_v6_robust/reports/quality_stress_v6.md), [exp_008](../../experiments/exp_008_rfdetr_nano_v6/reports/quality_stress_v6.md), [exp_007](../../experiments/exp_007_yolo26s_v5_960/reports/quality_stress_v6.md), [exp_006](../../experiments/exp_006_yolo26n_v4_960/reports/quality_stress_v6.md).
 
 ### Overall `mAP50` Across Degradation Profiles
 

@@ -29,7 +29,7 @@ flowchart LR
 
 ### 1. Permissive Dataset `v6 test` (`1,628` Real Images, `eval_conf=0.25`)
 
-Full 5-way comparison: [benchmark_v6_rfdetr_vs_yolo26.md](docs/benchmark_v6_rfdetr_vs_yolo26.md) · Stress scorecards: [exp_010](docs/quality_stress_v6_exp010_rfdetr_small_512.md), [exp_009](docs/quality_stress_v6_exp009_rfdetr_robust.md), [exp_008](docs/quality_stress_v6_exp008_rfdetr.md), [exp_007](docs/quality_stress_v6_exp007.md), [exp_006](docs/quality_stress_v6_exp006.md) · Sweeps: [exp_010](docs/threshold_sweep_v6_exp010.md), [exp_009](docs/threshold_sweep_v6_exp009.md), [exp_008](docs/threshold_sweep_v6_exp008.md).
+Full 5-way comparison: [benchmarks/benchmark_v6_rfdetr_vs_yolo26.md](docs/benchmarks/benchmark_v6_rfdetr_vs_yolo26.md) · Model/Hardware matrix: [MODEL_REGISTRY.md](docs/MODEL_REGISTRY.md) · Stress scorecards: [exp_010](experiments/exp_010_rfdetr_small_v6_512/reports/quality_stress_v6.md), [exp_009](experiments/exp_009_rfdetr_nano_v6_robust/reports/quality_stress_v6.md), [exp_008](experiments/exp_008_rfdetr_nano_v6/reports/quality_stress_v6.md), [exp_007](experiments/exp_007_yolo26s_v5_960/reports/quality_stress_v6.md), [exp_006](experiments/exp_006_yolo26n_v4_960/reports/quality_stress_v6.md) · Sweeps: [exp_010](experiments/exp_010_rfdetr_small_v6_512/reports/threshold_sweep_v6.md), [exp_009](experiments/exp_009_rfdetr_nano_v6_robust/reports/threshold_sweep_v6.md), [exp_008](experiments/exp_008_rfdetr_nano_v6/reports/threshold_sweep_v6.md).
 
 | Model | Backend / `imgsz` | `mAP50` (all) | `person` AP50 | `vehicle` AP50 | `litter` AP50 | `litter` F1 @ opt `conf` | Small Litter R | Stress (`clean` → `worst`) | ONNX FP32 → FP16 |
 | --- | --- | ---: | ---: | ---: | ---: | :---: | ---: | :---: | --- |
@@ -49,7 +49,7 @@ Full 5-way comparison: [benchmark_v6_rfdetr_vs_yolo26.md](docs/benchmark_v6_rfde
 | `exp_006_yolo26n_v4_960` | `960` | 0.541 / 0.296 | 0.403 | 0.622 | **0.599 / 0.319** | 0.573 → **0.484** | `2.1 ms` |
 | `exp_007a_yolo26s_v5_640` | `640` | 0.506 / 0.275 | 0.365 | 0.590 | 0.563 / 0.300 | 0.524 → 0.443 | **`1.2 ms`** |
 
-- Detailed reports: [benchmark_v6_rfdetr_vs_yolo26.md](docs/benchmark_v6_rfdetr_vs_yolo26.md), [dataset_v6_report.md](docs/dataset_v6_report.md), [quality_stress_v6_exp008_rfdetr.md](docs/quality_stress_v6_exp008_rfdetr.md), [quality_stress_v6_exp007.md](docs/quality_stress_v6_exp007.md), [quality_stress_v6_exp006.md](docs/quality_stress_v6_exp006.md), [inference_benchmark_v2.md](docs/inference_benchmark_v2.md).
+- Detailed reports: [benchmark_v6_rfdetr_vs_yolo26.md](docs/benchmarks/benchmark_v6_rfdetr_vs_yolo26.md), [dataset_v6_report.md](docs/benchmarks/dataset_v6_report.md), [MODEL_REGISTRY.md](docs/MODEL_REGISTRY.md), [legacy archive](docs/archive/).
 
 ---
 
@@ -110,7 +110,7 @@ pip install torch torchvision "rfdetr[train]" ultralytics "albumentations==2.0.8
 # 6. Verify Apple Silicon MPS acceleration
 python3 -c "import torch; print('MPS available:', torch.backends.mps.is_available())"
 
-# 7. Run the full unit test suite (expects 283 passed)
+# 7. Run the full unit test suite (expects 288 passed)
 pytest -q tests/
 ```
 
@@ -260,10 +260,12 @@ litter-edge-ml/
 ├── activate.sh                    # Activates .venv and pins all ML caches to /Volumes/T7/hobbies/.ml_cache
 ├── AGENTS.md / CLAUDE.md          # Agent rules, hardware guidance, and licensing guidelines
 ├── README.md                      # This guide
-├── configs/                       # dataset_v6.yaml
-├── docs/                          # PLAN.md, JOURNAL.md, dataset_v6_report.md, quality stress & benchmark reports
+├── configs/                       # dataset_v6.yaml, models.yaml, hardware/*.yaml
+├── plans/                         # Active architecture plan (v2.1) & reviews/
+├── docs/                          # PLAN.md, JOURNAL.md, MODEL_REGISTRY.md, benchmarks/, archive/, journal/
 ├── scripts/                       # Modular, typed data/training/eval/live/export scripts
-│   ├── detectors/                 # BaseDetector plugin registry (rfdetr, onnx, ultralytics)
+│   ├── detectors/                 # BaseDetector plugin registry + YAML profile loader
+│   ├── repo_hygiene.py            # Automated anti-bloat, docs, and registry checker
 │   ├── download_openimages_pv.py  # Permissive Open Images V7 person/vehicle/BG downloader
 │   ├── build_dataset_v6.py        # Leakage-proof Dataset v6 builder (RFDETRBase teacher)
 │   ├── export_dataset_coco.py     # Zero-copy YOLO -> COCO/Roboflow symlink exporter
@@ -278,7 +280,7 @@ litter-edge-ml/
 │   ├── prepare_edge_calibration.py # Stratified INT8 calibration builder & compile scripts
 │   ├── verify_onnx_parity.py      # PyTorch vs ONNX Runtime parity checker
 │   └── download_resumable.py      # Chunked HTTP Range downloader with MD5 verification
-├── tests/                         # pytest suite (283 unit & smoke tests)
+├── tests/                         # pytest suite (288 unit & smoke tests)
 ├── exports/                       # int8_calib_v6_600 + Hailo/Jetson compile templates
 ├── experiments/                   # Gitignored heavy weights (.pt/.pth/.onnx via DVC) + tracked summary plots/metrics
 ├── models/                        # Base pretrained checkpoints (gitignored)

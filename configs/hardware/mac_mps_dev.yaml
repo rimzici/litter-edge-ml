@@ -1,0 +1,14 @@
+id: mac_mps_dev
+display_name: Apple Silicon M3 Pro (18GB Unified Memory)
+runtime: mps_or_onnx_cpu
+supported_architectures:
+  - rfdetr
+  - detr
+  - cnn_100pct
+default_imgsz: 512
+bounded_batch_sizes:
+  imgsz_384: 8
+  imgsz_512: 4
+  imgsz_960: 4
+stage3_vlm: "Local Ollama / MLX-VLM (Qwen2.5-VL-3B 4-bit) for Phase 1 simulation"
+notes: Local dev, training, benchmarking, and hardware-in-the-loop simulation host.

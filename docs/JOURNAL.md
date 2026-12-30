@@ -80,3 +80,18 @@
   - **False-positive guards:** Seated lap fold `#100009` cleanly suppressed as `CARRIED` while real bottom-edge drop `#7` still alerted; office chair produced `0` false positives.
   - **Throughput:** `7.6–9.3 FPS` on M3 Pro MPS (`512×512` + `--zoom-cascade` second pass).
 - **Next Step:** Optional `optimize_for_inference()` speedup in `scripts/detectors/rfdetr_adapter.py`, outdoor CCTV testing, and NVIDIA Jetson Orin Nano TensorRT compilation via `exports/compile_jetson_trt.sh`.
+
+---
+
+## `v2.1` Plan Update, Multi-Hardware Model Registry & Anti-Bloat Reorganization
+
+- **Timestamp:** `2026-12-30T15:02+05:30`
+- **Stage / Run ID:** `repo-reorg-v2.1`
+- **Hypothesis / Objective:** Update `plans/EDGE_LITTER_DISTILLATION_PLAN.md` to validated `v2.1`, organize docs/plans/per-run reports for multi-hardware scaling (parallel Hailo CNN vs Jetson/x86 RF-DETR tracks), and introduce automated anti-bloat guardrails.
+- **Actions Taken:**
+  - Updated `plans/EDGE_LITTER_DISTILLATION_PLAN.md` to `v2.1` with 5 review fixes (strict Hailo CNN vs Jetson DETR track split, Phase-2+ Binary CNN verifier note, `0.5s` AEC settle + luma-delta spawn pause, `MOG2` shadow/chroma/wake/Stage-3 gating, neutral licensing wording). Moved past reviews into `plans/reviews/`.
+  - Added declarative multi-hardware registry: `configs/hardware/{jetson_orin_nano,rpi5_hailo10h,mac_mps_dev}.yaml`, `configs/models.yaml`, `docs/MODEL_REGISTRY.md`, and YAML profile loader helpers (`load_model_registry`, `list_model_profiles`, `load_model_profile`, `create_detector_from_profile`) in `scripts/detectors/registry.py` (+1 test).
+  - Reorganized `docs/`: cross-model docs → `docs/benchmarks/`, superseded `v2`–`v5` reports → `docs/archive/`, per-run `v6` stress/sweep reports → `experiments/<run_id>/reports/`, added `docs/journal/README.md` (`<= 300`-line rotation policy), removed stray `bus.jpg` and `experiments/detect/`.
+  - Built `scripts/repo_hygiene.py` (+4 tests) and documented the Multi-Hardware Scaling & Anti-Bloat Protocol in `AGENTS.md`; updated `docs/PLAN.md` and `README.md`.
+- **Metrics / Findings:** `python3 scripts/repo_hygiene.py --check` passed; all links updated; zero excluded wording.
+- **Next Step:** Execute `v2.1` Phase 1 validation (capture `5–10 min` real front-gate video, implement `5s` vehicle wake corridor + `MOG2` static-diff catcher, benchmark `yolox_s_hailo_v6` vs `rfdetr_small_512`, and test Stage-3 `Qwen2-VL-2B` / `Qwen2.5-VL-3B` `336×336` crops on Mac).
