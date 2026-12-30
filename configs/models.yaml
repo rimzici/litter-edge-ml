@@ -111,14 +111,14 @@ profiles:
     onnx_fp16: experiments/exp_011_yolox_s_v6_640/weights/exp_011_yolox_s_v6_640_fp16.onnx
     reports_dir: experiments/exp_011_yolox_s_v6_640/reports
     metrics_v6_test:
-      map50_all: 0.511
-      person_ap50: 0.336
-      vehicle_ap50: 0.707
-      litter_ap50: 0.490
-      litter_f1_opt: 0.524
-      small_litter_r: 0.420
-      stress_clean_to_worst: "0.480 -> 0.430"
-      fppi_opt: 0.241
+      map50_all: 0.515
+      person_ap50: 0.332
+      vehicle_ap50: 0.718
+      litter_ap50: 0.494
+      litter_f1_opt: 0.526
+      small_litter_r: 0.434
+      stress_clean_to_worst: "0.471 -> 0.431"
+      fppi_opt: 0.218
     notes: 10-epoch Phase-1 permissive 100% CNN baseline for Hailo-8/8L/10H INT8 .hef (still climbing at Ep 10; FP16 ONNX 17.20 MB, parity F1=1.000 IoU=0.9926).
 
   yolo26s_v5_960:

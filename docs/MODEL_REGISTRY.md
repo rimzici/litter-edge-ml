@@ -20,7 +20,7 @@ Single source of truth for switching detectors cleanly across hardware targets. 
 | --- | --- | --- | --- | --- | --- | :---: | ---: | ---: | ---: | :---: |
 | **`rfdetr_small_512`** | `active` | flagship | `rfdetr` | `Apache-2.0` | `jetson_orin_nano`, `mac_mps_dev` | `512` / `0.35` | **0.719** | **0.599** | **0.610** | **0.721 → 0.682** |
 | **`rfdetr_nano_384_robust`** | `active` | compact | `rfdetr` | `Apache-2.0` | `jetson_orin_nano`, `mac_mps_dev` | `384` / `0.35` | 0.682 | 0.544 | 0.576 | 0.672 → 0.651 |
-| `yolox_s_hailo_v6` | `active` | hailo_cnn_candidate | `cnn_100pct` | `Apache-2.0` | `rpi5_hailo10h`, `jetson_orin_nano`, `mac_mps_dev` | `640` / `0.30` | 0.511 | 0.490 | 0.524 | 0.480 → 0.430 |
+| `yolox_s_hailo_v6` | `active` | hailo_cnn_candidate | `cnn_100pct` | `Apache-2.0` | `rpi5_hailo10h`, `jetson_orin_nano`, `mac_mps_dev` | `640` / `0.25–0.30` | 0.515 | 0.494 | 0.526 | 0.471 → 0.431 |
 | `rfdetr_nano_384_base` | `archived` | baseline_rfdetr | `rfdetr` | `Apache-2.0` | `jetson_orin_nano`, `mac_mps_dev` | `384` / `0.40` | 0.684 | 0.540 | 0.572 | 0.661 → 0.634 |
 | `yolo26s_v5_960` | `archived` | legacy_cnn_reference | `cnn_100pct` | `see_upstream` | `rpi5_hailo10h`, `jetson_orin_nano`, `mac_mps_dev` | `960` / `0.25` | 0.639 | 0.585 | 0.566 | 0.636 → 0.581 |
 | `yolo26n_v4_960` | `archived` | legacy_cnn_compact | `cnn_100pct` | `see_upstream` | `rpi5_hailo10h`, `jetson_orin_nano`, `mac_mps_dev` | `960` / `0.25` | 0.613 | 0.554 | 0.541 | 0.624 → 0.535 |
