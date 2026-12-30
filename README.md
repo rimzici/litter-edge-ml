@@ -219,7 +219,7 @@ python3 scripts/verify_onnx_parity.py \
   --onnx path/to/best.onnx \
   --data configs/dataset_v6.yaml --split test --imgsz 960
 
-# Generate source-stratified INT8 calibration set (already built at exports/int8_calib_600)
+# Generate source-stratified INT8 calibration set (already built at exports/int8_calib_v6_600)
 python3 scripts/prepare_edge_calibration.py --help
 
 # Compile on target edge host
@@ -260,7 +260,7 @@ litter-edge-ml/
 ├── activate.sh                    # Activates .venv and pins all ML caches to /Volumes/T7/hobbies/.ml_cache
 ├── AGENTS.md / CLAUDE.md          # Agent rules, hardware guidance, and licensing guidelines
 ├── README.md                      # This guide
-├── configs/                       # dataset_v1.yaml .. dataset_v6.yaml
+├── configs/                       # dataset_v6.yaml
 ├── docs/                          # PLAN.md, JOURNAL.md, dataset_v6_report.md, quality stress & benchmark reports
 ├── scripts/                       # Modular, typed data/training/eval/live/export scripts
 │   ├── detectors/                 # BaseDetector plugin registry (rfdetr, onnx, ultralytics)
@@ -279,10 +279,10 @@ litter-edge-ml/
 │   ├── verify_onnx_parity.py      # PyTorch vs ONNX Runtime parity checker
 │   └── download_resumable.py      # Chunked HTTP Range downloader with MD5 verification
 ├── tests/                         # pytest suite (283 unit & smoke tests)
-├── exports/                       # int8_calib_600 + Hailo/Jetson compile templates
+├── exports/                       # int8_calib_v6_600 + Hailo/Jetson compile templates
 ├── experiments/                   # Gitignored heavy weights (.pt/.pth/.onnx via DVC) + tracked summary plots/metrics
 ├── models/                        # Base pretrained checkpoints (gitignored)
-└── data/                          # Raw/processed datasets & DVC pointers (v1.dvc .. v6.dvc)
+└── data/                          # Permissive raw/processed datasets & DVC pointer (v6.dvc)
 ```
 
 ---

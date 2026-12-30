@@ -1,9 +1,0 @@
-path: /Volumes/T7/hobbies/litter-edge-ml/data/datasets/v1
-train: images/train
-val: images/val
-test: images/test
-nc: 3
-names:
-  0: person
-  1: vehicle
-  2: litter

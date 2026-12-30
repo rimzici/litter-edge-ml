@@ -4,6 +4,8 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+data/.metadata_never_index
+data/cache/
 data/raw_clips/
 data/raw_datasets/
 data/datasets/*
@@ -17,11 +19,17 @@ data/datasets/*
 *.mp4
 *.zip
 *.pt
+*.pth
+*.ckpt
 *.onnx
 *.hef
 experiments/detect/
-experiments/_smoke_test*
+experiments/_smoke*
+experiments/*/predictions.json
+experiments/live_recordings/
+experiments/predict_user_sample/
 experiments/*/weights/*
 !experiments/*/weights/*.dvc
 !experiments/*/weights/.gitignore
 events.out.tfevents*
+notes.txt

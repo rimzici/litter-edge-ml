@@ -62,3 +62,21 @@
   - **`exp_009_rfdetr_nano_v6_robust` (`384`):** Best Ep 2 EMA `v6 val mAP50=0.6889 / 50:95=0.4800 / 75=0.4945`. Full `v6 test @ 0.25`: `mAP50=0.682`, `Litter AP50=0.544`, `SmallR=0.537`, `FPPI=0.467` (`-26%` vs `exp_008`). Optimal `conf=0.35`: `Litter P=0.665 / R=0.508 / F1=0.576 / FPPI=0.245`. Stress `low_light_ir` litter jumped **`0.381 → 0.423` (`+4.2 pts`)**; `combined_worst=0.651`. ONNX FP32 parity `P=1.000, R=0.963, IoU=0.993`; FP16 `51.67 MB` (`2.12×`), parity `P=0.987, R=0.987, IoU=0.988`.
   - **`exp_010_rfdetr_small_v6_512` (`512`, NEW FLAGSHIP):** Best Ep 5 EMA `v6 val mAP50=0.7215 / 50:95=0.5130 / 75=0.5319 / F1=0.7101`. Full `v6 test @ 0.25`: **`mAP50=0.719`**, `person=0.656`, `vehicle=0.901`, **`Litter AP50=0.599`** (beats `exp_007 @ 960`'s `0.585`), **`SmallR=0.611`** (`+15.9 pts` vs `exp_007`), `FPPI=0.295`. Optimal **`conf=0.35`**: **`Litter P=0.674 / R=0.557 / F1=0.610 / SmallR=0.504 / FPPI=0.172`**. Stress (`clean → combined_worst`): **`0.721 → 0.682`** (`motion_blur=0.666`, `low_light_ir=0.662` / litter `0.473`). ONNX FP32 parity `P=0.978, R=0.978, IoU=0.988`; FP16 **`54.85 MB`** (`2.12×`), parity **`P=0.989, R=1.000, IoU=0.987`**.
 - **Next Step:** Run live webcam test with `exp_010_rfdetr_small_v6_512` (`--conf 0.35 --litter-conf 0.35 --zoom-cascade --actor-classes person`) and compile `exp_010_rfdetr_small_v6_512_fp16.onnx` with TensorRT on Jetson Orin Nano.
+
+---
+
+## Live Webcam Validation (`exp_010_rfdetr_small_v6_512`) & Workspace Cleanup
+
+- **Timestamp:** `2026-12-30T09:32+05:30`
+- **Stage / Run ID:** `live-webcam-exp010-validation`
+- **Hypothesis / Objective:** Validate flagship permissive detector `exp_010_rfdetr_small_v6_512` (`Apache-2.0`, `512×512`) live on MacBook webcam using the swept operating point (`--conf 0.35 --litter-conf 0.35 --actor-classes person --zoom-cascade --sound`).
+- **Actions Taken:**
+  - Ran interactive live webcam test (`experiments/live_recordings/session_20261230_092918`, `82 MB` `recording.mp4`, `14` alert snapshots, `events.jsonl`) and visually inspected all Tier 1 alert snapshots.
+  - Tightened `.gitignore` for all local-only files (`*.pth`, `*.ckpt`, `data/.metadata_never_index`, `data/cache/`, `experiments/_smoke*`, `experiments/*/predictions.json`, `experiments/live_recordings/`, `experiments/predict_user_sample/`, `notes.txt`).
+  - Deleted all non-allowlisted raw datasets/zips, legacy processed datasets `v1`–`v5`, legacy `data/cache/teacher_yolo26x`, old `exports/int8_calib_600`, and legacy Git pointers/configs (`v1..v5.dvc`, `dataset_v1..v5.yaml`, `int8_calib_600/calibration_manifest.json`), then ran `dvc gc -w -c -f` to reclaim SSD space while keeping `v6` and all tracked experiments intact.
+- **Metrics / Findings:**
+  - **Live webcam detection:** **7 / 7 real drops detected (`100%` precision, `0` false alerts)** across shuttlecock drops (bottom-edge peek `#7` @ `0.37`, floor `#41` @ `0.68→0.80`, zoom-cascade handoff `#50→#100031` @ `0.48→0.67`, top-down `#56` `47×48px` @ `0.53`, standing `#63` @ `0.53`) and tiny white paper strips (`#75` `46×21px` @ `0.46`, `#82` `49×21px` @ `0.71`) on speckled granite tile.
+  - **Two-tier alerting:** `4` `TIER2B_CANCELLED_PICKED_UP` (`3.0–4.5s`) and `3` `TIER2A_CONFIRMED_ABANDONED` (`5.0–5.1s`).
+  - **False-positive guards:** Seated lap fold `#100009` cleanly suppressed as `CARRIED` while real bottom-edge drop `#7` still alerted; office chair produced `0` false positives.
+  - **Throughput:** `7.6–9.3 FPS` on M3 Pro MPS (`512×512` + `--zoom-cascade` second pass).
+- **Next Step:** Optional `optimize_for_inference()` speedup in `scripts/detectors/rfdetr_adapter.py`, outdoor CCTV testing, and NVIDIA Jetson Orin Nano TensorRT compilation via `exports/compile_jetson_trt.sh`.

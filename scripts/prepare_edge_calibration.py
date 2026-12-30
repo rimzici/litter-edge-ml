@@ -25,7 +25,7 @@ from scripts.eval_quality_stress import (
 )
 
 DEFAULT_DATASET_DIR = Path("/Volumes/T7/hobbies/litter-edge-ml/data/datasets/v4")
-DEFAULT_OUTPUT_DIR = Path("/Volumes/T7/hobbies/litter-edge-ml/exports/int8_calib_600")
+DEFAULT_OUTPUT_DIR = Path("/Volumes/T7/hobbies/litter-edge-ml/exports/int8_calib_v6_600")
 DEGRADED_PROFILES: tuple[str, ...] = (
     "compressed_480p",
     "motion_blur",
